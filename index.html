@@ -28,6 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #rail .piece{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
 #rail .lettre{font-family:Nunito,sans-serif;font-weight:900;line-height:1;color:#1f2a44;white-space:pre}
 #rail .quart{border-radius:0 100% 0 0}
+#rail.glisse .piece{transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s,height .45s,font-size .45s}
 .goutte{display:flex;align-items:center;height:56px}
 .goutte span{width:56px;height:56px;border-radius:0 100% 0 0}
 .goutte span+span{margin-left:-10px}
@@ -253,7 +254,18 @@ let attente=false;
 function majDefilement(){ if(attente) return; attente=true; requestAnimationFrame(()=>{attente=false;placer();}); }
 function recalculer(){ mesurer(); placer(); }
 window.addEventListener('scroll',majDefilement,{passive:true});
-window.addEventListener('resize',recalculer);
+// Sur téléphone, la barre d'adresse qui se masque change la hauteur de la fenêtre :
+// on fait alors glisser le titre et le logo vers leur nouvelle place au lieu de les déplacer d'un coup.
+let largeur=innerWidth, finGlisse=null;
+window.addEventListener('resize',()=>{
+  if(innerWidth===largeur){
+    rail.classList.add('glisse');
+    clearTimeout(finGlisse);
+    finGlisse=setTimeout(()=>rail.classList.remove('glisse'),500);
+  }
+  largeur=innerWidth;
+  recalculer();
+});
 recalculer();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(recalculer);
 dessinerCategories();
