@@ -60,6 +60,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .court{display:none}
 .fade{font-size:16px!important;line-height:1.5!important}
 }
+.guide-ios{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.guide-ios li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.guide-ios .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#3d5a45;color:#fff}
+.fleche-ios{position:fixed;z-index:21;font-size:44px;line-height:1;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5);animation:fleche-ios 1s ease-in-out infinite alternate;pointer-events:none}
+.fleche-ios.bas{left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);margin-left:-14px}
+.fleche-ios.haut{right:18px;top:calc(env(safe-area-inset-top,0px) + 4px)}
+@keyframes fleche-ios{from{transform:translateY(0)}to{transform:translateY(10px)}}
+.fleche-ios.haut{animation-name:fleche-ios-h}
+@keyframes fleche-ios-h{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.feuille-fond{position:fixed;inset:0;z-index:30;background:rgba(31,42,68,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.feuille{width:min(100%,460px);background:#fffdf8;border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:14px;color:#1f2a44}
 @media (prefers-reduced-motion: reduce){.grow,.drift,.reveal,.lift,.pill,.parallax{animation:none;transition:none}}
 </style>
 </head>
@@ -149,7 +160,7 @@ function dessinerApplis(){
   const liste = APPS.filter(a=>catCourante==='Tous'||a.cat===catCourante);
   document.getElementById('grille').innerHTML = liste.map(a=>{
     if(a.id===ouverte){
-      const lien = a.url ? `<a class="lift" href="${a.url}" style="align-self:flex-start;margin-top:8px;padding:14px 26px;border-radius:999px;border:2px solid ${a.color};background:${a.color};color:#fffdf8;font-weight:800">Essayer</a>`
+      const lien = a.url ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><a class="lift" href="${a.url}" style="padding:14px 26px;border-radius:999px;border:2px solid ${a.color};background:${a.color};color:#fffdf8;font-weight:800">Essayer</a><button class="lift" data-installer="${a.url}" data-nom="${echapper(a.name)}" style="padding:14px 22px;border-radius:999px;border:2px solid ${a.color};color:${a.color};font-weight:800;background:#fffdf8">Installer</button></div>`
                          : `<span style="align-self:flex-start;margin-top:8px;padding:14px 26px;border-radius:999px;border:2px dashed ${a.color};color:${a.color};font-weight:800">Bientôt disponible</span>`;
       const decor = origine ? `--fx:${origine.x}px;--fy:${origine.y}px;--fs:${origine.s};` : '';
       return `<article aria-label="${echapper(a.name)}" class="grow fiche" style="border:1px solid ${a.color};${decor}">
@@ -181,6 +192,8 @@ document.getElementById('cats').addEventListener('click',e=>{
 });
 document.getElementById('grille').addEventListener('click',e=>{
   if(e.target.closest('[data-close]')){ ouverte=null; origine=null; dessinerApplis(); return; }
+  const inst=e.target.closest('[data-installer]');
+  if(inst){ installer(inst.dataset.installer, inst.dataset.nom); return; }
   const b=e.target.closest('[data-open]'); if(!b) return;
   const r=b.getBoundingClientRect(), g=b.parentElement.getBoundingClientRect();
   origine={x:r.left-g.left,y:r.top-g.top,s:(r.width/g.width).toFixed(3)};
@@ -269,6 +282,35 @@ window.addEventListener('resize',()=>{
 });
 recalculer();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(recalculer);
+// iPhone et iPad : Safari n'a pas d'installation automatique, on montre les étapes avec une flèche vers le bouton Partager
+const estIpad=()=>/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const estIos=()=>/iPhone|iPod/.test(navigator.userAgent)||estIpad();
+const navInterne=()=>/FBAN|FBAV|Instagram|Line\/|GSA\/|Snapchat|LinkedInApp/.test(navigator.userAgent);
+const partageEnHaut=()=>estIpad()||/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+function guideIos(){
+  if(navInterne())return '<p style="margin:0">Cette page est ouverte dans une autre appli. Ouvrez-la d’abord dans Safari : touchez le menu ⋯ puis « Ouvrir dans Safari ».</p>';
+  return '<ol class="guide-ios"><li><span class="n">1</span><span>Touchez le bouton <b>Partager</b> <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> '+(partageEnHaut()?'en haut à droite':'en bas de l’écran')+'.</span></li><li><span class="n">2</span><span>Faites défiler et touchez <b>« Sur l’écran d’accueil »</b> <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>.</span></li><li><span class="n">3</span><span>Touchez <b>Ajouter</b> : l’appli apparaît sur votre écran d’accueil.</span></li></ol>';
+}
+function flecheIos(parent){
+  if(navInterne())return;
+  const f=document.createElement('div');f.className='fleche-ios '+(partageEnHaut()?'haut':'bas');f.setAttribute('aria-hidden','true');
+  f.textContent=partageEnHaut()?'↑':'↓';parent.appendChild(f);
+}
+
+// Bouton « Installer » : un navigateur n'installe que l'appli de la page ouverte.
+// On ouvre donc l'appli avec ?installer, qui affiche aussitôt sa fenêtre d'installation.
+// Sur iPhone, on montre d'abord les étapes ici, puis on ouvre l'appli.
+function installer(url,nom){
+  const cible=url+(url.includes('?')?'&':'?')+'installer';
+  if(!estIos()){ location.href=cible; return; }
+  const fond=document.createElement('div'); fond.className='feuille-fond';
+  fond.innerHTML=`<div class="feuille" role="dialog" aria-label="Installer ${echapper(nom)}"><h3 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:24px">Installer ${echapper(nom)}</h3>
+    <p style="margin:0;color:#5e6372">Sur iPhone, l’installation se fait depuis Safari, en trois gestes, une fois l’appli ouverte :</p>${guideIos()}
+    <a href="${cible}" style="text-align:center;padding:14px 22px;border-radius:999px;background:#1f2a44;color:#fffdf8;font-weight:800">Ouvrir l’appli</a>
+    <button data-fermer style="padding:12px;border-radius:999px;border:2px solid #e2d9c6;font-weight:700;text-align:center">Fermer</button></div>`;
+  fond.addEventListener('click',ev=>{ if(ev.target===fond||ev.target.closest('[data-fermer]')) fond.remove(); });
+  document.body.appendChild(fond);
+}
 dessinerCategories();
 dessinerApplis();
 </script>
