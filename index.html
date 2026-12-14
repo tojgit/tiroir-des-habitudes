@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiroir des Habitudes</title>
+<meta name="description" content="Des petites applis simples, utiles au quotidien. Sans compte obligatoire et sans publicité.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f1e7;color:#1f2a44;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.grow{animation:grow .6s cubic-bezier(.2,.9,.25,1) both;transform-origin:0 0}
+@keyframes grow{0%{opacity:.6;transform:translate(var(--fx,0px),var(--fy,0px)) scale(var(--fs,.3))}100%{opacity:1;transform:none}}
+.drift{animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(-40px,30px) rotate(6deg)}}
+.parallax{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.lift{transition:transform .35s cubic-bezier(.2,.9,.25,1),box-shadow .35s ease}
+.lift:hover{transform:translateY(-6px);box-shadow:0 18px 40px -22px rgba(31,42,68,.35)}
+.lift:active{transform:translateY(-2px) scale(.99)}
+.pill{transition:transform .25s ease}
+.pill:hover{transform:translateY(-2px)}
+.reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+@keyframes reveal{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.titre{position:fixed;left:calc(max(0px,(100vw - 1120px) / 2) + 32px);top:146px;display:block;transform-origin:0 50%;animation:titre linear both;animation-timeline:scroll(root block);animation-range:0px 120px;z-index:2;pointer-events:none;font-family:Nunito,sans-serif;font-weight:900;font-size:min(96px,9vw);line-height:.95;letter-spacing:-1px;color:#1f2a44;white-space:nowrap}
+@keyframes titre{0%{transform:translate(0,0) rotate(0deg);font-size:min(96px,9vw)}100%{transform:translate(16px,calc(100vh - 231px)) rotate(-90deg);font-size:min(48px,5vh)}}
+.logo-fixe{position:fixed;left:calc(max(0px,(100vw - 1120px) / 2) + 32px);top:72px;display:flex;align-items:center;height:56px;z-index:2;pointer-events:none;transform-origin:0 50%;animation:logo linear both;animation-timeline:scroll(root block);animation-range:0px 120px}
+@keyframes logo{0%{transform:translate(0,0) rotate(0deg) scale(1)}100%{transform:translate(16px,calc(100vh - 190px - min(456px,48vh))) rotate(-90deg) scale(.7)}}
+.decale{animation:decale linear both;animation-timeline:scroll(root block);animation-range:0px 120px}
+@keyframes decale{0%{padding-left:0}100%{padding-left:var(--decal,96px)}}
+.fade{animation:fade linear both;animation-timeline:scroll(root block);animation-range:0px 120px}
+@keyframes fade{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-12px)}}
+.goutte{display:flex;align-items:center;height:56px}
+.goutte span{width:56px;height:56px;border-radius:0 100% 0 0}
+.goutte span+span{margin-left:-10px}
+.wrap{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:72px 32px;display:flex;flex-direction:column;gap:56px}
+.fond{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fond span{position:absolute;display:block}
+.fond .drift{display:block;width:100%;height:100%}
+@media (max-width:640px){
+.wrap{padding:40px 16px;gap:32px}
+.decale{--decal:60px}
+.grille{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.carte{padding:16px!important;border-radius:20px!important;gap:8px!important}
+.coin{width:64px!important;height:64px!important}
+.titre-carte{font-size:19px!important;padding-right:30px!important}
+.court{display:none!important}
+.fade{font-size:16px!important;line-height:1.5!important}
+}
+@media (prefers-reduced-motion: reduce){.grow,.drift,.reveal,.lift,.pill,.titre,.parallax,.decale,.fade,.logo-fixe{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<div style="position:relative;overflow:hidden;width:100%">
+  <div aria-hidden="true" class="fond">
+    <span class="parallax" id="p1" style="right:-120px;top:-140px;width:560px;height:560px"><span class="drift" style="border-radius:0 0 0 100%;background:#c9962f;opacity:.07"></span></span>
+    <span class="parallax" id="p2" style="right:300px;top:260px;width:420px;height:420px"><span class="drift" style="border-radius:100% 0 0 0;background:#3d5a45;opacity:.06;animation-delay:-8s"></span></span>
+    <span class="parallax" id="p3" style="left:-160px;top:820px;width:480px;height:480px"><span class="drift" style="border-radius:0 100% 0 0;background:#1f2a44;opacity:.05;animation-delay:-14s"></span></span>
+    <span class="parallax" id="p4" style="right:-60px;top:1180px;width:360px;height:360px"><span class="drift" style="border-radius:0 0 100% 0;background:#b8863a;opacity:.06;animation-delay:-4s"></span></span>
+  </div>
+
+  <div class="wrap">
+    <header style="display:flex;flex-direction:column;gap:18px">
+      <div aria-hidden="true" class="goutte" style="visibility:hidden"><span style="background:#1f2a44"></span><span style="background:#3d5a45"></span><span style="background:#c9962f"></span><span style="background:#b8863a"></span></div>
+      <h1 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:96px;line-height:.95;letter-spacing:-1px;color:transparent;white-space:nowrap" id="titre-h1">Tiroir des Habitudes</h1>
+      <span aria-hidden="true" class="titre">Tiroir des Habitudes</span>
+      <div aria-hidden="true" class="logo-fixe goutte"><span style="background:#1f2a44"></span><span style="background:#3d5a45"></span><span style="background:#c9962f"></span><span style="background:#b8863a"></span></div>
+      <p class="fade" style="margin:0;font-size:20px;line-height:1.6;color:#5e6372;max-width:600px">Des petites applis simples, utiles au quotidien. Un outil par besoin, sans compte obligatoire et sans publicité. Elles fonctionnent hors connexion et restent sur votre téléphone.</p>
+    </header>
+
+    <div class="decale" style="display:flex;flex-direction:column;gap:56px">
+      <nav aria-label="Catégories" id="cats" style="display:flex;gap:10px;flex-wrap:wrap"></nav>
+      <section id="applis" style="display:flex;flex-direction:column;gap:20px">
+        <h2 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:34px">Les applis</h2>
+        <div class="grille" id="grille" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px"></div>
+      </section>
+      <footer style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid #e2d9c6;padding-top:24px;color:#5e6372;font-size:15px">
+        <span>Gratuit · Hors connexion · Sans publicité</span>
+        <span>Contact · Mentions légales</span>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<script>
+const COULEURS_CAT = {'Tous':'#1f2a44','Quotidien':'#c9962f','Bien-être':'#3d5a45','Divertissement':'#5b7083','Santé & sport':'#b8863a','Culture':'#1f2a44'};
+const APPS = [
+  {id:'seances', name:'Séances poids du corps', status:'Disponible', cat:'Santé & sport', color:'#3d5a45',
+   short:'Séances de musculation et de poids du corps, Pilates inclus, avec une carte à partager.',
+   desc:'Des séances guidées au poids du corps, avec des thèmes variés et une carte récapitulative à partager.',
+   detail:"Le Pilates et les étirements sont inclus. L'appli fonctionne hors connexion.",
+   url:'https://tojgit.github.io/seance-poids-du-corps/'},
+  {id:'flechettes', name:'Fléchettes', status:'Disponible', cat:'Divertissement', color:'#5b7083',
+   short:"Compter les points d'une partie de fléchettes, sans rien noter sur papier.",
+   desc:'Un compteur de fléchettes pour suivre chaque volée et le score de chaque joueur.',
+   detail:'Compte, amis et classement optionnels. Fonctionne hors connexion.',
+   url:'https://tojgit.github.io/fleches-pwa/'},
+  {id:'respiration', name:'Respiration guidée', status:'Bientôt', cat:'Bien-être', color:'#3d5a45',
+   short:'Cohérence cardiaque et respiration carrée, avec un cercle qui guide le souffle.',
+   desc:'Un cercle qui se dilate et se contracte pour guider votre inspiration et votre expiration.',
+   detail:'Plusieurs rythmes au choix, avec un minuteur simple.', url:null},
+  {id:'habitudes', name:"Suivi d'habitudes", status:'Bientôt', cat:'Quotidien', color:'#c9962f',
+   short:'Une case par jour, une série qui se compte, sans compte ni notification.',
+   desc:'Cochez vos habitudes chaque jour et suivez la série en cours.',
+   detail:'Tout reste sur le téléphone par défaut. Un compte optionnel pourra garder vos réglages.', url:null},
+  {id:'lecture', name:'Lecture', status:'Bientôt', cat:'Culture', color:'#1f2a44',
+   short:'Noter les pages lues, avec un objectif et une série de jours.',
+   desc:'Notez vos pages lues chaque jour et suivez votre objectif de lecture.',
+   detail:'Un tableau simple pour voir votre progression.', url:null},
+  {id:'scores', name:'Score de jeux', status:'Bientôt', cat:'Divertissement', color:'#5b7083',
+   short:'Un compteur pour les cartes et les jeux de société, avec les totaux par joueur.',
+   desc:'Ajoutez les joueurs, notez les points manche après manche et voyez qui mène.',
+   detail:'Pensé pour les soirées entre amis ou en famille.', url:null},
+  {id:'menage', name:'Routine ménage', status:'Bientôt', cat:'Quotidien', color:'#c9962f',
+   short:'Des tâches par pièce et par fréquence, avec ce qui reste à faire.',
+   desc:'Un programme de tâches ménagères réparties par pièce et par fréquence.',
+   detail:'Un rappel visuel de ce qui reste à faire cette semaine.', url:null},
+  {id:'gratitude', name:'Journal de gratitude', status:'Bientôt', cat:'Bien-être', color:'#3d5a45',
+   short:'Trois petites phrases par jour, relues le mois suivant, sur votre téléphone.',
+   desc:'Notez chaque jour trois petites choses positives, puis relisez-les le mois suivant.',
+   detail:'Le journal reste sur votre téléphone par défaut. Un compte optionnel pourra garder vos réglages.', url:null}
+];
+const CATEGORIES = ['Tous','Quotidien','Bien-être','Divertissement','Santé & sport','Culture'];
+let catCourante = 'Tous', ouverte = null, origine = null;
+
+function echapper(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function dessinerCategories(){
+  document.getElementById('cats').innerHTML = CATEGORIES.map(c=>{
+    const actif = c===catCourante, col = COULEURS_CAT[c];
+    return `<button class="pill" data-cat="${echapper(c)}" aria-pressed="${actif}" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid ${actif?col:'#e2d9c6'};background:${actif?'#fffdf8':'transparent'};color:#1f2a44;font-weight:700;font-size:15px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:999px;background:${col}"></span>${echapper(c)}</button>`;
+  }).join('');
+}
+
+function dessinerApplis(){
+  const liste = APPS.filter(a=>catCourante==='Tous'||a.cat===catCourante);
+  document.getElementById('grille').innerHTML = liste.map(a=>{
+    if(a.id===ouverte){
+      const lien = a.url ? `<a class="lift" href="${a.url}" style="align-self:flex-start;margin-top:8px;padding:14px 26px;border-radius:999px;border:2px solid ${a.color};background:${a.color};color:#fffdf8;font-weight:800">Essayer</a>`
+                         : `<span style="align-self:flex-start;margin-top:8px;padding:14px 26px;border-radius:999px;border:2px dashed ${a.color};color:${a.color};font-weight:800">Bientôt disponible</span>`;
+      const decor = origine ? `--fx:${origine.x}px;--fy:${origine.y}px;--fs:${origine.s};` : '';
+      return `<article class="grow" aria-label="${echapper(a.name)}" style="grid-column:1 / -1;display:flex;flex-direction:column;gap:24px;padding:24px;border-radius:32px;background:#fffdf8;position:relative;border:1px solid ${a.color};${decor}">
+        <button data-close aria-label="Fermer la présentation" style="position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:999px;border:2px solid #1f2a44;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;line-height:1">×</button>
+        <div style="width:100%;aspect-ratio:4 / 3;border-radius:24px;background:#f6f1e7;border:2px solid ${a.color};display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700">Vidéo de présentation de ${echapper(a.name)}</div>
+        <div style="display:flex;flex-direction:column;gap:14px;padding-right:44px">
+          <span style="align-self:flex-start;font-size:13px;font-weight:800;color:${a.color};border:2px solid ${a.color};border-radius:999px;padding:3px 12px">${echapper(a.cat)} · ${echapper(a.status)}</span>
+          <h3 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:36px;line-height:1.1">${echapper(a.name)}</h3>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:#2f3646">${echapper(a.desc)}</p>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#5e6372">${echapper(a.detail)}</p>
+          ${lien}
+        </div>
+      </article>`;
+    }
+    const tons = {'Disponible':'#3d5a45','En préparation':'#b8863a'};
+    return `<button class="lift reveal carte" data-open="${a.id}" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:28px;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="position:absolute;right:0;top:0;width:110px;height:110px;border-radius:0 0 0 100%;background:${a.color}"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:${tons[a.status]||'#5e6372'};border:2px solid ${tons[a.status]||'#5e6372'};border-radius:999px;padding:2px 10px">${echapper(a.status)}</span>
+      <span style="font-size:13px;font-weight:700;color:${a.color}">${echapper(a.cat)}</span>
+      <h3 class="titre-carte" style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:26px;line-height:1.15;padding-right:60px">${echapper(a.name)}</h3>
+      <p class="court" style="margin:0;color:#5e6372;line-height:1.55">${echapper(a.short)}</p>
+    </button>`;
+  }).join('');
+}
+
+document.getElementById('cats').addEventListener('click',e=>{
+  const b=e.target.closest('[data-cat]'); if(!b) return;
+  catCourante=b.dataset.cat; ouverte=null; dessinerCategories(); dessinerApplis();
+});
+document.getElementById('grille').addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')){ ouverte=null; origine=null; dessinerApplis(); return; }
+  const b=e.target.closest('[data-open]'); if(!b) return;
+  const r=b.getBoundingClientRect(), g=b.parentElement.getBoundingClientRect();
+  origine={x:r.left-g.left,y:r.top-g.top,s:(r.width/g.width).toFixed(3)};
+  ouverte=b.dataset.open; dessinerApplis();
+});
+
+// Léger effet de profondeur à la souris
+window.addEventListener('mousemove',e=>{
+  const x=e.clientX/Math.max(innerWidth,1)-0.5, y=e.clientY/Math.max(innerHeight,1)-0.5;
+  const f=(k)=>`translate(${(x*-k).toFixed(1)}px,${(y*-k*0.6).toFixed(1)}px)`;
+  document.getElementById('p1').style.transform=f(60);
+  document.getElementById('p2').style.transform=f(36);
+  document.getElementById('p3').style.transform=f(48);
+  document.getElementById('p4').style.transform=f(24);
+});
+
+dessinerCategories();
+dessinerApplis();
+</script>
+</body>
+</html>
