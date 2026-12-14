@@ -24,32 +24,30 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
 @keyframes reveal{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 .titre{position:fixed;left:calc(max(0px,(100vw - 1120px) / 2) + 32px);top:146px;display:block;transform-origin:0 50%;z-index:2;pointer-events:none;font-family:Nunito,sans-serif;font-weight:900;font-size:min(96px,9vw);line-height:.95;letter-spacing:-1px;color:#1f2a44;white-space:nowrap}
-@keyframes titre{0%{transform:translate(0,0) rotate(0deg);font-size:min(96px,9vw)}100%{transform:translate(16px,calc(100vh - 231px)) rotate(-90deg);font-size:min(48px,5vh)}}
-.logo-fixe{position:fixed;left:calc(max(0px,(100vw - 1120px) / 2) + 32px);top:72px;display:flex;align-items:center;height:56px;z-index:2;pointer-events:none;transform-origin:0 50%;}
-@keyframes logo{0%{transform:translate(0,0) rotate(0deg) scale(1)}100%{transform:translate(16px,calc(100vh - 190px - min(456px,48vh))) rotate(-90deg) scale(.7)}}
-.decale{}
-@keyframes decale{0%{padding-left:0}100%{padding-left:var(--decal,96px)}}
-.fade{}
-@keyframes fade{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-12px)}}
+.logo-fixe{position:fixed;left:calc(max(0px,(100vw - 1120px) / 2) + 32px);top:72px;display:flex;align-items:center;height:56px;z-index:2;pointer-events:none;transform-origin:0 50%}
 .goutte{display:flex;align-items:center;height:56px}
 .goutte span{width:56px;height:56px;border-radius:0 100% 0 0}
 .goutte span+span{margin-left:-10px}
-.decale{padding-left:96px}
 .wrap{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:72px 32px;display:flex;flex-direction:column;gap:56px}
+.decale{display:flex;flex-direction:column;gap:36px}
 .fond{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .fond span{position:absolute;display:block}
 .fond .drift{display:block;width:100%;height:100%}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.carte{padding:18px;border-radius:22px;gap:6px}
+.coin{position:absolute;right:0;top:0;width:76px;height:76px;border-radius:0 0 0 100%}
+.titre-carte{margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:21px;line-height:1.15;padding-right:52px}
+.court{margin:0;color:#5e6372;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:640px){
-.wrap{padding:40px 16px;gap:32px}
-.court{font-size:15px}
-.carte{padding:18px!important;border-radius:20px!important;gap:8px!important}
-.coin{width:64px!important;height:64px!important}
+.wrap{padding:40px 16px;gap:28px}
+.grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.carte{padding:12px;border-radius:18px;gap:6px}
+.coin{width:44px;height:44px}
+.titre-carte{font-size:16px;padding-right:34px}
+.court{display:none}
 .fade{font-size:16px!important;line-height:1.5!important}
-.decale{padding-left:56px!important}
-.grille{grid-template-columns:minmax(0,1fr)!important}
-.titre-carte{padding-right:64px!important}
 }
-@media (prefers-reduced-motion: reduce){.grow,.drift,.reveal,.lift,.pill,.titre,.parallax,.decale,.fade,.logo-fixe{animation:none;transition:none}}
+@media (prefers-reduced-motion: reduce){.grow,.drift,.reveal,.lift,.pill,.parallax{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -70,7 +68,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <p class="fade" style="margin:0;font-size:20px;line-height:1.6;color:#5e6372;max-width:600px">Des petites applis simples, utiles au quotidien. Un outil par besoin, sans compte obligatoire et sans publicité. Elles fonctionnent hors connexion et restent sur votre téléphone.</p>
     </header>
 
-    <div class="decale" style="display:flex;flex-direction:column;gap:56px">
+    <div class="decale">
       <nav aria-label="Catégories" id="cats" style="display:flex;gap:10px;flex-wrap:wrap"></nav>
       <section id="applis" style="display:flex;flex-direction:column;gap:20px">
         <h2 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:34px">Les applis</h2>
@@ -154,12 +152,12 @@ function dessinerApplis(){
       </article>`;
     }
     const tons = {'Disponible':'#3d5a45','En préparation':'#b8863a'};
-    return `<button class="lift reveal carte" data-open="${a.id}" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:28px;background:#fffdf8;border:1px solid #e2d9c6">
-      <span aria-hidden="true" class="coin" style="position:absolute;right:0;top:0;width:110px;height:110px;border-radius:0 0 0 100%;background:${a.color}"></span>
+    return `<button class="lift reveal carte" data-open="${a.id}" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:${a.color}"></span>
       <span style="align-self:flex-start;font-size:13px;font-weight:800;color:${tons[a.status]||'#5e6372'};border:2px solid ${tons[a.status]||'#5e6372'};border-radius:999px;padding:2px 10px">${echapper(a.status)}</span>
       <span style="font-size:13px;font-weight:700;color:${a.color}">${echapper(a.cat)}</span>
-      <h3 class="titre-carte" style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:26px;line-height:1.15;padding-right:60px">${echapper(a.name)}</h3>
-      <p class="court" style="margin:0;color:#5e6372;line-height:1.55">${echapper(a.short)}</p>
+      <h3 class="titre-carte">${echapper(a.name)}</h3>
+      <p class="court">${echapper(a.short)}</p>
     </button>`;
   }).join('');
 }
@@ -198,6 +196,7 @@ function majDefilement(){
   titreEl.style.fontSize=(fs0+(fs1-fs0)*p)+'px';
   const lf=Math.min(456,vh*0.48), ls=1-0.3*p;
   logoEl.style.transform=`translate(${16*p}px,${(vh-190-lf)*p}px) rotate(${-90*p}deg) scale(${ls})`;
+  decaleEl.style.paddingLeft=((vw<=640?60:96)*p)+'px';
   fadeEl.style.opacity=String(1-p);
   fadeEl.style.transform=`translateY(${-12*p}px)`;
 }
