@@ -23,13 +23,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pill:hover{transform:translateY(-2px)}
 .reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
 @keyframes reveal{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-.titre{position:fixed;left:calc(max(0px,(100vw - 1120px) / 2) + 32px);top:146px;display:block;transform-origin:0 50%;animation:titre linear both;animation-timeline:scroll(root block);animation-range:0px 120px;z-index:2;pointer-events:none;font-family:Nunito,sans-serif;font-weight:900;font-size:min(96px,9vw);line-height:.95;letter-spacing:-1px;color:#1f2a44;white-space:nowrap}
+.titre{position:fixed;left:calc(max(0px,(100vw - 1120px) / 2) + 32px);top:146px;display:block;transform-origin:0 50%;z-index:2;pointer-events:none;font-family:Nunito,sans-serif;font-weight:900;font-size:min(96px,9vw);line-height:.95;letter-spacing:-1px;color:#1f2a44;white-space:nowrap}
 @keyframes titre{0%{transform:translate(0,0) rotate(0deg);font-size:min(96px,9vw)}100%{transform:translate(16px,calc(100vh - 231px)) rotate(-90deg);font-size:min(48px,5vh)}}
-.logo-fixe{position:fixed;left:calc(max(0px,(100vw - 1120px) / 2) + 32px);top:72px;display:flex;align-items:center;height:56px;z-index:2;pointer-events:none;transform-origin:0 50%;animation:logo linear both;animation-timeline:scroll(root block);animation-range:0px 120px}
+.logo-fixe{position:fixed;left:calc(max(0px,(100vw - 1120px) / 2) + 32px);top:72px;display:flex;align-items:center;height:56px;z-index:2;pointer-events:none;transform-origin:0 50%;}
 @keyframes logo{0%{transform:translate(0,0) rotate(0deg) scale(1)}100%{transform:translate(16px,calc(100vh - 190px - min(456px,48vh))) rotate(-90deg) scale(.7)}}
-.decale{animation:decale linear both;animation-timeline:scroll(root block);animation-range:0px 120px}
+.decale{}
 @keyframes decale{0%{padding-left:0}100%{padding-left:var(--decal,96px)}}
-.fade{animation:fade linear both;animation-timeline:scroll(root block);animation-range:0px 120px}
+.fade{}
 @keyframes fade{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-12px)}}
 .goutte{display:flex;align-items:center;height:56px}
 .goutte span{width:56px;height:56px;border-radius:0 100% 0 0}
@@ -185,6 +185,26 @@ window.addEventListener('mousemove',e=>{
   document.getElementById('p4').style.transform=f(24);
 });
 
+
+// Animation du titre et du logo au défilement, calculée en JavaScript (compatible tous navigateurs)
+const titreEl=document.querySelector('.titre'), logoEl=document.querySelector('.logo-fixe');
+const decaleEl=document.querySelector('.decale'), fadeEl=document.querySelector('.fade');
+function majDefilement(){
+  const vh=window.innerHeight, vw=window.innerWidth;
+  const p=Math.min(Math.max(window.scrollY/120,0),1);
+  const mobile=vw<=640;
+  const fs0=Math.min(96,vw*0.09), fs1=Math.min(48,vh*0.05);
+  titreEl.style.transform=`translate(${16*p}px,${(vh-231)*p}px) rotate(${-90*p}deg)`;
+  titreEl.style.fontSize=(fs0+(fs1-fs0)*p)+'px';
+  const lf=Math.min(456,vh*0.48), ls=1-0.3*p;
+  logoEl.style.transform=`translate(${16*p}px,${(vh-190-lf)*p}px) rotate(${-90*p}deg) scale(${ls})`;
+  decaleEl.style.paddingLeft=((mobile?60:96)*p)+'px';
+  fadeEl.style.opacity=String(1-p);
+  fadeEl.style.transform=`translateY(${-12*p}px)`;
+}
+window.addEventListener('scroll',majDefilement,{passive:true});
+window.addEventListener('resize',majDefilement);
+majDefilement();
 dessinerCategories();
 dessinerApplis();
 </script>
