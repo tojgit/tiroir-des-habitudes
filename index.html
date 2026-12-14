@@ -34,19 +34,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .goutte{display:flex;align-items:center;height:56px}
 .goutte span{width:56px;height:56px;border-radius:0 100% 0 0}
 .goutte span+span{margin-left:-10px}
+.decale{padding-left:96px}
 .wrap{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:72px 32px;display:flex;flex-direction:column;gap:56px}
 .fond{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .fond span{position:absolute;display:block}
 .fond .drift{display:block;width:100%;height:100%}
 @media (max-width:640px){
 .wrap{padding:40px 16px;gap:32px}
-.decale{--decal:60px}
-.grille{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
-.carte{padding:16px!important;border-radius:20px!important;gap:8px!important}
+.court{font-size:15px}
+.carte{padding:18px!important;border-radius:20px!important;gap:8px!important}
 .coin{width:64px!important;height:64px!important}
-.titre-carte{font-size:19px!important;padding-right:30px!important}
-.court{display:none!important}
 .fade{font-size:16px!important;line-height:1.5!important}
+.decale{padding-left:56px!important}
+.grille{grid-template-columns:minmax(0,1fr)!important}
+.titre-carte{padding-right:64px!important}
 }
 @media (prefers-reduced-motion: reduce){.grow,.drift,.reveal,.lift,.pill,.titre,.parallax,.decale,.fade,.logo-fixe{animation:none;transition:none}}
 </style>
@@ -192,13 +193,11 @@ const decaleEl=document.querySelector('.decale'), fadeEl=document.querySelector(
 function majDefilement(){
   const vh=window.innerHeight, vw=window.innerWidth;
   const p=Math.min(Math.max(window.scrollY/120,0),1);
-  const mobile=vw<=640;
   const fs0=Math.min(96,vw*0.09), fs1=Math.min(48,vh*0.05);
   titreEl.style.transform=`translate(${16*p}px,${(vh-231)*p}px) rotate(${-90*p}deg)`;
   titreEl.style.fontSize=(fs0+(fs1-fs0)*p)+'px';
   const lf=Math.min(456,vh*0.48), ls=1-0.3*p;
   logoEl.style.transform=`translate(${16*p}px,${(vh-190-lf)*p}px) rotate(${-90*p}deg) scale(${ls})`;
-  decaleEl.style.paddingLeft=((mobile?60:96)*p)+'px';
   fadeEl.style.opacity=String(1-p);
   fadeEl.style.transform=`translateY(${-12*p}px)`;
 }
