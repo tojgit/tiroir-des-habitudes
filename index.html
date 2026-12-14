@@ -24,7 +24,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
 @keyframes reveal{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 .titre{position:fixed;left:calc(max(0px,(100vw - 1120px) / 2) + 32px);top:146px;display:block;transform-origin:0 50%;z-index:2;pointer-events:none;font-family:Nunito,sans-serif;font-weight:900;font-size:min(96px,9vw);line-height:.95;letter-spacing:-1px;color:#1f2a44;white-space:nowrap}
-.logo-fixe{position:fixed;left:calc(max(0px,(100vw - 1120px) / 2) + 32px);top:72px;display:flex;align-items:center;height:56px;z-index:2;pointer-events:none;transform-origin:0 50%}
+#rail{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#rail .piece{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
+#rail .lettre{font-family:Nunito,sans-serif;font-weight:900;line-height:1;color:#1f2a44;white-space:pre}
+#rail .quart{border-radius:0 100% 0 0}
 .goutte{display:flex;align-items:center;height:56px}
 .goutte span{width:56px;height:56px;border-radius:0 100% 0 0}
 .goutte span+span{margin-left:-10px}
@@ -70,10 +73,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
   <div class="wrap">
     <header style="display:flex;flex-direction:column;gap:18px">
-      <div aria-hidden="true" class="goutte" style="visibility:hidden"><span style="background:#1f2a44"></span><span style="background:#3d5a45"></span><span style="background:#c9962f"></span><span style="background:#b8863a"></span></div>
-      <h1 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:96px;line-height:.95;letter-spacing:-1px;color:transparent;white-space:nowrap" id="titre-h1">Tiroir des Habitudes</h1>
-      <span aria-hidden="true" class="titre">Tiroir des Habitudes</span>
-      <div aria-hidden="true" class="logo-fixe goutte"><span style="background:#1f2a44"></span><span style="background:#3d5a45"></span><span style="background:#c9962f"></span><span style="background:#b8863a"></span></div>
+      <div aria-hidden="true" class="goutte" id="logo-place" style="visibility:hidden"><span style="background:#1f2a44"></span><span style="background:#3d5a45"></span><span style="background:#c9962f"></span><span style="background:#b8863a"></span></div>
+      <h1 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:min(96px,9vw);line-height:.95;letter-spacing:-1px;color:transparent;white-space:nowrap" id="titre-h1">Tiroir des Habitudes</h1>
+            <div aria-hidden="true" id="rail"></div>
       <p class="fade" style="margin:0;font-size:20px;line-height:1.6;color:#5e6372;max-width:600px">Des petites applis simples, utiles au quotidien. Un outil par besoin, sans compte obligatoire et sans publicité. Elles fonctionnent hors connexion et restent sur votre téléphone.</p>
     </header>
 
@@ -194,24 +196,66 @@ window.addEventListener('mousemove',e=>{
 });
 
 
-// Animation du titre et du logo au défilement, calculée en JavaScript (compatible tous navigateurs)
-const titreEl=document.querySelector('.titre'), logoEl=document.querySelector('.logo-fixe');
+// Animation du titre et du logo au défilement : chaque lettre, puis chaque quart de cercle,
+// part vers la gauche puis descend le long du bord de la fenêtre, l'un après l'autre.
+const rail=document.getElementById('rail'), h1=document.getElementById('titre-h1'), logoPlace=document.getElementById('logo-place');
 const decaleEl=document.querySelector('.decale'), fadeEl=document.querySelector('.fade');
-function majDefilement(){
-  const vh=window.innerHeight, vw=window.innerWidth;
-  const p=Math.min(Math.max(window.scrollY/120,0),1);
+const TEXTE='Tiroir des Habitudes', COULEURS_LOGO=['#1f2a44','#3d5a45','#c9962f','#b8863a'];
+const lettres=[...TEXTE].map(c=>{const e=document.createElement('span');e.className='piece lettre';e.textContent=c;rail.appendChild(e);return {e,c};});
+const quarts=COULEURS_LOGO.map(col=>{const e=document.createElement('span');e.className='piece quart';e.style.background=col;rail.appendChild(e);return {e};});
+const pieces=[...lettres,...quarts];
+const PLAGE=260, DECALAGE=0.035, R=22;
+let geo=null;
+const borne=(v,a=0,b=1)=>Math.min(Math.max(v,a),b);
+const lisse=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function mesurer(){
+  const vw=innerWidth, vh=innerHeight, sy=scrollY;
   const fs0=Math.min(96,vw*0.09), fs1=Math.min(48,vh*0.05);
-  titreEl.style.transform=`translate(${16*p}px,${(vh-231)*p}px) rotate(${-90*p}deg)`;
-  titreEl.style.fontSize=(fs0+(fs1-fs0)*p)+'px';
-  const lf=Math.min(456,vh*0.48), ls=1-0.3*p;
-  logoEl.style.transform=`translate(${16*p}px,${(vh-190-lf)*p}px) rotate(${-90*p}deg) scale(${ls})`;
-  decaleEl.style.paddingLeft=((vw<=640?60:96)*p)+'px';
-  fadeEl.style.opacity=String(1-p);
-  fadeEl.style.transform=`translateY(${-12*p}px)`;
+  const r=h1.getBoundingClientRect(), x0=r.left, cy0=r.top+sy+fs0*0.5;
+  let cum=0;
+  lettres.forEach(l=>{l.e.style.fontSize=fs0+'px';l.w0=l.e.offsetWidth;l.cx0=x0+cum+l.w0/2;l.cy0=cy0;cum+=l.w0-1;});
+  const colX=Math.min(16+fs1/2, lettres[0].cx0), bas=vh-24;
+  let cum1=0;
+  lettres.forEach(l=>{const w1=l.w0*fs1/fs0;l.cxF=colX;l.cyF=bas-cum1-w1/2;cum1+=w1-fs1/96;});
+  const hautTitre=bas-cum1, L1=56*0.7, pas=46*0.7;
+  const spans=logoPlace.querySelectorAll('span');
+  quarts.forEach((q,j)=>{const b=spans[j].getBoundingClientRect();q.cx0=b.left+b.width/2;q.cy0=b.top+sy+b.height/2;q.cxF=colX;q.cyF=hautTitre-12-L1/2-j*pas;});
+  geo={fs0,fs1,colX};
+  pieces.forEach(p=>{p.s0=Math.min(0,-(p.cx0-p.cxF));p.s1=Math.max(0,p.cyF-p.cy0);});
 }
+function placer(){
+  if(!geo) return;
+  const sy=scrollY, total=1+DECALAGE*(pieces.length-1);
+  const p=borne(sy/PLAGE)*total;
+  pieces.forEach((pc,i)=>{
+    const t=lisse(borne(p-DECALAGE*i));
+    const s=pc.s0+(pc.s1-pc.s0)*t;
+    const x=s<0?pc.cxF-s:pc.cxF, y=s<0?pc.cy0:pc.cy0+s;
+    const rot=-90*borne(s/R);
+    if(pc.c!==undefined){
+      const fs=geo.fs0+(geo.fs1-geo.fs0)*t;
+      pc.e.style.fontSize=fs+'px';
+      const w=pc.w0*fs/geo.fs0;
+      pc.e.style.transform=`translate(${x-w/2}px,${y-fs/2}px) rotate(${rot}deg)`;
+    }else{
+      const z=56*(1-0.3*t);
+      pc.e.style.width=pc.e.style.height=z+'px';
+      pc.e.style.transform=`translate(${x-z/2}px,${y-z/2}px) rotate(${rot}deg)`;
+    }
+  });
+  const q=borne(sy/PLAGE);
+  decaleEl.style.paddingLeft=((innerWidth<=640?60:96)*q)+'px';
+  const f=borne(sy/120);
+  fadeEl.style.opacity=String(1-f);
+  fadeEl.style.transform=`translateY(${-12*f}px)`;
+}
+let attente=false;
+function majDefilement(){ if(attente) return; attente=true; requestAnimationFrame(()=>{attente=false;placer();}); }
+function recalculer(){ mesurer(); placer(); }
 window.addEventListener('scroll',majDefilement,{passive:true});
-window.addEventListener('resize',majDefilement);
-majDefilement();
+window.addEventListener('resize',recalculer);
+recalculer();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(recalculer);
 dessinerCategories();
 dessinerApplis();
 </script>
