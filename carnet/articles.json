@@ -1,0 +1,29 @@
+[
+ {
+  "slug": "respiration-pilates",
+  "appli": "seances",
+  "titre": "Respirer en Pilates : les bases",
+  "resume": "La respiration latérale, quand inspirer, quand expirer, et les erreurs à éviter pour bien démarrer le Pilates.",
+  "lecture": "4 min",
+  "couleur": "#3d5a45",
+  "app_nom": "Séances poids du corps"
+ },
+ {
+  "slug": "regles-tarot",
+  "appli": "scores",
+  "titre": "Les règles du Tarot expliquées simplement",
+  "resume": "Distribution, contrats, déroulé des plis et calcul des points : tout pour jouer et compter une partie de Tarot à 3, 4 ou 5.",
+  "lecture": "6 min",
+  "couleur": "#e63946",
+  "app_nom": "Score de jeux"
+ },
+ {
+  "slug": "regles-501-flechettes",
+  "appli": "flechettes",
+  "titre": "Le 501 aux fléchettes : règles et finishs",
+  "resume": "Comment se joue le 501, pourquoi il faut finir sur un double, ce qu’est un bust, et les finishs à connaître.",
+  "lecture": "4 min",
+  "couleur": "#5b7083",
+  "app_nom": "Fléchettes"
+ }
+]

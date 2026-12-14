@@ -97,6 +97,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <h2 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:34px">Les applis</h2>
         <div class="grille" id="grille" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px"></div>
       </section>
+      <section id="carnet" style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:34px">Le Carnet</h2><a href="carnet/" style="font-weight:700;border-bottom:2px solid #c9962f">Tous les articles ›</a></div>
+        <p style="margin:0;color:#5e6372">Des articles courts pour aller plus loin avec les applis.</p>
+        <div class="grille" id="carnet-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px"></div>
+      </section>
       <footer style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid #e2d9c6;padding-top:24px;color:#5e6372;font-size:15px">
         <span>Gratuit · Hors connexion · Sans publicité</span>
         <span>Contact · Mentions légales</span>
@@ -144,6 +149,8 @@ const APPS = [
    desc:'Notez chaque jour trois petites choses positives, puis relisez-les le mois suivant.',
    detail:'Le journal reste sur votre téléphone par défaut. Un compte optionnel pourra garder vos réglages.', url:null}
 ];
+// Articles du Carnet (même liste que carnet/articles.json)
+const CARNET = [{"slug": "respiration-pilates", "appli": "seances", "titre": "Respirer en Pilates : les bases", "resume": "La respiration latérale, quand inspirer, quand expirer, et les erreurs à éviter pour bien démarrer le Pilates.", "lecture": "4 min", "couleur": "#3d5a45", "app_nom": "Séances poids du corps"}, {"slug": "regles-tarot", "appli": "scores", "titre": "Les règles du Tarot expliquées simplement", "resume": "Distribution, contrats, déroulé des plis et calcul des points : tout pour jouer et compter une partie de Tarot à 3, 4 ou 5.", "lecture": "6 min", "couleur": "#e63946", "app_nom": "Score de jeux"}, {"slug": "regles-501-flechettes", "appli": "flechettes", "titre": "Le 501 aux fléchettes : règles et finishs", "resume": "Comment se joue le 501, pourquoi il faut finir sur un double, ce qu’est un bust, et les finishs à connaître.", "lecture": "4 min", "couleur": "#5b7083", "app_nom": "Fléchettes"}];
 const CATEGORIES = ['Tous','Quotidien','Bien-être','Divertissement','Santé & sport','Culture'];
 let catCourante = 'Tous', ouverte = null, origine = null;
 
@@ -171,6 +178,7 @@ function dessinerApplis(){
           <h3 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:28px;line-height:1.1">${echapper(a.name)}</h3>
           <p style="margin:0;font-size:16px;line-height:1.55;color:#2f3646">${echapper(a.desc)}</p>
           <p style="margin:0;font-size:15px;line-height:1.6;color:#5e6372">${echapper(a.detail)}</p>
+          ${CARNET.some(c=>c.appli===a.id)?`<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">À lire dans le Carnet</b>${CARNET.filter(c=>c.appli===a.id).map(c=>`<a href="carnet/${c.slug}/" style="color:${a.color};font-weight:700">${echapper(c.titre)} ›</a>`).join('')}</div>`:''}
           ${lien}
         </div>
       </article>`;
@@ -311,8 +319,15 @@ function installer(url,nom){
   fond.addEventListener('click',ev=>{ if(ev.target===fond||ev.target.closest('[data-fermer]')) fond.remove(); });
   document.body.appendChild(fond);
 }
+function dessinerCarnet(){
+  document.getElementById('carnet-liste').innerHTML=CARNET.slice(0,6).map(c=>`<a class="lift" href="carnet/${c.slug}/" style="display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:24px;background:#fffdf8;border:1px solid #e2d9c6">
+    <span style="align-self:flex-start;font-size:12px;font-weight:800;color:${c.couleur};border:2px solid ${c.couleur};border-radius:999px;padding:3px 10px">${echapper(c.app_nom)}</span>
+    <b style="font-family:Nunito,sans-serif;font-weight:900;font-size:20px;line-height:1.2">${echapper(c.titre)}</b>
+    <span style="color:#5e6372;font-size:14px;line-height:1.5">${echapper(c.resume)}</span></a>`).join('');
+}
 dessinerCategories();
 dessinerApplis();
+dessinerCarnet();
 </script>
 </body>
 </html>
