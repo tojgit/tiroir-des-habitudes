@@ -3,6 +3,7 @@
 import os,html,json,sys
 sys.path.insert(0,os.path.dirname(__file__))
 from articles import ARTICLES
+from applis import APPS as APPLIS
 BASE=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))
 SITE="https://tojgit.github.io/tiroir-des-habitudes/"
 LOGO='<span class="logo" aria-hidden="true"><i style="background:#1f2a44"></i><i style="background:#3d5a45"></i><i style="background:#c9962f"></i><i style="background:#b8863a"></i></span>'
@@ -10,17 +11,22 @@ APPS={"seances":("Séances poids du corps","#3d5a45"),"scores":("Score de jeux",
 def mois(d):
     y,m,j=d.split('-');M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
     return f"{int(j)} {M[int(m)-1]} {y}"
-HEAD=lambda titre,desc,url:f"""<!doctype html>
+HEAD=lambda titre,desc,url,css=None,og="article",suffixe=" · Le Carnet du Tiroir des Habitudes",image=SITE+"og.png":f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(titre)} · Le Carnet du Tiroir des Habitudes</title>
+<title>{html.escape(titre)}{suffixe}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="article"><meta property="og:title" content="{html.escape(titre)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="{og}"><meta property="og:title" content="{html.escape(titre)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="{image}"><meta property="og:site_name" content="Tiroir des Habitudes">
+<link rel="icon" href="{SITE}favicon.svg" type="image/svg+xml"><link rel="icon" href="{SITE}favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{SITE}apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;600&display=swap">
-<link rel="stylesheet" href="{'../' if 'carnet/' in url and url.rstrip('/').split('/')[-1]!='carnet' else ''}carnet.css">
+<link rel="stylesheet" href="{css or (('../' if 'carnet/' in url and url.rstrip('/').split('/')[-1]!='carnet' else '')+'carnet.css')}">
 </head><body>"""
 def entete(prefix):
     return f"""<header class="ent"><a href="{prefix}../" class="marque">{LOGO}<span>Tiroir des Habitudes</span></a><a href="{prefix}" class="lien-carnet">Le Carnet</a></header>"""
+def page_lien(appli,prefix):
+    x=next((p for p in APPLIS if p['id']==appli and p.get('page')),None)
+    return f'<p class="petit"><a href="{prefix}applis/{x["page"]}/">Tout savoir sur l’appli {html.escape(x["name"])} ›</a></p>' if x else ''
 def article(a):
     url=SITE+"carnet/"+a["slug"]+"/"
     autres=[b for b in ARTICLES if b["slug"]!=a["slug"]]
@@ -33,7 +39,7 @@ def article(a):
 <p class="chapo">{html.escape(a['resume'])}</p>
 {a['corps']}
 <aside class="cta" style="--c:{a['couleur']}"><b>Essayez avec l’appli {html.escape(a['app_nom'])}</b><p>{html.escape(a['cta'])}</p>
-<div class="cta-btns"><a class="b plein" href="{a['app_url']}">Ouvrir l’appli</a><a class="b" href="{a['app_url']}?installer">Installer</a></div></aside>
+<div class="cta-btns"><a class="b plein" href="{a['app_url']}">Ouvrir l’appli</a><a class="b" href="{a['app_url']}?installer">Installer</a></div>{page_lien(a['appli'],'../../')}</aside>
 {('<nav class="autres"><h2>À lire aussi</h2>'+''.join(f'<a href="../{b["slug"]}/"><span class="etiquette" style="--c:{b["couleur"]}">{html.escape(b["app_nom"])}</span><b>{html.escape(b["titre"])}</b></a>' for b in autres)+'</nav>') if autres else ''}
 </main>
 <footer class="pied"><a href="../../">Tiroir des Habitudes</a> · Des petites applis simples, sans publicité</footer>
@@ -45,7 +51,7 @@ def index():
     url=SITE+"carnet/"
     chips='<button class="chip" data-f="" aria-pressed="true">Tous</button>'+''.join(f'<button class="chip" data-f="{k}" aria-pressed="false" style="--c:{c}">{html.escape(n)}</button>' for k,(n,c) in APPS.items() if any(a["appli"]==k for a in ARTICLES))
     cartes=''.join(f'<a class="carte" data-appli="{a["appli"]}" href="{a["slug"]}/"><span class="etiquette" style="--c:{a["couleur"]}">{html.escape(a["app_nom"])}</span><b>{html.escape(a["titre"])}</b><span>{html.escape(a["resume"])}</span><small>{a["lecture"]} de lecture</small></a>' for a in ARTICLES)
-    h=HEAD("Le Carnet","Conseils, règles de jeux et astuces autour des applis du Tiroir des Habitudes : Pilates, Tarot, fléchettes et plus.",url).replace('href="../carnet.css"','href="carnet.css"')+entete("")+f"""
+    h=HEAD("Le Carnet","Conseils, règles de jeux et astuces autour des applis du Tiroir des Habitudes : Pilates, Tarot, fléchettes et plus.",url,og="website").replace('href="../carnet.css"','href="carnet.css"')+entete("")+f"""
 <main class="liste">
 <h1>Le Carnet</h1>
 <p class="chapo">Des articles courts pour aller plus loin avec les applis : bien respirer, connaître les règles, progresser.</p>
@@ -94,14 +100,73 @@ th,td{padding:9px 14px;border-bottom:1px solid #e2d9c6;text-align:left}th{font-w
 .chip[aria-pressed="true"]{background:#fffdf8;border-color:var(--c,#1f2a44);border-width:2px}
 .pied{text-align:center;color:#5e6372;font-size:.9rem;padding:30px 20px 40px;border-top:1px solid #e2d9c6;max-width:760px;margin:0 auto}
 :focus-visible{outline:3px solid #c9962f;outline-offset:3px}
+.app-tete{display:flex;flex-direction:column;gap:12px}
+.app-tete .cta-btns{margin-top:6px}
+.captures{display:flex;gap:14px;overflow-x:auto;margin:26px -20px 0;padding:4px 20px 12px;scroll-snap-type:x mandatory}
+.captures figure{margin:0;flex:none;width:min(62vw,240px);scroll-snap-align:start}
+.captures img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid #e2d9c6;background:#fffdf8}
+.captures figcaption{font-size:.85rem;line-height:1.4;color:#5e6372;margin-top:8px}
+.faq details{background:#fffdf8;border:1px solid #e2d9c6;border-radius:18px;padding:12px 18px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq details p{margin:8px 0 2px}
+.autres a span:not(.etiquette){color:#5e6372;font-size:.95rem;line-height:1.5}
+.fil{font-size:.9rem;color:#5e6372;margin:0}.fil a{text-decoration:none;border-bottom:1px solid #e2d9c6}
 """
+
+# ---------- Pages des applis : applis/<page>/ ----------
+def page_appli(a):
+    url=SITE+"applis/"+a["page"]+"/";c=a["accent"]
+    arts=[b for b in ARTICLES if b["appli"]==a["id"]]
+    caps=a.get("captures",[])
+    j=[{"@context":"https://schema.org","@type":"WebApplication","name":a["name"],"url":a["url"],"description":a["meta"],
+        "applicationCategory":a["categorie_schema"],"operatingSystem":"Android, iOS, Windows, macOS (navigateur web)","inLanguage":"fr","isAccessibleForFree":True,
+        "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+        "screenshot":[SITE+"applis/captures/"+f for f,_ in caps],
+        "publisher":{"@type":"Organization","name":"Tiroir des Habitudes","url":SITE},
+        "mainEntityOfPage":url},
+       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Tiroir des Habitudes","item":SITE},
+        {"@type":"ListItem","position":2,"name":a["name"],"item":url}]},
+       {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q,r in a["faq"]]}]
+    figs=''.join(f'<figure><img src="../captures/{f}" alt="{html.escape(alt)}" width="390" height="780" loading="lazy"><figcaption>{html.escape(alt)}</figcaption></figure>' for f,alt in caps)
+    secs=''.join(f'<h2>{html.escape(ti)}</h2>\n{corps}\n' for ti,corps in a["sections"])
+    faq=''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(r)}</p></details>' for q,r in a["faq"])
+    liste_arts=('<nav class="autres"><h2>À lire dans le Carnet</h2>'+''.join(f'<a href="../../carnet/{b["slug"]}/"><span class="etiquette" style="--c:{b["couleur"]}">{html.escape(b["app_nom"])}</span><b>{html.escape(b["titre"])}</b></a>' for b in arts)+'</nav>') if arts else ''
+    autres=[x for x in APPLIS if x.get("page") and x["id"]!=a["id"]]
+    liste_autres='<nav class="autres"><h2>Les autres applis du Tiroir</h2>'+''.join(f'<a href="../{x["page"]}/"><span class="etiquette" style="--c:{x["accent"]}">{html.escape(x["cat"])}</span><b>{html.escape(x["name"])}</b><span>{html.escape(x["short"])}</span></a>' for x in autres)+'</nav>'
+    h=HEAD(a["titre_page"],a["meta"],url,css="../../carnet/carnet.css",og="website",suffixe="",image=SITE+"applis/og/"+a["page"]+".png")+f"""<header class="ent"><a href="../../" class="marque">{LOGO}<span>Tiroir des Habitudes</span></a><a href="../../carnet/" class="lien-carnet">Le Carnet</a></header>
+<main class="art">
+<p class="fil"><a href="../../">Les applis</a> › {html.escape(a['name'])}</p>
+<div class="app-tete">
+<p class="etiquette" style="--c:{c}">{html.escape(a['cat'])} · Gratuit · Sans publicité</p>
+<h1>{html.escape(a['name'])}</h1>
+<p class="chapo">{html.escape(a['intro'])}</p>
+<div class="cta-btns" style="--c:{c}"><a class="b plein" href="{a['url']}">Ouvrir l’appli</a><a class="b" href="{a['url']}?installer">Installer</a></div>
+</div>
+<div class="captures">{figs}</div>
+{secs}
+<h2>Questions fréquentes</h2>
+<div class="faq">{faq}</div>
+<aside class="cta" style="--c:{c}"><b>Essayez {html.escape(a['name'])}</b><p>Elle s’ouvre dans le navigateur, sans téléchargement ni inscription, et s’installe sur l’écran d’accueil en un geste.</p>
+<div class="cta-btns"><a class="b plein" href="{a['url']}">Ouvrir l’appli</a><a class="b" href="{a['url']}?installer">Installer</a></div></aside>
+{liste_arts}
+{liste_autres}
+</main>
+<footer class="pied"><a href="../../">Tiroir des Habitudes</a> · Des petites applis simples, sans publicité</footer>
+{''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>' for x in j)}
+</body></html>"""
+    os.makedirs(f"{BASE}/applis/{a['page']}",exist_ok=True)
+    open(f"{BASE}/applis/{a['page']}/index.html","w",encoding="utf-8").write(h)
 os.makedirs(f"{BASE}/carnet",exist_ok=True)
 open(f"{BASE}/carnet/carnet.css","w",encoding="utf-8").write(CSS)
 for a in ARTICLES: article(a)
+for a in APPLIS:
+    if a.get('page'): page_appli(a)
 index()
 # Plan du site et robots pour les moteurs de recherche
-urls=[SITE,SITE+"carnet/"]+[SITE+"carnet/"+a["slug"]+"/" for a in ARTICLES]
-open(f"{BASE}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f"  <url><loc>{u}</loc></url>\n" for u in urls)+'</urlset>\n')
+derniere=max(a["date"] for a in ARTICLES)
+urls=[(SITE,None),(SITE+"carnet/",derniere)]+[(SITE+"applis/"+a["page"]+"/",None) for a in APPLIS if a.get("page")]+[(SITE+"carnet/"+a["slug"]+"/",a["date"]) for a in ARTICLES]
+open(f"{BASE}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f"  <url><loc>{u}</loc>"+(f"<lastmod>{d}</lastmod>" if d else "")+"</url>\n" for u,d in urls)+'</urlset>\n')
 open(f"{BASE}/robots.txt","w").write("User-agent: *\nAllow: /\nSitemap: "+SITE+"sitemap.xml\n")
 # Liste des articles pour le hub (lue par index.html)
 open(f"{BASE}/carnet/articles.json","w",encoding="utf-8").write(json.dumps([{k:a[k] for k in ("slug","appli","titre","resume","lecture","couleur","app_nom")} for a in ARTICLES],ensure_ascii=False,indent=1))
@@ -110,5 +175,52 @@ import re
 idx=f"{BASE}/index.html";t=open(idx,encoding="utf-8").read()
 liste=json.dumps([{k:a[k] for k in ("slug","appli","titre","resume","lecture","couleur","app_nom")} for a in ARTICLES],ensure_ascii=False)
 t,n=re.subn(r"const CARNET = .*?;\n","const CARNET = "+liste.replace("\\","\\\\")+";\n",t,count=1,flags=re.S)
-assert n==1;open(idx,"w",encoding="utf-8").write(t)
+assert n==1
+# ---------- Page d'accueil lisible sans JavaScript (moteurs de recherche) ----------
+# Les cartes sont écrites dans le HTML ; le script de la page les redessine ensuite à l'identique.
+e=lambda s:html.escape(str(s))
+COULEURS_CAT={'Tous':'#1f2a44','Quotidien':'#c9962f','Bien-être':'#3d5a45','Divertissement':'#5b7083','Santé & sport':'#b8863a','Culture':'#1f2a44'}
+def bouton_cat(c):
+    col=COULEURS_CAT[c];actif=c=='Tous'
+    return f'<button class="pill" data-cat="{e(c)}" aria-pressed="{"true" if actif else "false"}" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid {col if actif else "#e2d9c6"};background:{"#fffdf8" if actif else "transparent"};color:#1f2a44;font-weight:700;font-size:15px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:999px;background:{col}"></span>{e(c)}</button>'
+TONS={'Disponible':'#3d5a45','En préparation':'#b8863a'}
+def carte_appli(a):
+    ton=TONS.get(a['status'],'#5e6372')
+    return f"""<button class="lift reveal carte" data-open="{a['id']}" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:{a['color']}"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:{ton};border:2px solid {ton};border-radius:999px;padding:2px 10px">{e(a['status'])}</span>
+      <span style="font-size:13px;font-weight:700;color:{a['color']}">{e(a['cat'])}</span>
+      <h3 class="titre-carte">{e(a['name'])}</h3>
+      <p class="court">{e(a['short'])}</p>
+    </button>"""
+def carte_carnet(c):
+    return f"""<a class="lift" href="carnet/{c['slug']}/" style="display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:24px;background:#fffdf8;border:1px solid #e2d9c6">
+    <span style="align-self:flex-start;font-size:12px;font-weight:800;color:{c['couleur']};border:2px solid {c['couleur']};border-radius:999px;padding:3px 10px">{e(c['app_nom'])}</span>
+    <b style="font-family:Nunito,sans-serif;font-weight:900;font-size:20px;line-height:1.2">{e(c['titre'])}</b>
+    <span style="color:#5e6372;font-size:14px;line-height:1.5">{e(c['resume'])}</span></a>"""
+def remplir(t,ident,contenu):
+    t,n=re.subn(r'(id="'+ident+r'"[^>]*>).*?(</(?:div|nav)>)',lambda m:m.group(1)+contenu+m.group(2),t,count=1,flags=re.S);assert n==1,ident;return t
+def entre(t,nom,contenu):
+    t,n=re.subn(r'(<!-- '+nom+r' [^>]*-->).*?(<!-- /'+nom+r' -->)',lambda m:m.group(1)+contenu+m.group(2),t,count=1,flags=re.S);assert n==1,nom;return t
+t=remplir(t,"cats",''.join(bouton_cat(c) for c in COULEURS_CAT))
+t=remplir(t,"grille",''.join(carte_appli(a) for a in APPLIS))
+t=remplir(t,"carnet-liste",''.join(carte_carnet(a) for a in ARTICLES[:6]))
+champs=("id","name","status","cat","color","short","desc","detail","url","page")
+apps_js=",\n".join("  "+json.dumps({k:a.get(k) for k in champs},ensure_ascii=False) for a in APPLIS)
+t,n=re.subn(r"const APPS = \[.*?\];\n",lambda m:"const APPS = [\n"+apps_js+"\n];\n",t,count=1,flags=re.S);assert n==1
+t=entre(t,"liens-applis",''.join(f'<a href="applis/{a["page"]}/" style="border-bottom:1px solid #e2d9c6">{e(a["name"])}</a>' for a in APPLIS if a.get("page"))+'<a href="carnet/" style="border-bottom:1px solid #e2d9c6">Le Carnet</a>')
+desc_site="Des petites applis simples, utiles au quotidien. Sans compte obligatoire et sans publicité."
+ld=[{"@context":"https://schema.org","@type":"WebSite","name":"Tiroir des Habitudes","url":SITE,"inLanguage":"fr","description":desc_site},
+    {"@context":"https://schema.org","@type":"Organization","name":"Tiroir des Habitudes","url":SITE,"logo":SITE+"apple-touch-icon.png"},
+    {"@context":"https://schema.org","@type":"ItemList","name":"Les applis du Tiroir des Habitudes","itemListElement":[{"@type":"ListItem","position":i+1,"url":SITE+"applis/"+a["page"]+"/","name":a["name"]} for i,a in enumerate(x for x in APPLIS if x.get("page"))]}]
+seo=f"""
+<link rel="canonical" href="{SITE}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tiroir des Habitudes"><meta property="og:title" content="Tiroir des Habitudes"><meta property="og:description" content="{e(desc_site)}"><meta property="og:url" content="{SITE}"><meta property="og:image" content="{SITE}og.png"><meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f6f1e7">
+{''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>' for x in ld)}
+"""
+t=entre(t,"seo",seo)
+open(idx,"w",encoding="utf-8").write(t)
 print("ok",len(ARTICLES))

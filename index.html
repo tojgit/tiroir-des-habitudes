@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tiroir des Habitudes</title>
 <meta name="description" content="Des petites applis simples, utiles au quotidien. Sans compte obligatoire et sans publicité.">
+<!-- seo : généré par outils/carnet/gen.py -->
+<link rel="canonical" href="https://tojgit.github.io/tiroir-des-habitudes/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tiroir des Habitudes"><meta property="og:title" content="Tiroir des Habitudes"><meta property="og:description" content="Des petites applis simples, utiles au quotidien. Sans compte obligatoire et sans publicité."><meta property="og:url" content="https://tojgit.github.io/tiroir-des-habitudes/"><meta property="og:image" content="https://tojgit.github.io/tiroir-des-habitudes/og.png"><meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f6f1e7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Tiroir des Habitudes", "url": "https://tojgit.github.io/tiroir-des-habitudes/", "inLanguage": "fr", "description": "Des petites applis simples, utiles au quotidien. Sans compte obligatoire et sans publicité."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Tiroir des Habitudes", "url": "https://tojgit.github.io/tiroir-des-habitudes/", "logo": "https://tojgit.github.io/tiroir-des-habitudes/apple-touch-icon.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Les applis du Tiroir des Habitudes", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://tojgit.github.io/tiroir-des-habitudes/applis/seances-poids-du-corps/", "name": "Séances poids du corps"}, {"@type": "ListItem", "position": 2, "url": "https://tojgit.github.io/tiroir-des-habitudes/applis/flechettes/", "name": "Fléchettes"}, {"@type": "ListItem", "position": 3, "url": "https://tojgit.github.io/tiroir-des-habitudes/applis/score-de-jeux/", "name": "Score de jeux"}]}</script>
+<!-- /seo -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;600&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -92,17 +100,75 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </header>
 
     <div class="decale">
-      <nav aria-label="Catégories" id="cats" style="display:flex;gap:10px;flex-wrap:wrap"></nav>
+      <nav aria-label="Catégories" id="cats" style="display:flex;gap:10px;flex-wrap:wrap"><button class="pill" data-cat="Tous" aria-pressed="true" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid #1f2a44;background:#fffdf8;color:#1f2a44;font-weight:700;font-size:15px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:999px;background:#1f2a44"></span>Tous</button><button class="pill" data-cat="Quotidien" aria-pressed="false" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid #e2d9c6;background:transparent;color:#1f2a44;font-weight:700;font-size:15px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:999px;background:#c9962f"></span>Quotidien</button><button class="pill" data-cat="Bien-être" aria-pressed="false" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid #e2d9c6;background:transparent;color:#1f2a44;font-weight:700;font-size:15px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:999px;background:#3d5a45"></span>Bien-être</button><button class="pill" data-cat="Divertissement" aria-pressed="false" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid #e2d9c6;background:transparent;color:#1f2a44;font-weight:700;font-size:15px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:999px;background:#5b7083"></span>Divertissement</button><button class="pill" data-cat="Santé &amp; sport" aria-pressed="false" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid #e2d9c6;background:transparent;color:#1f2a44;font-weight:700;font-size:15px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:999px;background:#b8863a"></span>Santé &amp; sport</button><button class="pill" data-cat="Culture" aria-pressed="false" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid #e2d9c6;background:transparent;color:#1f2a44;font-weight:700;font-size:15px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:999px;background:#1f2a44"></span>Culture</button></nav>
       <section id="applis" style="display:flex;flex-direction:column;gap:20px">
         <h2 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:34px">Les applis</h2>
-        <div class="grille" id="grille" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px"></div>
+        <div class="grille" id="grille" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px"><button class="lift reveal carte" data-open="seances" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:#3d5a45"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#3d5a45;border:2px solid #3d5a45;border-radius:999px;padding:2px 10px">Disponible</span>
+      <span style="font-size:13px;font-weight:700;color:#3d5a45">Santé &amp; sport</span>
+      <h3 class="titre-carte">Séances poids du corps</h3>
+      <p class="court">Séances de musculation et de poids du corps, Pilates inclus, avec une carte à partager.</p>
+    </button><button class="lift reveal carte" data-open="flechettes" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:#5b7083"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#3d5a45;border:2px solid #3d5a45;border-radius:999px;padding:2px 10px">Disponible</span>
+      <span style="font-size:13px;font-weight:700;color:#5b7083">Divertissement</span>
+      <h3 class="titre-carte">Fléchettes</h3>
+      <p class="court">Compter les points d&#x27;une partie de fléchettes, sans rien noter sur papier.</p>
+    </button><button class="lift reveal carte" data-open="respiration" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:#3d5a45"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#5e6372;border:2px solid #5e6372;border-radius:999px;padding:2px 10px">Bientôt</span>
+      <span style="font-size:13px;font-weight:700;color:#3d5a45">Bien-être</span>
+      <h3 class="titre-carte">Respiration guidée</h3>
+      <p class="court">Cohérence cardiaque et respiration carrée, avec un cercle qui guide le souffle.</p>
+    </button><button class="lift reveal carte" data-open="habitudes" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:#c9962f"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#5e6372;border:2px solid #5e6372;border-radius:999px;padding:2px 10px">Bientôt</span>
+      <span style="font-size:13px;font-weight:700;color:#c9962f">Quotidien</span>
+      <h3 class="titre-carte">Suivi d&#x27;habitudes</h3>
+      <p class="court">Une case par jour, une série qui se compte, sans compte ni notification.</p>
+    </button><button class="lift reveal carte" data-open="lecture" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:#1f2a44"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#5e6372;border:2px solid #5e6372;border-radius:999px;padding:2px 10px">Bientôt</span>
+      <span style="font-size:13px;font-weight:700;color:#1f2a44">Culture</span>
+      <h3 class="titre-carte">Lecture</h3>
+      <p class="court">Noter les pages lues, avec un objectif et une série de jours.</p>
+    </button><button class="lift reveal carte" data-open="scores" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:#5b7083"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#3d5a45;border:2px solid #3d5a45;border-radius:999px;padding:2px 10px">Disponible</span>
+      <span style="font-size:13px;font-weight:700;color:#5b7083">Divertissement</span>
+      <h3 class="titre-carte">Score de jeux</h3>
+      <p class="court">Les points du Tarot, de la Belote, du Skyjo, du Yams ou du Mölkky, sans papier.</p>
+    </button><button class="lift reveal carte" data-open="menage" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:#c9962f"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#5e6372;border:2px solid #5e6372;border-radius:999px;padding:2px 10px">Bientôt</span>
+      <span style="font-size:13px;font-weight:700;color:#c9962f">Quotidien</span>
+      <h3 class="titre-carte">Routine ménage</h3>
+      <p class="court">Des tâches par pièce et par fréquence, avec ce qui reste à faire.</p>
+    </button><button class="lift reveal carte" data-open="gratitude" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:#3d5a45"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#5e6372;border:2px solid #5e6372;border-radius:999px;padding:2px 10px">Bientôt</span>
+      <span style="font-size:13px;font-weight:700;color:#3d5a45">Bien-être</span>
+      <h3 class="titre-carte">Journal de gratitude</h3>
+      <p class="court">Trois petites phrases par jour, relues le mois suivant, sur votre téléphone.</p>
+    </button></div>
       </section>
       <section id="carnet" style="display:flex;flex-direction:column;gap:16px">
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:34px">Le Carnet</h2><a href="carnet/" style="font-weight:700;border-bottom:2px solid #c9962f">Tous les articles ›</a></div>
         <p style="margin:0;color:#5e6372">Des articles courts pour aller plus loin avec les applis.</p>
-        <div class="grille" id="carnet-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px"></div>
+        <div class="grille" id="carnet-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px"><a class="lift" href="carnet/respiration-pilates/" style="display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:24px;background:#fffdf8;border:1px solid #e2d9c6">
+    <span style="align-self:flex-start;font-size:12px;font-weight:800;color:#3d5a45;border:2px solid #3d5a45;border-radius:999px;padding:3px 10px">Séances poids du corps</span>
+    <b style="font-family:Nunito,sans-serif;font-weight:900;font-size:20px;line-height:1.2">Respirer en Pilates : les bases</b>
+    <span style="color:#5e6372;font-size:14px;line-height:1.5">La respiration latérale, quand inspirer, quand expirer, et les erreurs à éviter pour bien démarrer le Pilates.</span></a><a class="lift" href="carnet/regles-tarot/" style="display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:24px;background:#fffdf8;border:1px solid #e2d9c6">
+    <span style="align-self:flex-start;font-size:12px;font-weight:800;color:#e63946;border:2px solid #e63946;border-radius:999px;padding:3px 10px">Score de jeux</span>
+    <b style="font-family:Nunito,sans-serif;font-weight:900;font-size:20px;line-height:1.2">Les règles du Tarot expliquées simplement</b>
+    <span style="color:#5e6372;font-size:14px;line-height:1.5">Distribution, contrats, déroulé des plis et calcul des points : tout pour jouer et compter une partie de Tarot à 3, 4 ou 5.</span></a><a class="lift" href="carnet/regles-501-flechettes/" style="display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:24px;background:#fffdf8;border:1px solid #e2d9c6">
+    <span style="align-self:flex-start;font-size:12px;font-weight:800;color:#5b7083;border:2px solid #5b7083;border-radius:999px;padding:3px 10px">Fléchettes</span>
+    <b style="font-family:Nunito,sans-serif;font-weight:900;font-size:20px;line-height:1.2">Le 501 aux fléchettes : règles et finishs</b>
+    <span style="color:#5e6372;font-size:14px;line-height:1.5">Comment se joue le 501, pourquoi il faut finir sur un double, ce qu’est un bust, et les finishs à connaître.</span></a></div>
       </section>
       <footer style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid #e2d9c6;padding-top:24px;color:#5e6372;font-size:15px">
+        <nav aria-label="Pages des applis" style="display:flex;gap:6px 18px;flex-wrap:wrap"><!-- liens-applis : généré par outils/carnet/gen.py --><a href="applis/seances-poids-du-corps/" style="border-bottom:1px solid #e2d9c6">Séances poids du corps</a><a href="applis/flechettes/" style="border-bottom:1px solid #e2d9c6">Fléchettes</a><a href="applis/score-de-jeux/" style="border-bottom:1px solid #e2d9c6">Score de jeux</a><a href="carnet/" style="border-bottom:1px solid #e2d9c6">Le Carnet</a><!-- /liens-applis --></nav>
         <span>Gratuit · Hors connexion · Sans publicité</span>
         <span>Contact · Mentions légales</span>
       </footer>
@@ -112,42 +178,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <script>
 const COULEURS_CAT = {'Tous':'#1f2a44','Quotidien':'#c9962f','Bien-être':'#3d5a45','Divertissement':'#5b7083','Santé & sport':'#b8863a','Culture':'#1f2a44'};
+// Liste des applis : générée depuis outils/carnet/applis.py par gen.py
 const APPS = [
-  {id:'seances', name:'Séances poids du corps', status:'Disponible', cat:'Santé & sport', color:'#3d5a45',
-   short:'Séances de musculation et de poids du corps, Pilates inclus, avec une carte à partager.',
-   desc:'Des séances guidées au poids du corps, avec des thèmes variés et une carte récapitulative à partager.',
-   detail:"Le Pilates et les étirements sont inclus. L'appli fonctionne hors connexion.",
-   url:'https://tojgit.github.io/seance-poids-du-corps/'},
-  {id:'flechettes', name:'Fléchettes', status:'Disponible', cat:'Divertissement', color:'#5b7083',
-   short:"Compter les points d'une partie de fléchettes, sans rien noter sur papier.",
-   desc:'Un compteur de fléchettes pour suivre chaque volée et le score de chaque joueur.',
-   detail:'Compte, amis et classement optionnels. Fonctionne hors connexion.',
-   url:'https://tojgit.github.io/fleches-pwa/'},
-  {id:'respiration', name:'Respiration guidée', status:'Bientôt', cat:'Bien-être', color:'#3d5a45',
-   short:'Cohérence cardiaque et respiration carrée, avec un cercle qui guide le souffle.',
-   desc:'Un cercle qui se dilate et se contracte pour guider votre inspiration et votre expiration.',
-   detail:'Plusieurs rythmes au choix, avec un minuteur simple.', url:null},
-  {id:'habitudes', name:"Suivi d'habitudes", status:'Bientôt', cat:'Quotidien', color:'#c9962f',
-   short:'Une case par jour, une série qui se compte, sans compte ni notification.',
-   desc:'Cochez vos habitudes chaque jour et suivez la série en cours.',
-   detail:'Tout reste sur le téléphone par défaut. Un compte optionnel pourra garder vos réglages.', url:null},
-  {id:'lecture', name:'Lecture', status:'Bientôt', cat:'Culture', color:'#1f2a44',
-   short:'Noter les pages lues, avec un objectif et une série de jours.',
-   desc:'Notez vos pages lues chaque jour et suivez votre objectif de lecture.',
-   detail:'Un tableau simple pour voir votre progression.', url:null},
-  {id:'scores', name:'Score de jeux', status:'Disponible', cat:'Divertissement', color:'#5b7083',
-   short:'Les points du Tarot, de la Belote, du Skyjo, du Yams ou du Mölkky, sans papier.',
-   desc:'Choisissez le jeu, ajoutez les joueurs et notez les points : l’appli fait les totaux et annonce le gagnant.',
-   detail:'Historique des parties, compte et amis optionnels. Fonctionne hors connexion.',
-   url:'https://tojgit.github.io/score-de-jeux/'},
-  {id:'menage', name:'Routine ménage', status:'Bientôt', cat:'Quotidien', color:'#c9962f',
-   short:'Des tâches par pièce et par fréquence, avec ce qui reste à faire.',
-   desc:'Un programme de tâches ménagères réparties par pièce et par fréquence.',
-   detail:'Un rappel visuel de ce qui reste à faire cette semaine.', url:null},
-  {id:'gratitude', name:'Journal de gratitude', status:'Bientôt', cat:'Bien-être', color:'#3d5a45',
-   short:'Trois petites phrases par jour, relues le mois suivant, sur votre téléphone.',
-   desc:'Notez chaque jour trois petites choses positives, puis relisez-les le mois suivant.',
-   detail:'Le journal reste sur votre téléphone par défaut. Un compte optionnel pourra garder vos réglages.', url:null}
+  {"id": "seances", "name": "Séances poids du corps", "status": "Disponible", "cat": "Santé & sport", "color": "#3d5a45", "short": "Séances de musculation et de poids du corps, Pilates inclus, avec une carte à partager.", "desc": "Des séances guidées au poids du corps, avec des thèmes variés et une carte récapitulative à partager.", "detail": "Le Pilates et les étirements sont inclus. L'appli fonctionne hors connexion.", "url": "https://tojgit.github.io/seance-poids-du-corps/", "page": "seances-poids-du-corps"},
+  {"id": "flechettes", "name": "Fléchettes", "status": "Disponible", "cat": "Divertissement", "color": "#5b7083", "short": "Compter les points d'une partie de fléchettes, sans rien noter sur papier.", "desc": "Un compteur de fléchettes pour suivre chaque volée et le score de chaque joueur.", "detail": "Compte, amis et classement optionnels. Fonctionne hors connexion.", "url": "https://tojgit.github.io/fleches-pwa/", "page": "flechettes"},
+  {"id": "respiration", "name": "Respiration guidée", "status": "Bientôt", "cat": "Bien-être", "color": "#3d5a45", "short": "Cohérence cardiaque et respiration carrée, avec un cercle qui guide le souffle.", "desc": "Un cercle qui se dilate et se contracte pour guider votre inspiration et votre expiration.", "detail": "Plusieurs rythmes au choix, avec un minuteur simple.", "url": null, "page": null},
+  {"id": "habitudes", "name": "Suivi d'habitudes", "status": "Bientôt", "cat": "Quotidien", "color": "#c9962f", "short": "Une case par jour, une série qui se compte, sans compte ni notification.", "desc": "Cochez vos habitudes chaque jour et suivez la série en cours.", "detail": "Tout reste sur le téléphone par défaut. Un compte optionnel pourra garder vos réglages.", "url": null, "page": null},
+  {"id": "lecture", "name": "Lecture", "status": "Bientôt", "cat": "Culture", "color": "#1f2a44", "short": "Noter les pages lues, avec un objectif et une série de jours.", "desc": "Notez vos pages lues chaque jour et suivez votre objectif de lecture.", "detail": "Un tableau simple pour voir votre progression.", "url": null, "page": null},
+  {"id": "scores", "name": "Score de jeux", "status": "Disponible", "cat": "Divertissement", "color": "#5b7083", "short": "Les points du Tarot, de la Belote, du Skyjo, du Yams ou du Mölkky, sans papier.", "desc": "Choisissez le jeu, ajoutez les joueurs et notez les points : l’appli fait les totaux et annonce le gagnant.", "detail": "Historique des parties, compte et amis optionnels. Fonctionne hors connexion.", "url": "https://tojgit.github.io/score-de-jeux/", "page": "score-de-jeux"},
+  {"id": "menage", "name": "Routine ménage", "status": "Bientôt", "cat": "Quotidien", "color": "#c9962f", "short": "Des tâches par pièce et par fréquence, avec ce qui reste à faire.", "desc": "Un programme de tâches ménagères réparties par pièce et par fréquence.", "detail": "Un rappel visuel de ce qui reste à faire cette semaine.", "url": null, "page": null},
+  {"id": "gratitude", "name": "Journal de gratitude", "status": "Bientôt", "cat": "Bien-être", "color": "#3d5a45", "short": "Trois petites phrases par jour, relues le mois suivant, sur votre téléphone.", "desc": "Notez chaque jour trois petites choses positives, puis relisez-les le mois suivant.", "detail": "Le journal reste sur votre téléphone par défaut. Un compte optionnel pourra garder vos réglages.", "url": null, "page": null}
 ];
 // Articles du Carnet (même liste que carnet/articles.json)
 const CARNET = [{"slug": "respiration-pilates", "appli": "seances", "titre": "Respirer en Pilates : les bases", "resume": "La respiration latérale, quand inspirer, quand expirer, et les erreurs à éviter pour bien démarrer le Pilates.", "lecture": "4 min", "couleur": "#3d5a45", "app_nom": "Séances poids du corps"}, {"slug": "regles-tarot", "appli": "scores", "titre": "Les règles du Tarot expliquées simplement", "resume": "Distribution, contrats, déroulé des plis et calcul des points : tout pour jouer et compter une partie de Tarot à 3, 4 ou 5.", "lecture": "6 min", "couleur": "#e63946", "app_nom": "Score de jeux"}, {"slug": "regles-501-flechettes", "appli": "flechettes", "titre": "Le 501 aux fléchettes : règles et finishs", "resume": "Comment se joue le 501, pourquoi il faut finir sur un double, ce qu’est un bust, et les finishs à connaître.", "lecture": "4 min", "couleur": "#5b7083", "app_nom": "Fléchettes"}];
@@ -179,6 +219,7 @@ function dessinerApplis(){
           <p style="margin:0;font-size:16px;line-height:1.55;color:#2f3646">${echapper(a.desc)}</p>
           <p style="margin:0;font-size:15px;line-height:1.6;color:#5e6372">${echapper(a.detail)}</p>
           ${CARNET.some(c=>c.appli===a.id)?`<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">À lire dans le Carnet</b>${CARNET.filter(c=>c.appli===a.id).map(c=>`<a href="carnet/${c.slug}/" style="color:${a.color};font-weight:700">${echapper(c.titre)} ›</a>`).join('')}</div>`:''}
+          ${a.page?`<a href="applis/${a.page}/" style="align-self:flex-start;font-weight:700;border-bottom:2px solid ${a.color}">Tout savoir sur l’appli ›</a>`:''}
           ${lien}
         </div>
       </article>`;
