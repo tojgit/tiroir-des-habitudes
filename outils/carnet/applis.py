@@ -1,0 +1,104 @@
+# Les applis du Tiroir des Habitudes : une seule liste pour la page d'accueil et les pages d'applis.
+# Après une modification, lancez « python3 outils/carnet/gen.py ».
+# - Les champs id, name, status, cat, color, short, desc, detail, url alimentent les cartes de l'accueil.
+# - Une appli « Disponible » avec un champ "page" a sa propre page : applis/<page>/ (texte, captures, questions).
+# - Les captures sont dans applis/captures/ (téléphone, 390 × 780, en 2x).
+APPS=[
+{"id":"seances","name":"Séances poids du corps","status":"Disponible","cat":"Santé & sport","color":"#3d5a45",
+ "short":"Séances de musculation et de poids du corps, Pilates inclus, avec une carte à partager.",
+ "desc":"Des séances guidées au poids du corps, avec des thèmes variés et une carte récapitulative à partager.",
+ "detail":"Le Pilates et les étirements sont inclus. L'appli fonctionne hors connexion.",
+ "url":"https://tojgit.github.io/seance-poids-du-corps/",
+ "page":"seances-poids-du-corps","accent":"#3d5a45","categorie_schema":"HealthApplication",
+ "titre_page":"Séances poids du corps : appli gratuite de musculation, Pilates et étirements",
+ "meta":"Appli gratuite de séances au poids du corps : full body, abdos, cardio, Pilates, étirements. Minuteur guidé à la voix, 3 niveaux, sans publicité, hors connexion.",
+ "intro":"Choisissez un thème et votre niveau du jour : l’appli compose une séance complète, avec échauffement, circuit et retour au calme, puis vous guide à la voix exercice après exercice. Pas besoin de matériel, mais si vous avez une kettlebell ou des haltères, elle s’en sert.",
+ "sections":[
+  ("Une séance prête en deux gestes","""<p>Sept thèmes au choix : <b>Full body</b>, <b>Haut du corps</b>, <b>Bas du corps</b>, <b>Abdos &amp; gainage</b>, <b>Étirements &amp; gainage doux</b>, <b>Pilates</b> et <b>Cardio</b>. Pour chaque thème, l’appli tire un exercice par type de mouvement, en évitant ceux de vos dernières séances, pour varier sans y penser.</p>
+<p>Trois niveaux règlent le rythme : <b>Doux</b> (30 s d’effort, 30 s de récupération, 2 tours) pour une reprise ou un jour de petite forme, <b>Normal</b> (40 s / 20 s, 3 tours) pour la séance classique, <b>Intense</b> (45 s / 15 s, 4 tours) pour les jours de grande motivation.</p>"""),
+  ("Avec ou sans matériel","""<p>Cochez ce que vous avez sous la main : chaise ou banc, kettlebell, haltères, élastique, barre de traction, corde à sauter. Les exercices s’adaptent, et l’appli propose une charge conseillée quand un exercice se fait avec un poids. Un exercice vous gêne ? Excluez-le, il ne sera plus proposé.</p>"""),
+  ("Un minuteur qui parle","""<p>Le minuteur annonce chaque exercice, compte l’effort et la récupération avec des bips et des vibrations, et montre une figurine de la position. La fiche détail explique chaque mouvement. En Pilates, chaque exercice a son rythme de respiration, rappelé pendant la position.</p>"""),
+  ("Votre progression, à partager si vous voulez","""<p>Chaque séance terminée rejoint l’historique, avec des statistiques par zone du corps. À la fin, une carte image récapitule la durée, les exercices et l’effort, prête à être envoyée. Les indicateurs personnels (énergie, gêne, remarques) ne sont jamais partagés.</p>"""),
+ ],
+ "faq":[
+  ("L’appli est-elle gratuite ?","Oui, entièrement, et sans publicité."),
+  ("Faut-il créer un compte ?","Non. Un compte optionnel, par e-mail et sans mot de passe, sert seulement à retrouver son matériel et son historique sur plusieurs appareils."),
+  ("Fonctionne-t-elle sans connexion ?","Oui. Une fois ouverte une première fois, ou installée sur l’écran d’accueil, elle fonctionne hors connexion."),
+  ("Combien de temps dure une séance ?","Une demi-heure environ pour une séance Full body au niveau Normal, moins en Doux. La durée estimée s’affiche avant de commencer."),
+ ],
+ "captures":[("seances-1.jpg","Choix du thème, du matériel et du niveau de la séance"),("seances-2.jpg","Minuteur guidé avec la figurine de l’exercice")]},
+{"id":"flechettes","name":"Fléchettes","status":"Disponible","cat":"Divertissement","color":"#5b7083",
+ "short":"Compter les points d'une partie de fléchettes, sans rien noter sur papier.",
+ "desc":"Un compteur de fléchettes pour suivre chaque volée et le score de chaque joueur.",
+ "detail":"Compte, amis et classement optionnels. Fonctionne hors connexion.",
+ "url":"https://tojgit.github.io/fleches-pwa/",
+ "page":"flechettes","accent":"#5b7083","categorie_schema":"GameApplication",
+ "titre_page":"Fléchettes : compteur de points gratuit pour le 501, le Cricket et le Killer",
+ "meta":"Compteur de fléchettes gratuit : 301, 501, 701, Cricket, Killer, Shanghai, Baseball et entraînements. Finishs proposés, statistiques, sans publicité.",
+ "intro":"Posez le téléphone près de la cible et touchez simplement la case touchée : simple, double ou triple. L’appli calcule le reste, propose le finish et garde les statistiques de chaque joueur. Plus de calcul mental ni de tableau griffonné.",
+ "sections":[
+  ("Tous les jeux de fléchettes classiques","""<ul>
+<li><b>X01</b> : 301, 501 ou 701, avec sortie double, entrée double, manches et sets. Handicap et équipes en 2 contre 2.</li>
+<li><b>Cricket</b> : fermer du 15 au 20 et le Bull, variante cut-throat incluse.</li>
+<li><b>Killer</b> : chacun son numéro, devenez killer puis éliminez les autres.</li>
+<li><b>Shanghai</b> : un numéro par tour, et victoire immédiate sur simple, double et triple en une volée.</li>
+<li><b>Baseball</b> : 9 manches, une cible par manche.</li>
+</ul>"""),
+  ("Des modes pour s’entraîner","""<p>Le <b>Tour du cadran</b> (de 1 à 20 puis le Bull), le <b>Count-up</b> (le plus de points sur un nombre de tours fixé) et l’<b>Entraînement finish</b>, où l’appli donne un score à fermer en trois fléchettes sur un double. Idéal pour apprendre les finishs du 501.</p>"""),
+  ("Des statistiques qui motivent","""<p>Moyenne par volée, meilleurs scores, marques par tour au Cricket, évolution dans le temps, et des distinctions à débloquer comme le Shanghai ou le Cheval blanc. Les profils des joueurs sont gardés d’une partie à l’autre.</p>"""),
+ ],
+ "faq":[
+  ("L’appli est-elle gratuite ?","Oui, sans publicité et sans achat dans l’appli."),
+  ("Faut-il une cible électronique ?","Non. L’appli sert avec n’importe quelle cible : on saisit les fléchettes à la main, en un toucher chacune."),
+  ("Peut-on jouer à plusieurs ?","Oui, seul pour s’entraîner ou à plusieurs, et en équipes au X01 et au Cricket. Un compte optionnel permet d’ajouter des amis et un classement."),
+  ("Fonctionne-t-elle sans connexion ?","Oui, une fois ouverte une première fois ou installée sur l’écran d’accueil."),
+ ],
+ "captures":[("flechettes-1.jpg","Choix du jeu : X01, Cricket, Killer, Shanghai, Baseball et entraînements"),("flechettes-2.jpg","Partie de 501 en cours : saisie des fléchettes et scores des joueurs")]},
+{"id":"respiration","name":"Respiration guidée","status":"Bientôt","cat":"Bien-être","color":"#3d5a45",
+ "short":"Cohérence cardiaque et respiration carrée, avec un cercle qui guide le souffle.",
+ "desc":"Un cercle qui se dilate et se contracte pour guider votre inspiration et votre expiration.",
+ "detail":"Plusieurs rythmes au choix, avec un minuteur simple.","url":None},
+{"id":"habitudes","name":"Suivi d'habitudes","status":"Bientôt","cat":"Quotidien","color":"#c9962f",
+ "short":"Une case par jour, une série qui se compte, sans compte ni notification.",
+ "desc":"Cochez vos habitudes chaque jour et suivez la série en cours.",
+ "detail":"Tout reste sur le téléphone par défaut. Un compte optionnel pourra garder vos réglages.","url":None},
+{"id":"lecture","name":"Lecture","status":"Bientôt","cat":"Culture","color":"#1f2a44",
+ "short":"Noter les pages lues, avec un objectif et une série de jours.",
+ "desc":"Notez vos pages lues chaque jour et suivez votre objectif de lecture.",
+ "detail":"Un tableau simple pour voir votre progression.","url":None},
+{"id":"scores","name":"Score de jeux","status":"Disponible","cat":"Divertissement","color":"#5b7083",
+ "short":"Les points du Tarot, de la Belote, du Skyjo, du Yams ou du Mölkky, sans papier.",
+ "desc":"Choisissez le jeu, ajoutez les joueurs et notez les points : l’appli fait les totaux et annonce le gagnant.",
+ "detail":"Historique des parties, compte et amis optionnels. Fonctionne hors connexion.",
+ "url":"https://tojgit.github.io/score-de-jeux/",
+ "page":"score-de-jeux","accent":"#e63946","categorie_schema":"GameApplication",
+ "titre_page":"Score de jeux : feuille de score gratuite pour le Tarot, la Belote, le Skyjo et le Yams",
+ "meta":"Feuille de score gratuite pour plus de 20 jeux : Tarot, Belote, Coinche, Skyjo, Yams, Uno, Mölkky, Pétanque… Totaux automatiques, historique, sans publicité.",
+ "intro":"Choisissez le jeu, ajoutez les joueurs, puis notez les points de chaque manche : l’appli fait les totaux, applique les règles du jeu et annonce le gagnant. Une feuille de score qui ne se perd pas et ne se trompe pas dans les additions.",
+ "sections":[
+  ("Plus de vingt jeux prêts à compter","""<ul>
+<li><b>Cartes</b> : Tarot, Belote, Coinche, Skyjo, Uno, Rami, 6 qui prend !, Président, Papayoo, Dutch, Wizard, Barbu, Flip 7, Golf.</li>
+<li><b>Dés</b> : Yams, avec la grille complète et les bonus.</li>
+<li><b>Plateau</b> : Rummikub, Qwirkle, Triominos, Dominos.</li>
+<li><b>Extérieur</b> : Mölkky (50 pile, retour à 25, trois ratés éliminent) et Pétanque.</li>
+<li><b>Score libre</b> : des points par manche pour n’importe quel autre jeu, en équipes si besoin.</li>
+</ul>"""),
+  ("Les règles de chaque jeu intégrées","""<p>Chaque jeu connaît son objectif : partie en 1000 points à la Belote, fin à 100 au Skyjo où le plus bas gagne, 66 au 6 qui prend !. Un rappel des règles et une aide à la saisie sont toujours à portée de main. Tout reste réglable : objectif, score le plus bas gagnant, équipes.</p>"""),
+  ("Historique et joueurs habituels","""<p>Les joueurs sont gardés d’une partie à l’autre, et chaque partie terminée rejoint l’historique. Un compte optionnel permet de retrouver ses parties sur plusieurs appareils et de jouer avec des amis.</p>"""),
+ ],
+ "faq":[
+  ("L’appli est-elle gratuite ?","Oui, sans publicité et sans achat dans l’appli."),
+  ("Mon jeu n’est pas dans la liste, que faire ?","Choisissez « Score libre » : des points par manche, un objectif si vous voulez, et le plus haut ou le plus bas score qui gagne."),
+  ("Combien de joueurs ?","Cela dépend du jeu : de 1 à 12 joueurs en Score libre, 3 à 5 au Tarot, 2 à 8 au Skyjo."),
+  ("Fonctionne-t-elle sans connexion ?","Oui, une fois ouverte une première fois ou installée sur l’écran d’accueil."),
+ ],
+ "captures":[("scores-1.jpg","Choix du jeu parmi plus de vingt jeux de cartes, de dés, de plateau et d’extérieur"),("scores-2.jpg","Partie de Tarot à quatre : scores des joueurs et tableau des manches")]},
+{"id":"menage","name":"Routine ménage","status":"Bientôt","cat":"Quotidien","color":"#c9962f",
+ "short":"Des tâches par pièce et par fréquence, avec ce qui reste à faire.",
+ "desc":"Un programme de tâches ménagères réparties par pièce et par fréquence.",
+ "detail":"Un rappel visuel de ce qui reste à faire cette semaine.","url":None},
+{"id":"gratitude","name":"Journal de gratitude","status":"Bientôt","cat":"Bien-être","color":"#3d5a45",
+ "short":"Trois petites phrases par jour, relues le mois suivant, sur votre téléphone.",
+ "desc":"Notez chaque jour trois petites choses positives, puis relisez-les le mois suivant.",
+ "detail":"Le journal reste sur votre téléphone par défaut. Un compte optionnel pourra garder vos réglages.","url":None},
+]
