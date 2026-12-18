@@ -1,4 +1,5 @@
 # Contenu des articles du Carnet (HTML simple, vouvoiement comme le hub)
+# « date » = jour de publication : un article daté dans le futur reste caché jusqu'à ce jour-là.
 ARTICLES=[
 {"slug":"respiration-pilates","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
  "titre":"Respirer en Pilates : les bases","date":"2026-12-14","lecture":"4 min",
@@ -112,7 +113,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Fléchettes compte le 501 pour vous, signale les busts et propose le finish à viser."},
 {"slug":"bien-faire-une-pompe","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
- "titre":"Bien faire une pompe (et ses variantes plus faciles)","date":"2026-12-18","lecture":"5 min",
+ "titre":"Bien faire une pompe (et ses variantes plus faciles)","date":"2027-02-15","lecture":"5 min",
  "resume":"La bonne position, les erreurs qui font mal aux poignets ou au dos, et cinq variantes pour progresser du mur jusqu’aux pompes pieds surélevés.",
  "corps":"""
 <p>La pompe est l’exercice au poids du corps le plus connu, et pourtant l’un des plus mal faits. Bien exécutée, elle travaille les pectoraux, les triceps, l’avant des épaules et tout le gainage. Mal exécutée, elle fatigue surtout les poignets et le bas du dos.</p>
@@ -148,7 +149,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Séances choisit la variante de pompe selon votre niveau et votre matériel (chaise, banc), et la montre en figurine pendant l’exercice."},
 {"slug":"echauffement-5-minutes","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
- "titre":"S’échauffer en 5 minutes avant une séance","date":"2026-12-18","lecture":"4 min",
+ "titre":"S’échauffer en 5 minutes avant une séance","date":"2027-03-01","lecture":"4 min",
  "resume":"Pourquoi s’échauffer, même pour une séance courte, et un enchaînement de cinq minutes sans matériel à faire avant chaque séance.",
  "corps":"""
 <p>Quand on a trente minutes, on a envie d’attaquer tout de suite. Pourtant, cinq minutes d’échauffement rendent la séance plus agréable et plus efficace : le cœur accélère progressivement, les muscles et les articulations se préparent, et les premiers exercices semblent moins durs.</p>
@@ -177,7 +178,7 @@ ARTICLES=[
 """,
  "cta":"Chaque séance de l’appli Séances commence par un échauffement guidé à la voix, adapté au thème choisi."},
 {"slug":"gainage-sans-mal-de-dos","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
- "titre":"Le gainage sans mal de dos","date":"2026-12-18","lecture":"5 min",
+ "titre":"Le gainage sans mal de dos","date":"2027-03-29","lecture":"5 min",
  "resume":"Planche, gainage latéral, dead bug : la bonne position du bassin, les signes d’un gainage mal fait, et une progression douce.",
  "corps":"""
 <p>Le gainage renforce les muscles profonds qui tiennent la colonne : abdominaux, obliques, muscles du dos et fessiers. Bien fait, il protège le dos. Mal fait, il peut au contraire le tirer. La différence tient souvent à la position du bassin.</p>
@@ -212,7 +213,7 @@ ARTICLES=[
 """,
  "cta":"Le thème « Abdos & gainage » de l’appli Séances varie planches, gainage latéral et exercices au sol, avec une version plus douce au niveau Doux."},
 {"slug":"combien-de-seances-par-semaine","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
- "titre":"Combien de séances par semaine quand on débute ?","date":"2026-12-18","lecture":"4 min",
+ "titre":"Combien de séances par semaine quand on débute ?","date":"2027-01-04","lecture":"4 min",
  "resume":"Ce que recommandent les autorités de santé, comment répartir deux ou trois séances dans la semaine, et comment tenir sur la durée.",
  "corps":"""
 <p>C’est la question de tous les débuts : faut-il s’entraîner tous les jours ? La réponse courte : deux à trois séances de renforcement par semaine suffisent pour progresser nettement, à condition de les tenir dans la durée.</p>
@@ -244,7 +245,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Séances garde l’historique de vos séances et affiche vos semaines avec un objectif réglable, pour voir si le rythme tient."},
 {"slug":"compter-points-belote","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
- "titre":"Comment compter les points à la Belote","date":"2026-12-18","lecture":"5 min",
+ "titre":"Comment compter les points à la Belote","date":"2027-01-18","lecture":"5 min",
  "resume":"La valeur des cartes à l’atout et hors atout, le dix de der, la belote-rebelote, le dedans et le capot, avec un exemple de donne.",
  "corps":"""
 <p>À la Belote, on joue en deux équipes de deux, avec 32 cartes. Le jeu de la carte est assez simple. Ce qui fait hésiter, c’est le compte en fin de donne. Voici tout ce qu’il faut savoir.</p>
@@ -277,7 +278,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Score de jeux compte la Belote et la Coinche donne après donne, avec la belote-rebelote, le dedans et la partie en 1000."},
 {"slug":"regles-molkky","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
- "titre":"Les règles du Mölkky","date":"2026-12-18","lecture":"4 min",
+ "titre":"Les règles du Mölkky","date":"2027-04-12","lecture":"4 min",
  "resume":"Le placement des quilles, comment marquer, l’objectif de 50 points pile et l’élimination après trois lancers ratés.",
  "corps":"""
 <p>Le Mölkky est un jeu de quilles finlandais qui se joue dehors, sur l’herbe, le sable ou la terre. Les règles s’apprennent en deux minutes, ce qui en fait un jeu parfait pour les pique-niques et les vacances.</p>
@@ -312,7 +313,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Score de jeux compte le Mölkky de 2 à 8 joueurs, gère le retour à 25 et les trois lancers manqués."},
 {"slug":"regles-cricket-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
- "titre":"Les règles du Cricket aux fléchettes","date":"2026-12-18","lecture":"4 min",
+ "titre":"Les règles du Cricket aux fléchettes","date":"2027-02-01","lecture":"4 min",
  "resume":"Fermer les numéros 15 à 20 et le bull, marquer des points sur les secteurs ouverts, et la variante cut-throat pour jouer à trois ou plus.",
  "corps":"""
 <p>Après le 501, le Cricket est le jeu de fléchettes le plus joué dans les bars. Il ajoute de la stratégie : il faut à la fois fermer des numéros et marquer des points là où l’adversaire n’a pas encore fermé.</p>
@@ -338,7 +339,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Fléchettes tient le tableau du Cricket pour vous, marques et points, avec la variante cut-throat."},
 {"slug":"s-entrainer-seul-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
- "titre":"S’entraîner seul aux fléchettes : 5 exercices","date":"2026-12-18","lecture":"5 min",
+ "titre":"S’entraîner seul aux fléchettes : 5 exercices","date":"2027-03-15","lecture":"5 min",
  "resume":"Tour du cadran, count-up, finishs, Bob’s 27 : cinq exercices pour progresser seul, avec un score à battre à chaque fois.",
  "corps":"""
 <p>Pas besoin d’adversaire pour progresser. Les joueurs de bon niveau passent la plupart de leur temps à s’entraîner seuls, avec des exercices courts qui donnent un score à battre. En voici cinq, du plus simple au plus exigeant.</p>

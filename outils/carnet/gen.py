@@ -2,7 +2,14 @@
 # Il crée les pages carnet/<slug>/, la liste carnet/, le plan du site (sitemap.xml) et met à jour la page d'accueil.
 import os,html,json,sys
 sys.path.insert(0,os.path.dirname(__file__))
-from articles import ARTICLES
+from articles import ARTICLES as TOUS_LES_ARTICLES
+# Publication planifiée : un article n'apparaît sur le site qu'à partir de sa date (heure de Paris).
+# Une GitHub Action relance ce script chaque matin (.github/workflows/publication-carnet.yml).
+import datetime,shutil
+from zoneinfo import ZoneInfo
+AUJOURDHUI=os.environ.get("CARNET_DATE") or datetime.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+ARTICLES=sorted([a for a in TOUS_LES_ARTICLES if a["date"]<=AUJOURDHUI],key=lambda a:a["date"],reverse=True)
+A_VENIR=[a for a in TOUS_LES_ARTICLES if a["date"]>AUJOURDHUI]
 from applis import APPS as APPLIS
 BASE=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))
 SITE="https://tiroirdeshabitudes.com/"
@@ -160,6 +167,8 @@ def page_appli(a):
 os.makedirs(f"{BASE}/carnet",exist_ok=True)
 open(f"{BASE}/carnet/carnet.css","w",encoding="utf-8").write(CSS)
 for a in ARTICLES: article(a)
+for a in A_VENIR:  # pas encore publié : aucune page en ligne
+    shutil.rmtree(os.path.join(BASE,"carnet",a["slug"]),ignore_errors=True)
 for a in APPLIS:
     if a.get('page'): page_appli(a)
 index()
@@ -223,4 +232,4 @@ seo=f"""
 """
 t=entre(t,"seo",seo)
 open(idx,"w",encoding="utf-8").write(t)
-print("ok",len(ARTICLES))
+print("ok",len(ARTICLES),"publiés,",len(A_VENIR),"à venir :",", ".join(a["date"]+" "+a["slug"] for a in sorted(A_VENIR,key=lambda a:a["date"])))
