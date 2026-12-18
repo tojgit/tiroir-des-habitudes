@@ -1,4 +1,5 @@
 # Contenu des articles du Carnet (HTML simple, vouvoiement comme le hub)
+# « date » = jour de publication : un article daté dans le futur reste caché jusqu'à ce jour-là.
 ARTICLES=[
 {"slug":"respiration-pilates","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
  "titre":"Respirer en Pilates : les bases","date":"2026-12-14","lecture":"4 min",
@@ -111,4 +112,255 @@ ARTICLES=[
 <p>Le centre de la cible se place à 1,73 m du sol, et la ligne de lancer à 2,37 m de la face de la cible.</p>
 """,
  "cta":"L’appli Fléchettes compte le 501 pour vous, signale les busts et propose le finish à viser."},
+{"slug":"bien-faire-une-pompe","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+ "titre":"Bien faire une pompe (et ses variantes plus faciles)","date":"2027-02-15","lecture":"5 min",
+ "resume":"La bonne position, les erreurs qui font mal aux poignets ou au dos, et cinq variantes pour progresser du mur jusqu’aux pompes pieds surélevés.",
+ "corps":"""
+<p>La pompe est l’exercice au poids du corps le plus connu, et pourtant l’un des plus mal faits. Bien exécutée, elle travaille les pectoraux, les triceps, l’avant des épaules et tout le gainage. Mal exécutée, elle fatigue surtout les poignets et le bas du dos.</p>
+<h2>La position de départ</h2>
+<ol>
+<li>Mains au sol, un peu plus écartées que les épaules, doigts vers l’avant.</li>
+<li>Bras tendus, épaules au-dessus des poignets.</li>
+<li>Pieds joints ou légèrement écartés : le corps forme une ligne droite de la tête aux talons.</li>
+<li>Serrez les fessiers et rentrez légèrement le ventre, comme pour une planche.</li>
+</ol>
+<h2>Le mouvement</h2>
+<p>Inspirez en descendant la poitrine vers le sol, coudes orientés vers l’arrière à environ 45° du corps (ni collés, ni ouverts en croix). Arrêtez-vous quand la poitrine frôle le sol. Expirez en poussant le sol pour remonter, sans perdre l’alignement.</p>
+<h2>Les erreurs courantes</h2>
+<ul>
+<li><b>Les fesses qui tombent</b> : le bas du dos se creuse. Serrez les fessiers ou passez à une variante plus facile.</li>
+<li><b>Les fesses en l’air</b> : le corps fait un V et les bras travaillent moins.</li>
+<li><b>Les coudes ouverts à 90°</b> : c’est la position qui sollicite le plus les épaules.</li>
+<li><b>La tête qui plonge</b> : gardez le regard un peu devant les mains, la nuque dans le prolongement du dos.</li>
+<li><b>Les demi-pompes</b> : mieux vaut moins de répétitions, mais sur toute l’amplitude.</li>
+</ul>
+<h2>Cinq variantes, de la plus facile à la plus dure</h2>
+<ol>
+<li><b>Contre un mur</b> : debout, mains sur le mur. Idéal pour une reprise.</li>
+<li><b>Mains sur une chaise</b> ou un banc stable : plus les mains sont hautes, plus c’est facile.</li>
+<li><b>Sur les genoux</b> : gardez la ligne droite des genoux à la tête, sans casser au niveau des hanches.</li>
+<li><b>Pompes classiques</b>, puis <b>pompes serrées</b> (mains sous les épaules, coudes le long du corps) pour insister sur les triceps.</li>
+<li><b>Pieds surélevés</b> : pieds sur une chaise, le haut des pectoraux et les épaules travaillent davantage.</li>
+</ol>
+<p>Le bon niveau ? Celui où vous faites 8 à 12 pompes propres. Au-delà de 15 faciles, passez à la variante suivante.</p>
+<h2>Si les poignets font mal</h2>
+<p>Posez les mains sur des haltères ou des poignées, ou faites les pompes poings fermés sur un tapis : le poignet reste droit. Un échauffement des poignets (cercles, appui progressif) aide aussi.</p>
+<p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur.</p>
+""",
+ "cta":"L’appli Séances choisit la variante de pompe selon votre niveau et votre matériel (chaise, banc), et la montre en figurine pendant l’exercice."},
+{"slug":"echauffement-5-minutes","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+ "titre":"S’échauffer en 5 minutes avant une séance","date":"2027-03-01","lecture":"4 min",
+ "resume":"Pourquoi s’échauffer, même pour une séance courte, et un enchaînement de cinq minutes sans matériel à faire avant chaque séance.",
+ "corps":"""
+<p>Quand on a trente minutes, on a envie d’attaquer tout de suite. Pourtant, cinq minutes d’échauffement rendent la séance plus agréable et plus efficace : le cœur accélère progressivement, les muscles et les articulations se préparent, et les premiers exercices semblent moins durs.</p>
+<h2>Les trois objectifs</h2>
+<ul>
+<li><b>Monter doucement en température</b> : faire passer le souffle de « repos » à « un peu essoufflé ».</li>
+<li><b>Mobiliser les articulations</b> : épaules, hanches, chevilles, colonne.</li>
+<li><b>Répéter les mouvements de la séance</b>, en version légère : quelques squats avant des squats, quelques pompes contre le mur avant des pompes.</li>
+</ul>
+<h2>L’enchaînement de 5 minutes</h2>
+<table><thead><tr><th>Durée</th><th>Exercice</th></tr></thead><tbody>
+<tr><td>45 s</td><td>Marche sur place en montant les genoux, puis petites foulées</td></tr>
+<tr><td>30 s</td><td>Cercles de bras, en avant puis en arrière</td></tr>
+<tr><td>30 s</td><td>Rotations du buste, bras relâchés</td></tr>
+<tr><td>30 s</td><td>Cercles de hanches, puis de genoux et de chevilles</td></tr>
+<tr><td>45 s</td><td>Squats lents, à mi-hauteur au début</td></tr>
+<tr><td>30 s</td><td>Fentes arrière alternées</td></tr>
+<tr><td>30 s</td><td>Pompes contre un mur ou chat-vache à quatre pattes</td></tr>
+<tr><td>60 s</td><td>Jumping jacks ou pas chassés, à un rythme qui fait légèrement souffler</td></tr>
+</tbody></table>
+<h2>Et les étirements ?</h2>
+<p>Avant l’effort, on privilégie les mouvements dynamiques ci-dessus. Les étirements longs et tenus, plutôt pour le retour au calme ou une séance dédiée.</p>
+<h2>Adapter selon la séance</h2>
+<p>Séance haut du corps : insistez sur les épaules et les poignets. Bas du corps : hanches, genoux et chevilles. Le matin au réveil, prenez une minute de plus : le corps est plus raide.</p>
+<p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur.</p>
+""",
+ "cta":"Chaque séance de l’appli Séances commence par un échauffement guidé à la voix, adapté au thème choisi."},
+{"slug":"gainage-sans-mal-de-dos","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+ "titre":"Le gainage sans mal de dos","date":"2027-03-29","lecture":"5 min",
+ "resume":"Planche, gainage latéral, dead bug : la bonne position du bassin, les signes d’un gainage mal fait, et une progression douce.",
+ "corps":"""
+<p>Le gainage renforce les muscles profonds qui tiennent la colonne : abdominaux, obliques, muscles du dos et fessiers. Bien fait, il protège le dos. Mal fait, il peut au contraire le tirer. La différence tient souvent à la position du bassin.</p>
+<h2>La planche, pas à pas</h2>
+<ol>
+<li>Avant-bras au sol, coudes sous les épaules.</li>
+<li>Jambes tendues, appui sur la pointe des pieds.</li>
+<li>Basculez légèrement le bassin vers l’arrière, comme pour rentrer la queue : le bas du dos ne doit pas se creuser.</li>
+<li>Serrez les fessiers, rentrez doucement le nombril, poussez le sol avec les avant-bras.</li>
+<li>Respirez normalement, sans bloquer.</li>
+</ol>
+<h2>Les signes que ça ne va pas</h2>
+<ul>
+<li>Vous sentez le bas du dos plutôt que le ventre : le bassin s’est affaissé.</li>
+<li>Les épaules remontent vers les oreilles.</li>
+<li>Vous retenez votre souffle.</li>
+<li>Vous tremblez de partout dès les premières secondes : la variante est trop difficile.</li>
+</ul>
+<p>Dans ces cas, arrêtez la série. Mieux vaut trois fois 20 secondes propres qu’une minute de mauvaise posture.</p>
+<h2>Une progression douce</h2>
+<ol>
+<li><b>Dead bug</b> : sur le dos, bras vers le plafond, genoux pliés à 90°. Allongez un bras et la jambe opposée en gardant le bas du dos collé au sol. C’est le meilleur point de départ.</li>
+<li><b>Planche sur les genoux</b>, 20 à 30 secondes.</li>
+<li><b>Gainage latéral sur les genoux</b>, puis jambes tendues.</li>
+<li><b>Planche complète</b>, en visant 30 puis 45 secondes.</li>
+<li><b>Planche haute</b> (mains au sol, bras tendus), puis variantes en mouvement : toucher d’épaules, jambe levée.</li>
+</ol>
+<h2>Combien de temps tenir ?</h2>
+<p>Inutile de chercher les records de plusieurs minutes. Plusieurs séries de 20 à 45 secondes, bien tenues, sont plus utiles qu’un long effort où la posture se dégrade.</p>
+<p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur.</p>
+<p class="petit">En cas de douleur au dos qui persiste, ou qui descend dans la jambe, consultez avant de continuer.</p>
+""",
+ "cta":"Le thème « Abdos & gainage » de l’appli Séances varie planches, gainage latéral et exercices au sol, avec une version plus douce au niveau Doux."},
+{"slug":"combien-de-seances-par-semaine","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+ "titre":"Combien de séances par semaine quand on débute ?","date":"2027-01-04","lecture":"4 min",
+ "resume":"Ce que recommandent les autorités de santé, comment répartir deux ou trois séances dans la semaine, et comment tenir sur la durée.",
+ "corps":"""
+<p>C’est la question de tous les débuts : faut-il s’entraîner tous les jours ? La réponse courte : deux à trois séances de renforcement par semaine suffisent pour progresser nettement, à condition de les tenir dans la durée.</p>
+<h2>Ce que disent les recommandations</h2>
+<p>L’Organisation mondiale de la santé recommande aux adultes :</p>
+<ul>
+<li>au moins <b>150 à 300 minutes</b> d’activité d’intensité modérée par semaine (marche rapide, vélo…), ou 75 à 150 minutes d’activité soutenue ;</li>
+<li>des exercices de <b>renforcement musculaire au moins deux jours par semaine</b>, en travaillant les grands groupes de muscles.</li>
+</ul>
+<p>Une séance au poids du corps de 20 à 30 minutes coche la case du renforcement, et compte aussi en partie pour l’activité d’endurance quand le rythme est soutenu.</p>
+<h2>Comment répartir</h2>
+<table><thead><tr><th>Séances</th><th>Exemple</th></tr></thead><tbody>
+<tr><td>2 par semaine</td><td>Lundi et jeudi : deux séances complètes (full body)</td></tr>
+<tr><td>3 par semaine</td><td>Lundi, mercredi, vendredi : full body, ou haut / bas / abdos</td></tr>
+<tr><td>4 et plus</td><td>Alterner des séances intenses et des séances douces (étirements, Pilates)</td></tr>
+</tbody></table>
+<p>Laissez au moins un jour entre deux séances qui travaillent les mêmes muscles : c’est pendant la récupération que le corps se renforce.</p>
+<h2>Les courbatures</h2>
+<p>Elles sont fréquentes les premières semaines et disparaissent en deux ou trois jours. Ce n’est pas un signe d’efficacité : elles diminuent quand le corps s’habitue, même si vous progressez. Une séance douce ou une marche aide à les faire passer.</p>
+<h2>Tenir dans la durée</h2>
+<ul>
+<li>Choisissez des jours et une heure fixes, comme un rendez-vous.</li>
+<li>Commencez plus doucement que ce que vous pensez pouvoir faire.</li>
+<li>Une séance courte vaut mieux qu’une séance annulée : 15 minutes comptent.</li>
+<li>Notez vos séances : voir la série s’allonger motive.</li>
+</ul>
+<p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur.</p>
+<p class="petit">Source : Organisation mondiale de la santé, « Lignes directrices sur l’activité physique et la sédentarité » (2020).</p>
+""",
+ "cta":"L’appli Séances garde l’historique de vos séances et affiche vos semaines avec un objectif réglable, pour voir si le rythme tient."},
+{"slug":"compter-points-belote","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
+ "titre":"Comment compter les points à la Belote","date":"2027-01-18","lecture":"5 min",
+ "resume":"La valeur des cartes à l’atout et hors atout, le dix de der, la belote-rebelote, le dedans et le capot, avec un exemple de donne.",
+ "corps":"""
+<p>À la Belote, on joue en deux équipes de deux, avec 32 cartes. Le jeu de la carte est assez simple. Ce qui fait hésiter, c’est le compte en fin de donne. Voici tout ce qu’il faut savoir.</p>
+<h2>La valeur des cartes</h2>
+<p>Les cartes ne valent pas la même chose selon qu’elles sont à l’atout ou non.</p>
+<table><thead><tr><th>Carte</th><th>À l’atout</th><th>Hors atout</th></tr></thead><tbody>
+<tr><td>Valet</td><td>20</td><td>2</td></tr>
+<tr><td>9</td><td>14</td><td>0</td></tr>
+<tr><td>As</td><td>11</td><td>11</td></tr>
+<tr><td>10</td><td>10</td><td>10</td></tr>
+<tr><td>Roi</td><td>4</td><td>4</td></tr>
+<tr><td>Dame</td><td>3</td><td>3</td></tr>
+<tr><td>8 et 7</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p>Le jeu complet vaut <b>152 points</b>. L’équipe qui remporte le dernier pli gagne <b>10 points de plus</b>, le « dix de der ». Une donne vaut donc <b>162 points</b>.</p>
+<h2>La belote-rebelote</h2>
+<p>Le joueur qui a le roi et la dame d’atout dit « belote » en posant le premier, « rebelote » en posant le second. Son équipe gagne <b>20 points</b>, quoi qu’il arrive.</p>
+<h2>Le contrat : faire plus de la moitié</h2>
+<p>L’équipe qui a choisi l’atout doit faire <b>au moins 82 points</b> (plus de la moitié de 162). Si elle réussit, chaque équipe marque ses points. Sinon, elle est <b>dedans</b> : elle marque 0, et la défense marque les 162 points (plus la belote si elle l’avait).</p>
+<p>En cas d’égalité à 81 partout, c’est le <b>litige</b> : la défense marque ses 81 points, et ceux du preneur sont mis de côté pour l’équipe qui gagnera la donne suivante.</p>
+<h2>Le capot</h2>
+<p>Une équipe qui fait tous les plis réalise un <b>capot</b> : elle marque 252 points au lieu de 162.</p>
+<h2>Un exemple</h2>
+<p>Nord-Sud prennent à cœur. En comptant leurs plis, ils ont 90 points, plus le dix de der : 100. Est-Ouest ont donc 62 points, plus 20 de belote-rebelote : 82. Nord-Sud ont fait plus de 82 : chacun marque ses points, 100 contre 82.</p>
+<p>Si Nord-Sud n’avaient fait que 70, ils seraient dedans : 0 pour eux, 162 + 20 = 182 pour Est-Ouest.</p>
+<h2>Jusqu’à combien ?</h2>
+<p>La partie se joue le plus souvent en <b>1000 points</b>, parfois en 501 pour une partie courte. Beaucoup de tables arrondissent les scores à la dizaine : mettez-vous d’accord avant.</p>
+<p class="petit">Ces règles suivent l’usage le plus courant de la Belote classique. La Coinche (ou Belote contrée) a ses propres contrats et son compte.</p>
+
+""",
+ "cta":"L’appli Score de jeux compte la Belote et la Coinche donne après donne, avec la belote-rebelote, le dedans et la partie en 1000."},
+{"slug":"regles-molkky","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
+ "titre":"Les règles du Mölkky","date":"2027-04-12","lecture":"4 min",
+ "resume":"Le placement des quilles, comment marquer, l’objectif de 50 points pile et l’élimination après trois lancers ratés.",
+ "corps":"""
+<p>Le Mölkky est un jeu de quilles finlandais qui se joue dehors, sur l’herbe, le sable ou la terre. Les règles s’apprennent en deux minutes, ce qui en fait un jeu parfait pour les pique-niques et les vacances.</p>
+<h2>Le matériel</h2>
+<p>Douze quilles en bois numérotées de 1 à 12, et un bâton de lancer, le « mölkky ».</p>
+<h2>La mise en place</h2>
+<p>Les quilles sont placées debout, serrées, en triangle :</p>
+<table><thead><tr><th>Rangée</th><th>Quilles</th></tr></thead><tbody>
+<tr><td>1re (devant)</td><td>1 · 2</td></tr>
+<tr><td>2e</td><td>3 · 10 · 4</td></tr>
+<tr><td>3e</td><td>5 · 11 · 12 · 6</td></tr>
+<tr><td>4e</td><td>7 · 9 · 8</td></tr>
+</tbody></table>
+<p>On lance depuis une ligne située à 3 ou 4 mètres de la première rangée, à la cuillère (par en dessous).</p>
+<h2>Marquer des points</h2>
+<ul>
+<li>Une seule quille tombe : on marque <b>le numéro</b> de la quille.</li>
+<li>Plusieurs quilles tombent : on marque <b>le nombre de quilles</b> tombées.</li>
+</ul>
+<p>Une quille qui repose sur une autre ou sur le mölkky ne compte pas comme tombée. Après chaque lancer, on relève les quilles <b>à l’endroit où elles sont tombées</b> : le jeu s’étale au fil de la partie.</p>
+<h2>Atteindre 50 pile</h2>
+<p>Le premier joueur (ou la première équipe) à atteindre <b>exactement 50 points</b> gagne. Celui qui dépasse 50 redescend à <b>25 points</b>. La fin de partie demande donc de viser une quille précise.</p>
+<h2>Trois lancers ratés</h2>
+<p>Un joueur qui ne fait tomber aucune quille trois fois de suite est <b>éliminé</b>. Beaucoup de joueurs jouent aussi cette règle en version douce : retour à 0 au lieu de l’élimination.</p>
+<h2>Petits conseils</h2>
+<ul>
+<li>Au début, visez le tas pour faire tomber plusieurs quilles.</li>
+<li>Vers 40 points, comptez ce qu’il vous manque et visez la quille isolée qui porte le bon numéro.</li>
+<li>Pensez aussi à gêner les adversaires proches de 50 en dispersant les quilles dont ils ont besoin.</li>
+</ul>
+
+""",
+ "cta":"L’appli Score de jeux compte le Mölkky de 2 à 8 joueurs, gère le retour à 25 et les trois lancers manqués."},
+{"slug":"regles-cricket-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
+ "titre":"Les règles du Cricket aux fléchettes","date":"2027-02-01","lecture":"4 min",
+ "resume":"Fermer les numéros 15 à 20 et le bull, marquer des points sur les secteurs ouverts, et la variante cut-throat pour jouer à trois ou plus.",
+ "corps":"""
+<p>Après le 501, le Cricket est le jeu de fléchettes le plus joué dans les bars. Il ajoute de la stratégie : il faut à la fois fermer des numéros et marquer des points là où l’adversaire n’a pas encore fermé.</p>
+<h2>Les numéros en jeu</h2>
+<p>Seuls comptent les numéros <b>15, 16, 17, 18, 19, 20</b> et le <b>bull</b>. Toutes les autres zones de la cible ne rapportent rien.</p>
+<h2>Fermer un numéro</h2>
+<p>Pour fermer un numéro, il faut le toucher trois fois. Un simple compte pour une marque, un double pour deux, un triple pour trois. On note les marques sur un tableau : un trait, une croix, puis un cercle quand le numéro est fermé.</p>
+<p>Pour le bull, le cercle extérieur (25) compte une marque, le centre (50) deux marques.</p>
+<h2>Marquer des points</h2>
+<p>Une fois un numéro fermé chez vous, chaque nouvelle touche sur ce numéro rapporte sa valeur en points, <b>tant que l’adversaire ne l’a pas fermé</b>. Dès que les deux joueurs l’ont fermé, il est mort : plus personne n’y marque.</p>
+<p>Exemple : vous avez fermé le 20, pas votre adversaire. Un triple 20 vous rapporte 60 points.</p>
+<h2>Gagner</h2>
+<p>Le premier joueur qui a fermé <b>tous les numéros et le bull</b>, et qui a <b>autant de points ou plus</b> que son adversaire, gagne. Si vous avez tout fermé mais moins de points, continuez à marquer sur les numéros encore ouverts chez l’adversaire.</p>
+<h2>La variante cut-throat</h2>
+<p>À trois joueurs ou plus, on joue souvent en cut-throat : les points marqués <b>vont aux adversaires</b> qui n’ont pas fermé le numéro. Le but devient d’avoir le moins de points. Cela pousse chacun à fermer vite.</p>
+<h2>Un peu de stratégie</h2>
+<ul>
+<li>Commencez par le 20 : c’est le plus rentable.</li>
+<li>Si l’adversaire marque beaucoup sur un numéro, fermez-le pour l’arrêter.</li>
+<li>Ne négligez pas le bull : il est souvent le dernier à fermer et fait perdre des parties.</li>
+</ul>
+
+""",
+ "cta":"L’appli Fléchettes tient le tableau du Cricket pour vous, marques et points, avec la variante cut-throat."},
+{"slug":"s-entrainer-seul-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
+ "titre":"S’entraîner seul aux fléchettes : 5 exercices","date":"2027-03-15","lecture":"5 min",
+ "resume":"Tour du cadran, count-up, finishs, Bob’s 27 : cinq exercices pour progresser seul, avec un score à battre à chaque fois.",
+ "corps":"""
+<p>Pas besoin d’adversaire pour progresser. Les joueurs de bon niveau passent la plupart de leur temps à s’entraîner seuls, avec des exercices courts qui donnent un score à battre. En voici cinq, du plus simple au plus exigeant.</p>
+<h2>1. Le tour du cadran</h2>
+<p>Touchez chaque numéro dans l’ordre, de 1 à 20, puis le bull. On passe au numéro suivant seulement quand le précédent est touché. Notez le nombre de fléchettes utilisées : c’est votre score à faire baisser. Pour corser : doubles seulement.</p>
+<h2>2. Le count-up</h2>
+<p>Huit tours de trois fléchettes, on additionne tout. Visez le 20 (ou le 19 si le 20 vous résiste). Ce jeu travaille la régularité : un bon score vient de tours réguliers, pas d’un 180 isolé.</p>
+<h2>3. Les finishs</h2>
+<p>Choisissez un score entre 40 et 100 et essayez de le fermer en trois fléchettes, en terminant sur un double. Réussi ou non, passez au score suivant. Comptez vos réussites sur dix essais.</p>
+<h2>4. Le Bob’s 27</h2>
+<p>On part avec 27 points. On vise le double 1, avec trois fléchettes : chaque double touché ajoute sa valeur (2 pour le double 1), et si aucune fléchette ne le touche, on retire cette valeur. Puis double 2, double 3… jusqu’au bull. Si le score tombe à 0 ou moins, la partie s’arrête. C’est l’exercice de référence pour les doubles.</p>
+<h2>5. Les 100 fléchettes</h2>
+<p>Lancez 100 fléchettes sur un seul numéro, le triple 20 par exemple, et comptez combien atteignent la cible. Refaites-le chaque semaine : vous verrez votre pourcentage évoluer.</p>
+<h2>Bien organiser ses séances</h2>
+<ul>
+<li>Quinze à trente minutes suffisent. Au-delà, la précision baisse.</li>
+<li>Commencez toujours par quelques lancers libres pour vous chauffer le bras.</li>
+<li>Notez vos scores : la progression ne se voit que sur plusieurs semaines.</li>
+<li>Variez les exercices pour ne pas travailler que le 20.</li>
+</ul>
+
+""",
+ "cta":"L’appli Fléchettes propose le tour du cadran, le count-up et un entraînement aux finishs, avec vos records et vos statistiques."},
 ]

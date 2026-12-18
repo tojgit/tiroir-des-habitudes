@@ -1,0 +1,29 @@
+# Publie chaque matin les articles du Carnet dont la date est arrivée (voir outils/carnet/articles.py).
+name: Publication du Carnet
+on:
+  schedule:
+    - cron: "15 5 * * *"   # chaque jour vers 6 h 15 (heure de Paris en hiver)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Régénérer le site
+        run: python3 outils/carnet/gen.py
+      - name: Publier s'il y a du nouveau
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Carnet : publication planifiée du $(TZ=Europe/Paris date +%d/%m/%Y)"
+            git push
+          else
+            echo "Rien de nouveau à publier aujourd'hui."
+          fi
