@@ -1,6 +1,6 @@
 # Contenu des articles du Carnet (HTML simple, vouvoiement comme le hub)
 ARTICLES=[
-{"slug":"respiration-pilates","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://tojgit.github.io/seance-poids-du-corps/","couleur":"#3d5a45",
+{"slug":"respiration-pilates","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
  "titre":"Respirer en Pilates : les bases","date":"2026-12-14","lecture":"4 min",
  "resume":"La respiration latérale, quand inspirer, quand expirer, et les erreurs à éviter pour bien démarrer le Pilates.",
  "corps":"""
@@ -36,7 +36,7 @@ ARTICLES=[
 <p class="petit">Sources : Office fédéral du sport suisse (mobilesport.ch), « Pilates, principes » ; Contrology, « Classical Pilates and Breathing ».</p>
 """,
  "cta":"L’appli Séances propose une séance de Pilates guidée à la voix, avec le rythme du souffle annoncé pour chaque exercice."},
-{"slug":"regles-tarot","appli":"scores","app_nom":"Score de jeux","app_url":"https://tojgit.github.io/score-de-jeux/","couleur":"#e63946",
+{"slug":"regles-tarot","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
  "titre":"Les règles du Tarot expliquées simplement","date":"2026-12-14","lecture":"6 min",
  "resume":"Distribution, contrats, déroulé des plis et calcul des points : tout pour jouer et compter une partie de Tarot à 3, 4 ou 5.",
  "corps":"""
@@ -78,7 +78,7 @@ ARTICLES=[
 <p class="petit">Les règles ci-dessus suivent l’usage le plus courant. Beaucoup de tables ont leurs variantes : mettez-vous d’accord avant de commencer.</p>
 """,
  "cta":"L’appli Score de jeux tient les comptes du Tarot donne après donne, vérifie que la somme fait 0 et annonce le gagnant."},
-{"slug":"regles-501-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://tojgit.github.io/fleches-pwa/","couleur":"#5b7083",
+{"slug":"regles-501-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
  "titre":"Le 501 aux fléchettes : règles et finishs","date":"2026-12-14","lecture":"4 min",
  "resume":"Comment se joue le 501, pourquoi il faut finir sur un double, ce qu’est un bust, et les finishs à connaître.",
  "corps":"""

@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(__file__))
 from articles import ARTICLES
 from applis import APPS as APPLIS
 BASE=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))
-SITE="https://tojgit.github.io/tiroir-des-habitudes/"
+SITE="https://tiroirdeshabitudes.com/"
 LOGO='<span class="logo" aria-hidden="true"><i style="background:#1f2a44"></i><i style="background:#3d5a45"></i><i style="background:#c9962f"></i><i style="background:#b8863a"></i></span>'
 APPS={"seances":("Séances poids du corps","#3d5a45"),"scores":("Score de jeux","#e63946"),"flechettes":("Fléchettes","#5b7083")}
 def mois(d):
