@@ -3,8 +3,11 @@
 # - Les champs id, name, status, cat, color, short, desc, detail, url alimentent les cartes de l'accueil.
 # - Une appli « Disponible » avec un champ "page" a sa propre page : applis/<page>/ (texte, captures, questions).
 # - Les captures sont dans applis/captures/ (téléphone, 390 × 780, en 2x).
+# - "video" : nom de la vidéo de présentation dans applis/videos/ (<nom>.mp4 + affiche <nom>.jpg, verticale 720 × 1280),
+#   affichée dans l'encart de la fiche ouverte sur l'accueil.
 APPS=[
 {"id":"seances","name":"Séances poids du corps","status":"Disponible","cat":"Santé & sport","color":"#3d5a45",
+ "video":"seances",
  "short":"Séances de musculation et de poids du corps, Pilates inclus, avec une carte à partager.",
  "desc":"Des séances guidées au poids du corps, avec des thèmes variés et une carte récapitulative à partager.",
  "detail":"Le Pilates et les étirements sont inclus. L'appli fonctionne hors connexion.",
@@ -28,6 +31,7 @@ APPS=[
  ],
  "captures":[("seances-1.jpg","Choix du thème, du matériel et du niveau de la séance"),("seances-2.jpg","Minuteur guidé avec la figurine de l’exercice")]},
 {"id":"flechettes","name":"Fléchettes","status":"Disponible","cat":"Divertissement","color":"#5b7083",
+ "video":"flechettes",
  "short":"Compter les points d'une partie de fléchettes, sans rien noter sur papier.",
  "desc":"Un compteur de fléchettes pour suivre chaque volée et le score de chaque joueur.",
  "detail":"Compte, amis et classement optionnels. Fonctionne hors connexion.",

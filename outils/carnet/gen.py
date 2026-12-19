@@ -214,7 +214,7 @@ def entre(t,nom,contenu):
 t=remplir(t,"cats",''.join(bouton_cat(c) for c in COULEURS_CAT))
 t=remplir(t,"grille",''.join(carte_appli(a) for a in APPLIS))
 t=remplir(t,"carnet-liste",''.join(carte_carnet(a) for a in ARTICLES[:6]))
-champs=("id","name","status","cat","color","short","desc","detail","url","page")
+champs=("id","name","status","cat","color","short","desc","detail","url","page","video")
 apps_js=",\n".join("  "+json.dumps({k:a.get(k) for k in champs},ensure_ascii=False) for a in APPLIS)
 t,n=re.subn(r"const APPS = \[.*?\];\n",lambda m:"const APPS = [\n"+apps_js+"\n];\n",t,count=1,flags=re.S);assert n==1
 t=entre(t,"liens-applis",''.join(f'<a href="applis/{a["page"]}/" style="border-bottom:1px solid #e2d9c6">{e(a["name"])}</a>' for a in APPLIS if a.get("page"))+'<a href="carnet/" style="border-bottom:1px solid #e2d9c6">Le Carnet</a>')
