@@ -218,7 +218,7 @@ champs=("id","name","status","cat","color","short","desc","detail","url","page",
 apps_js=",\n".join("  "+json.dumps({k:a.get(k) for k in champs},ensure_ascii=False) for a in APPLIS)
 t,n=re.subn(r"const APPS = \[.*?\];\n",lambda m:"const APPS = [\n"+apps_js+"\n];\n",t,count=1,flags=re.S);assert n==1
 t=entre(t,"liens-applis",''.join(f'<a href="applis/{a["page"]}/" style="border-bottom:1px solid #e2d9c6">{e(a["name"])}</a>' for a in APPLIS if a.get("page"))+'<a href="carnet/" style="border-bottom:1px solid #e2d9c6">Le Carnet</a>')
-desc_site="Des petites applis simples, utiles au quotidien. Sans compte obligatoire et sans publicité."
+desc_site="Un hub d’applis du quotidien : séances de sport, fléchettes, scores de jeux. Simples, utiles, et des conseils dans Le Carnet."
 ld=[{"@context":"https://schema.org","@type":"WebSite","name":"Tiroir des Habitudes","url":SITE,"inLanguage":"fr","description":desc_site},
     {"@context":"https://schema.org","@type":"Organization","name":"Tiroir des Habitudes","url":SITE,"logo":SITE+"apple-touch-icon.png"},
     {"@context":"https://schema.org","@type":"ItemList","name":"Les applis du Tiroir des Habitudes","itemListElement":[{"@type":"ListItem","position":i+1,"url":SITE+"applis/"+a["page"]+"/","name":a["name"]} for i,a in enumerate(x for x in APPLIS if x.get("page"))]}]
