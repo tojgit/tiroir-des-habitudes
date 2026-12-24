@@ -3,10 +3,13 @@
 # - Les champs id, name, status, cat, color, short, desc, detail, url alimentent les cartes de l'accueil.
 # - Une appli « Disponible » avec un champ "page" a sa propre page : applis/<page>/ (texte, captures, questions).
 # - Les captures sont dans applis/captures/ (téléphone, 390 × 780, en 2x).
+# - "logo" : icône de l'appli dans applis/logos/ (<nom>.png, 192 × 192, copie de l'icône du dépôt de l'appli).
+#   Sans logo, la carte garde son quart de cercle de couleur.
 # - "video" : nom de la vidéo de présentation dans applis/videos/ (<nom>.mp4 + affiche <nom>.jpg, verticale 720 × 1280),
 #   affichée dans l'encart de la fiche ouverte sur l'accueil.
 APPS=[
 {"id":"seances","name":"Séances poids du corps","status":"Disponible","cat":"Santé & sport","color":"#3d5a45",
+ "logo":"seances",
  "video":"seances",
  "short":"Séances de musculation et de poids du corps, Pilates inclus, avec une carte à partager.",
  "desc":"Des séances guidées au poids du corps, avec des thèmes variés et une carte récapitulative à partager.",
@@ -31,6 +34,7 @@ APPS=[
  ],
  "captures":[("seances-1.jpg","Choix du thème, du matériel et du niveau de la séance"),("seances-2.jpg","Minuteur guidé avec la figurine de l’exercice")]},
 {"id":"flechettes","name":"Fléchettes","status":"Disponible","cat":"Divertissement","color":"#5b7083",
+ "logo":"flechettes",
  "video":"flechettes",
  "short":"Compter les points d'une partie de fléchettes, sans rien noter sur papier.",
  "desc":"Un compteur de fléchettes pour suivre chaque volée et le score de chaque joueur.",
@@ -71,6 +75,7 @@ APPS=[
  "desc":"Notez vos pages lues chaque jour et suivez votre objectif de lecture.",
  "detail":"Un tableau simple pour voir votre progression.","url":None},
 {"id":"scores","name":"Score de jeux","status":"Disponible","cat":"Divertissement","color":"#5b7083",
+ "logo":"scores",
  "short":"Les points du Tarot, de la Belote, du Skyjo, du Yams ou du Mölkky, sans papier.",
  "desc":"Choisissez le jeu, ajoutez les joueurs et notez les points : l’appli fait les totaux et annonce le gagnant.",
  "detail":"Historique des parties, compte et amis optionnels. Fonctionne hors connexion.",
