@@ -1,5 +1,32 @@
 [
  {
+  "slug": "sport-pendant-les-fetes",
+  "appli": "seances",
+  "titre": "Sport à Noël : 3 séances courtes pour bouger pendant les fêtes",
+  "resume": "Dix minutes entre deux repas, une promenade en famille, cinq minutes d’étirements : de quoi garder le rythme à Noël, sans matériel et sans culpabiliser.",
+  "lecture": "4 min",
+  "couleur": "#3d5a45",
+  "app_nom": "Séances poids du corps"
+ },
+ {
+  "slug": "tournoi-flechettes-noel",
+  "appli": "flechettes",
+  "titre": "Organiser un tournoi de fléchettes à Noël, en famille",
+  "resume": "Le bon jeu selon les invités, le nombre de matchs à prévoir, des équipes équilibrées et deux petits jeux de Noël à essayer avec une cible.",
+  "lecture": "4 min",
+  "couleur": "#5b7083",
+  "app_nom": "Fléchettes"
+ },
+ {
+  "slug": "jeux-noel-en-famille",
+  "appli": "scores",
+  "titre": "À quoi jouer à Noël en famille ? 13 jeux selon le nombre de joueurs",
+  "resume": "Skyjo, Uno, Tarot, Time’s Up, Yams : quel jeu sortir le soir de Noël selon le nombre de joueurs, l’âge des enfants et le temps qu’il reste avant la bûche.",
+  "lecture": "4 min",
+  "couleur": "#e63946",
+  "app_nom": "Score de jeux"
+ },
+ {
   "slug": "respiration-pilates",
   "appli": "seances",
   "titre": "Respirer en Pilates : les bases",
