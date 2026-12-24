@@ -34,17 +34,22 @@ def entete(prefix):
 def page_lien(appli,prefix):
     x=next((p for p in APPLIS if p['id']==appli and p.get('page')),None)
     return f'<p class="petit"><a href="{prefix}applis/{x["page"]}/">Tout savoir sur l’appli {html.escape(x["name"])} ›</a></p>' if x else ''
+# Espaces insécables : jamais de « : » ou de guillemet seul en début ou fin de ligne
+def insecables(t):
+    for x in (" :"," ;"," ?"," !"," »"): t=t.replace(x,"\u00a0"+x[1])
+    return t.replace("« ","«\u00a0")
 def article(a):
     url=SITE+"carnet/"+a["slug"]+"/"
-    autres=[b for b in ARTICLES if b["slug"]!=a["slug"]]
+    # Six au plus : d'abord ceux de la même appli, puis les plus récents
+    autres=sorted([b for b in ARTICLES if b["slug"]!=a["slug"]],key=lambda b:b["appli"]!=a["appli"])[:6]
     j={"@context":"https://schema.org","@type":"Article","headline":a["titre"],"description":a["resume"],"datePublished":a["date"],"inLanguage":"fr","mainEntityOfPage":url,"publisher":{"@type":"Organization","name":"Tiroir des Habitudes"}}
     h=HEAD(a["titre"],a["resume"],url)+entete("../")+f"""
 <main class="art">
 <p class="etiquette" style="--c:{a['couleur']}">{html.escape(a['app_nom'])}</p>
 <h1>{html.escape(a['titre'])}</h1>
 <p class="meta">{mois(a['date'])} · {a['lecture']} de lecture</p>
-<p class="chapo">{html.escape(a['resume'])}</p>
-{a['corps']}
+<p class="chapo">{html.escape(insecables(a['resume']))}</p>
+{insecables(a['corps'])}
 <aside class="cta" style="--c:{a['couleur']}"><b class="nom-appli petit-logo">{logo_appli(next(x for x in APPLIS if x["id"]==a["appli"]),"../../")}Essayez avec l’appli {html.escape(a['app_nom'])}</b><p>{html.escape(a['cta'])}</p>
 <div class="cta-btns"><a class="b plein" href="{a['app_url']}">Ouvrir l’appli</a><a class="b" href="{a['app_url']}?installer">Installer</a></div>{page_lien(a['appli'],'../../')}</aside>
 {('<nav class="autres"><h2>À lire aussi</h2>'+''.join(f'<a href="../{b["slug"]}/"><span class="etiquette" style="--c:{b["couleur"]}">{html.escape(b["app_nom"])}</span><b>{html.escape(b["titre"])}</b></a>' for b in autres)+'</nav>') if autres else ''}
@@ -225,18 +230,20 @@ champs=("id","name","status","cat","color","short","desc","detail","url","page",
 apps_js=",\n".join("  "+json.dumps({k:a.get(k) for k in champs},ensure_ascii=False) for a in APPLIS)
 t,n=re.subn(r"const APPS = \[.*?\];\n",lambda m:"const APPS = [\n"+apps_js+"\n];\n",t,count=1,flags=re.S);assert n==1
 t=entre(t,"liens-applis",''.join(f'<a href="applis/{a["page"]}/" style="border-bottom:1px solid #e2d9c6">{e(a["name"])}</a>' for a in APPLIS if a.get("page"))+'<a href="carnet/" style="border-bottom:1px solid #e2d9c6">Le Carnet</a>')
+titre_site="Tiroir des Habitudes : applis gratuites de sport, fléchettes et scores de jeux"
 desc_site="Un hub d’applis du quotidien : séances de sport, fléchettes, scores de jeux. Simples, utiles, et des conseils dans Le Carnet."
 ld=[{"@context":"https://schema.org","@type":"WebSite","name":"Tiroir des Habitudes","url":SITE,"inLanguage":"fr","description":desc_site},
     {"@context":"https://schema.org","@type":"Organization","name":"Tiroir des Habitudes","url":SITE,"logo":SITE+"apple-touch-icon.png"},
     {"@context":"https://schema.org","@type":"ItemList","name":"Les applis du Tiroir des Habitudes","itemListElement":[{"@type":"ListItem","position":i+1,"url":SITE+"applis/"+a["page"]+"/","name":a["name"]} for i,a in enumerate(x for x in APPLIS if x.get("page"))]}]
 seo=f"""
 <link rel="canonical" href="{SITE}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Tiroir des Habitudes"><meta property="og:title" content="Tiroir des Habitudes"><meta property="og:description" content="{e(desc_site)}"><meta property="og:url" content="{SITE}"><meta property="og:image" content="{SITE}og.png"><meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tiroir des Habitudes"><meta property="og:title" content="{e(titre_site)}"><meta property="og:description" content="{e(desc_site)}"><meta property="og:url" content="{SITE}"><meta property="og:image" content="{SITE}og.png"><meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#f6f1e7">
 {''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>' for x in ld)}
 """
 t=entre(t,"seo",seo)
+t,n=re.subn(r"<title>.*?</title>",lambda m:"<title>"+e(titre_site)+"</title>",t,count=1);assert n==1
 open(idx,"w",encoding="utf-8").write(t)
 print("ok",len(ARTICLES),"publiés,",len(A_VENIR),"à venir :",", ".join(a["date"]+" "+a["slug"] for a in sorted(A_VENIR,key=lambda a:a["date"])))

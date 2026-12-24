@@ -22,6 +22,7 @@ APPS=[
  "sections":[
   ("Une séance prête en deux gestes","""<p>Sept thèmes au choix : <b>Full body</b>, <b>Haut du corps</b>, <b>Bas du corps</b>, <b>Abdos &amp; gainage</b>, <b>Étirements &amp; gainage doux</b>, <b>Pilates</b> et <b>Cardio</b>. Pour chaque thème, l’appli tire un exercice par type de mouvement, en évitant ceux de vos dernières séances, pour varier sans y penser.</p>
 <p>Trois niveaux règlent le rythme : <b>Doux</b> (30 s d’effort, 30 s de récupération, 2 tours) pour une reprise ou un jour de petite forme, <b>Normal</b> (40 s / 20 s, 3 tours) pour la séance classique, <b>Intense</b> (45 s / 15 s, 4 tours) pour les jours de grande motivation.</p>"""),
+  ("Des programmes étape par étape","""<p>Vous préférez être guidé sur plusieurs semaines ? Choisissez un programme : <b>La reprise</b>, <b>Ventre solide</b>, <b>Bras et dos</b>, <b>Jambes fortes</b>, <b>Du souffle</b> ou <b>Pilates pas à pas</b>. Chaque séance est une étape, et l’effort s’adapte à votre ressenti. On avance à son rythme : pas de calendrier, donc jamais de retard.</p>"""),
   ("Avec ou sans matériel","""<p>Cochez ce que vous avez sous la main : chaise ou banc, kettlebell, haltères, élastique, barre de traction, corde à sauter. Les exercices s’adaptent, et l’appli propose une charge conseillée quand un exercice se fait avec un poids. Un exercice vous gêne ? Excluez-le, il ne sera plus proposé.</p>"""),
   ("Un minuteur qui parle","""<p>Le minuteur annonce chaque exercice, compte l’effort et la récupération avec des bips et des vibrations, et montre une figurine de la position. La fiche détail explique chaque mouvement. En Pilates, chaque exercice a son rythme de respiration, rappelé pendant la position.</p>"""),
   ("Votre progression, à partager si vous voulez","""<p>Chaque séance terminée rejoint l’historique, avec des statistiques par zone du corps. À la fin, une carte image récapitule la durée, les exercices et l’effort, prête à être envoyée. Les indicateurs personnels (énergie, gêne, remarques) ne sont jamais partagés.</p>"""),
@@ -82,14 +83,15 @@ APPS=[
  "url":"https://scores.tiroirdeshabitudes.com/",
  "page":"score-de-jeux","accent":"#e63946","categorie_schema":"GameApplication",
  "titre_page":"Score de jeux : feuille de score gratuite pour le Tarot, la Belote, le Skyjo et le Yams",
- "meta":"Feuille de score gratuite pour plus de 20 jeux : Tarot, Belote, Coinche, Skyjo, Yams, Uno, Mölkky, Pétanque… Totaux automatiques, historique, sans publicité.",
+ "meta":"Feuille de score gratuite pour 35 jeux : Tarot, Belote, Coinche, Skyjo, Yams, Uno, Mölkky, Pétanque… Totaux automatiques, historique, sans publicité.",
  "intro":"Choisissez le jeu, ajoutez les joueurs, puis notez les points de chaque manche : l’appli fait les totaux, applique les règles du jeu et annonce le gagnant. Une feuille de score qui ne se perd pas et ne se trompe pas dans les additions.",
  "sections":[
-  ("Plus de vingt jeux prêts à compter","""<ul>
-<li><b>Cartes</b> : Tarot, Belote, Coinche, Skyjo, Uno, Rami, 6 qui prend !, Président, Papayoo, Dutch, Wizard, Barbu, Flip 7, Golf.</li>
-<li><b>Dés</b> : Yams, avec la grille complète et les bonus.</li>
-<li><b>Plateau</b> : Rummikub, Qwirkle, Triominos, Dominos.</li>
-<li><b>Extérieur</b> : Mölkky (50 pile, retour à 25, trois ratés éliminent) et Pétanque.</li>
+  ("35 jeux prêts à compter","""<ul>
+<li><b>Cartes</b> : Tarot, Belote, Coinche, Skyjo, Uno, Rami, 6 qui prend !, Président, Papayoo, Dutch, Dame de pique, Wizard, Barbu, Mille Bornes, Flip 7, Golf.</li>
+<li><b>Dés</b> : Yams, avec la grille complète et le bonus.</li>
+<li><b>Plateau</b> : Scrabble, Rummikub, Triominos, Qwirkle, Dominos, Catan, Splendor, Les Aventuriers du Rail, Kingdomino.</li>
+<li><b>Ambiance</b> : Time’s Up, Pictionary, Dobble, quiz et blind test.</li>
+<li><b>Extérieur</b> : Mölkky (50 pile, retour à 25, trois ratés éliminent), Pétanque, Palet et Cornhole.</li>
 <li><b>Score libre</b> : des points par manche pour n’importe quel autre jeu, en équipes si besoin.</li>
 </ul>"""),
   ("Les règles de chaque jeu intégrées","""<p>Chaque jeu connaît son objectif : partie en 1000 points à la Belote, fin à 100 au Skyjo où le plus bas gagne, 66 au 6 qui prend !. Un rappel des règles et une aide à la saisie sont toujours à portée de main. Tout reste réglable : objectif, score le plus bas gagnant, équipes.</p>"""),
