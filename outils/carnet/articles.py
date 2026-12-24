@@ -80,7 +80,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Score de jeux tient les comptes du Tarot donne après donne, vérifie que la somme fait 0 et annonce le gagnant."},
 {"slug":"regles-501-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
- "titre":"Le 501 aux fléchettes : règles et finishs","date":"2026-12-14","lecture":"4 min",
+ "titre":"Règles du 501 aux fléchettes : points, bust et finishs","date":"2026-12-14","lecture":"4 min",
  "resume":"Comment se joue le 501, pourquoi il faut finir sur un double, ce qu’est un bust, et les finishs à connaître.",
  "corps":"""
 <p>Le 501 est le jeu de fléchettes le plus joué en compétition. Le principe tient en une phrase : chaque joueur part de 501 et doit arriver à 0 avant les autres.</p>
@@ -113,7 +113,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Fléchettes compte le 501 pour vous, signale les busts et propose le finish à viser."},
 {"slug":"bien-faire-une-pompe","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
- "titre":"Bien faire une pompe (et ses variantes plus faciles)","date":"2027-02-15","lecture":"5 min",
+ "titre":"Bien faire une pompe (et ses variantes plus faciles)","date":"2027-02-01","lecture":"5 min",
  "resume":"La bonne position, les erreurs qui font mal aux poignets ou au dos, et cinq variantes pour progresser du mur jusqu’aux pompes pieds surélevés.",
  "corps":"""
 <p>La pompe est l’exercice au poids du corps le plus connu, et pourtant l’un des plus mal faits. Bien exécutée, elle travaille les pectoraux, les triceps, l’avant des épaules et tout le gainage. Mal exécutée, elle fatigue surtout les poignets et le bas du dos.</p>
@@ -149,7 +149,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Séances choisit la variante de pompe selon votre niveau et votre matériel (chaise, banc), et la montre en figurine pendant l’exercice."},
 {"slug":"echauffement-5-minutes","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
- "titre":"S’échauffer en 5 minutes avant une séance","date":"2027-03-01","lecture":"4 min",
+ "titre":"S’échauffer en 5 minutes avant une séance","date":"2027-02-22","lecture":"4 min",
  "resume":"Pourquoi s’échauffer, même pour une séance courte, et un enchaînement de cinq minutes sans matériel à faire avant chaque séance.",
  "corps":"""
 <p>Quand on a trente minutes, on a envie d’attaquer tout de suite. Pourtant, cinq minutes d’échauffement rendent la séance plus agréable et plus efficace : le cœur accélère progressivement, les muscles et les articulations se préparent, et les premiers exercices semblent moins durs.</p>
@@ -178,7 +178,7 @@ ARTICLES=[
 """,
  "cta":"Chaque séance de l’appli Séances commence par un échauffement guidé à la voix, adapté au thème choisi."},
 {"slug":"gainage-sans-mal-de-dos","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
- "titre":"Le gainage sans mal de dos","date":"2027-03-29","lecture":"5 min",
+ "titre":"Le gainage sans mal de dos","date":"2027-03-22","lecture":"5 min",
  "resume":"Planche, gainage latéral, dead bug : la bonne position du bassin, les signes d’un gainage mal fait, et une progression douce.",
  "corps":"""
 <p>Le gainage renforce les muscles profonds qui tiennent la colonne : abdominaux, obliques, muscles du dos et fessiers. Bien fait, il protège le dos. Mal fait, il peut au contraire le tirer. La différence tient souvent à la position du bassin.</p>
@@ -245,7 +245,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Séances garde l’historique de vos séances et affiche vos semaines avec un objectif réglable, pour voir si le rythme tient."},
 {"slug":"compter-points-belote","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
- "titre":"Comment compter les points à la Belote","date":"2027-01-18","lecture":"5 min",
+ "titre":"Comment compter les points à la Belote","date":"2027-01-11","lecture":"5 min",
  "resume":"La valeur des cartes à l’atout et hors atout, le dix de der, la belote-rebelote, le dedans et le capot, avec un exemple de donne.",
  "corps":"""
 <p>À la Belote, on joue en deux équipes de deux, avec 32 cartes. Le jeu de la carte est assez simple. Ce qui fait hésiter, c’est le compte en fin de donne. Voici tout ce qu’il faut savoir.</p>
@@ -278,7 +278,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Score de jeux compte la Belote et la Coinche donne après donne, avec la belote-rebelote, le dedans et la partie en 1000."},
 {"slug":"regles-molkky","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
- "titre":"Les règles du Mölkky","date":"2027-04-12","lecture":"4 min",
+ "titre":"Les règles du Mölkky","date":"2027-04-05","lecture":"4 min",
  "resume":"Le placement des quilles, comment marquer, l’objectif de 50 points pile et l’élimination après trois lancers ratés.",
  "corps":"""
 <p>Le Mölkky est un jeu de quilles finlandais qui se joue dehors, sur l’herbe, le sable ou la terre. Les règles s’apprennent en deux minutes, ce qui en fait un jeu parfait pour les pique-niques et les vacances.</p>
@@ -313,7 +313,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Score de jeux compte le Mölkky de 2 à 8 joueurs, gère le retour à 25 et les trois lancers manqués."},
 {"slug":"regles-cricket-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
- "titre":"Les règles du Cricket aux fléchettes","date":"2027-02-01","lecture":"4 min",
+ "titre":"Les règles du Cricket aux fléchettes","date":"2027-01-25","lecture":"4 min",
  "resume":"Fermer les numéros 15 à 20 et le bull, marquer des points sur les secteurs ouverts, et la variante cut-throat pour jouer à trois ou plus.",
  "corps":"""
 <p>Après le 501, le Cricket est le jeu de fléchettes le plus joué dans les bars. Il ajoute de la stratégie : il faut à la fois fermer des numéros et marquer des points là où l’adversaire n’a pas encore fermé.</p>
@@ -339,7 +339,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Fléchettes tient le tableau du Cricket pour vous, marques et points, avec la variante cut-throat."},
 {"slug":"s-entrainer-seul-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
- "titre":"S’entraîner seul aux fléchettes : 5 exercices","date":"2027-03-15","lecture":"5 min",
+ "titre":"S’entraîner seul aux fléchettes : 5 exercices","date":"2027-03-08","lecture":"5 min",
  "resume":"Tour du cadran, count-up, finishs, Bob’s 27 : cinq exercices pour progresser seul, avec un score à battre à chaque fois.",
  "corps":"""
 <p>Pas besoin d’adversaire pour progresser. Les joueurs de bon niveau passent la plupart de leur temps à s’entraîner seuls, avec des exercices courts qui donnent un score à battre. En voici cinq, du plus simple au plus exigeant.</p>
@@ -363,4 +363,275 @@ ARTICLES=[
 
 """,
  "cta":"L’appli Fléchettes propose le tour du cadran, le count-up et un entraînement aux finishs, avec vos records et vos statistiques."},
+{"slug":"regles-jeux-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
+ "titre":"Les règles des jeux de fléchettes : 7 façons de jouer","date":"2026-12-28","lecture":"6 min",
+ "resume":"Le 501, le Cricket, le Killer, le Shanghai, le Baseball et deux jeux d’entraînement : les règles de chacun, et lequel choisir selon le nombre de joueurs.",
+ "corps":"""
+<p>Une cible, trois fléchettes par tour, et beaucoup de jeux possibles. Voici les plus connus, avec l’essentiel de leurs règles.</p>
+<h2>Lire la cible</h2>
+<ul>
+<li>Chaque secteur rapporte son numéro, de 1 à 20.</li>
+<li>L’anneau extérieur, fin, <b>double</b> la valeur. L’anneau du milieu la <b>triple</b>.</li>
+<li>Le petit cercle autour du centre vaut 25, le centre (le bull) vaut 50.</li>
+</ul>
+<h2>Quel jeu choisir ?</h2>
+<table><thead><tr><th>Jeu</th><th>Joueurs</th><th>Pour qui ?</th></tr></thead><tbody>
+<tr><td>501 ou 301</td><td>2 et plus</td><td>Le grand classique</td></tr>
+<tr><td>Cricket</td><td>2 et plus</td><td>Ceux qui aiment la stratégie</td></tr>
+<tr><td>Killer</td><td>3 et plus</td><td>Une soirée entre amis</td></tr>
+<tr><td>Shanghai</td><td>2 et plus</td><td>Une partie courte</td></tr>
+<tr><td>Baseball</td><td>2 et plus</td><td>Débutants et familles</td></tr>
+<tr><td>Tour du cadran</td><td>1 et plus</td><td>S’entraîner à viser</td></tr>
+<tr><td>Count-up</td><td>1 et plus</td><td>Tout premiers lancers</td></tr>
+</tbody></table>
+<h2>Le 501 (et le 301)</h2>
+<p>Chacun part de 501 et retire ses points à chaque tour. Il faut arriver à <b>0 pile</b>, avec une dernière fléchette dans un double ou dans le bull. Un tour qui descend trop bas ne compte pas. Le 301 se joue de la même façon, en plus court. Le détail et les finishs sont dans <a href="../regles-501-flechettes/">les règles du 501</a>.</p>
+<h2>Le Cricket</h2>
+<p>Seuls comptent les numéros de 15 à 20 et le bull. Il faut toucher chacun <b>trois fois</b> pour le fermer : un double compte pour deux, un triple pour trois. Une fois un numéro fermé, il vous rapporte des points tant que l’adversaire ne l’a pas fermé aussi. Le premier qui a tout fermé, avec au moins autant de points que l’autre, gagne.</p>
+<h2>Le Killer</h2>
+<p>Chaque joueur reçoit un numéro, souvent en lançant une fléchette de sa mauvaise main, et trois vies. Pour devenir <b>killer</b>, il faut toucher le double de son propre numéro. Un killer vise ensuite le double des autres : chaque touche leur enlève une vie. S’il touche son propre double, il en perd une lui-même. Le dernier joueur en vie gagne.</p>
+<h2>Le Shanghai</h2>
+<p>Au premier tour, tout le monde vise le 1, au deuxième le 2, et ainsi de suite, souvent jusqu’à 7 ou jusqu’à 20. Seul le numéro du tour rapporte des points. Celui qui touche le simple, le double et le triple de ce numéro dans la même volée fait un <b>Shanghai</b> et gagne tout de suite. Sinon, le meilleur total l’emporte.</p>
+<h2>Le Baseball</h2>
+<p>Neuf manches, comme au baseball. À la première on vise le 1, à la deuxième le 2, jusqu’au 9. Un simple rapporte un point, un double deux, un triple trois. En cas d’égalité, on joue une manche de plus.</p>
+<h2>Le tour du cadran</h2>
+<p>Il faut toucher tous les numéros dans l’ordre, de 1 à 20, puis finir par le bull. Le premier arrivé gagne. Seul, on compte le nombre de fléchettes utilisées et on essaie de faire mieux la fois suivante.</p>
+<h2>Le count-up</h2>
+<p>Le plus simple de tous : on additionne ses points sur un nombre de tours fixé, souvent huit. Le total le plus haut gagne.</p>
+<h2>À quelle distance se placer ?</h2>
+<p>Le centre de la cible se place à 1,73 m du sol, et on lance à 2,37 m de la face de la cible. Avec des enfants, rien n’empêche de se rapprocher.</p>
+<p class="petit">Le Killer, le Shanghai et le Baseball ont beaucoup de variantes : nombre de vies, de tours, zones qui comptent. Mettez-vous d’accord avant de commencer.</p>
+""",
+ "cta":"L’appli Fléchettes compte tous ces jeux : vous touchez la case atteinte, elle applique les règles et tient le score."},
+{"slug":"regles-skyjo","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
+ "titre":"Les règles du Skyjo et le comptage des points","date":"2027-01-18","lecture":"4 min",
+ "resume":"La mise en place, le tour de jeu, les colonnes de trois cartes identiques, et le doublement des points de celui qui termine la manche.",
+ "corps":"""
+<p>Le Skyjo se joue de 2 à 8 joueurs. Le but est d’avoir <b>le moins de points possible</b>. Les règles s’apprennent en une manche.</p>
+<h2>Les cartes</h2>
+<p>Le jeu compte 150 cartes, de −2 à 12.</p>
+<table><thead><tr><th>Valeur</th><th>Nombre de cartes</th></tr></thead><tbody>
+<tr><td>−2</td><td>5</td></tr>
+<tr><td>−1</td><td>10</td></tr>
+<tr><td>0</td><td>15</td></tr>
+<tr><td>De 1 à 12</td><td>10 de chaque</td></tr>
+</tbody></table>
+<h2>La mise en place</h2>
+<p>Chacun reçoit <b>12 cartes face cachée</b>, posées devant lui en 4 colonnes de 3. Le reste forme la pioche, et on retourne une carte pour commencer la défausse. Chaque joueur retourne ensuite deux de ses cartes. Celui qui a le plus grand total visible commence.</p>
+<h2>À son tour</h2>
+<p>On a deux possibilités :</p>
+<ul>
+<li><b>Prendre la carte de la défausse</b> : il faut alors l’échanger avec une de ses 12 cartes, visible ou cachée.</li>
+<li><b>Piocher</b> : on garde la carte en l’échangeant avec une des siennes, ou on la défausse et on retourne une de ses cartes cachées.</li>
+</ul>
+<p>La carte remplacée va toujours sur la défausse, face visible.</p>
+<h2>Trois cartes identiques en colonne</h2>
+<p>Si les trois cartes d’une colonne sont visibles et de même valeur, toute la colonne est défaussée. Elle ne compte plus : c’est le meilleur moyen de se débarrasser de grosses cartes.</p>
+<h2>La fin de la manche</h2>
+<p>Quand un joueur a retourné toutes ses cartes, chacun des autres joue <b>un dernier tour</b>. On retourne alors toutes les cartes restantes et chacun additionne les siennes.</p>
+<p>Attention si vous terminez la manche : si votre total n’est pas <b>strictement le plus petit</b>, vos points sont <b>doublés</b>. À égalité avec un autre joueur, ils sont donc doublés aussi. Un total négatif ou nul, lui, ne double pas.</p>
+<h2>Un exemple</h2>
+<p>Alice termine la manche avec 9 points. Bruno en a 14 et Chloé 7. Chloé a fait mieux qu’Alice : Alice marque donc 18 points, Bruno 14 et Chloé 7.</p>
+<h2>La fin de la partie</h2>
+<p>On additionne les manches. Dès qu’un joueur atteint <b>100 points</b>, la partie s’arrête, et c’est le plus petit total qui gagne.</p>
+<h2>Petits conseils</h2>
+<ul>
+<li>Remplacez d’abord vos grosses cartes visibles, 9 et plus.</li>
+<li>Gardez deux cartes identiques dans une colonne si la troisième peut encore sortir.</li>
+<li>Avant de terminer, regardez les jeux des autres : le doublement coûte cher.</li>
+</ul>
+""",
+ "cta":"L’appli Score de jeux additionne les manches du Skyjo de 2 à 8 joueurs et s’arrête dès que quelqu’un atteint 100."},
+{"slug":"regles-yams","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
+ "titre":"Les règles du Yams et la grille de score","date":"2027-02-08","lecture":"5 min",
+ "resume":"Les trois lancers, toutes les cases de la grille avec leurs points, le bonus de 35 et quelques conseils pour bien remplir sa feuille.",
+ "corps":"""
+<p>Le Yams, aussi appelé Yahtzee, se joue avec cinq dés et une feuille de score. On peut y jouer seul ou à plusieurs. Le but : remplir toute sa grille avec le plus de points possible.</p>
+<h2>Le tour de jeu</h2>
+<p>À son tour, on lance les cinq dés. On peut ensuite en garder certains et relancer les autres, <b>deux fois au maximum</b>, soit trois lancers en tout. Un dé gardé peut être relancé au lancer suivant.</p>
+<p>On inscrit ensuite son résultat dans une case libre. Si rien ne convient, il faut quand même remplir une case, avec un <b>zéro</b>.</p>
+<h2>Le haut de la grille</h2>
+<p>Six cases, de l’As au Six. Dans chacune, on additionne seulement les dés de cette valeur : trois 5 dans la case des Cinq donnent 15 points.</p>
+<p>Si le total du haut atteint <b>63 points</b>, on gagne un <b>bonus de 35</b>. Cela correspond à trois dés de chaque valeur.</p>
+<h2>Le bas de la grille</h2>
+<table><thead><tr><th>Case</th><th>Ce qu’il faut</th><th>Points</th></tr></thead><tbody>
+<tr><td>Brelan</td><td>3 dés identiques</td><td>Somme des dés</td></tr>
+<tr><td>Carré</td><td>4 dés identiques</td><td>Somme des dés</td></tr>
+<tr><td>Full</td><td>3 dés identiques et une paire</td><td>25</td></tr>
+<tr><td>Petite suite</td><td>4 dés qui se suivent</td><td>30</td></tr>
+<tr><td>Grande suite</td><td>5 dés qui se suivent</td><td>40</td></tr>
+<tr><td>Yams</td><td>5 dés identiques</td><td>50</td></tr>
+<tr><td>Chance</td><td>N’importe quoi</td><td>Somme des dés</td></tr>
+</tbody></table>
+<h2>Un exemple</h2>
+<p>Premier lancer : 4, 4, 2, 6, 1. On garde les deux 4 et on relance trois dés : 4, 3, 5. On garde les trois 4 et on relance deux dés : 4 et 2. On a donc quatre 4 et un 2. On peut marquer 18 dans la case Carré, ou 16 dans la case des Quatre.</p>
+<h2>La fin de la partie</h2>
+<p>La partie s’arrête quand toutes les grilles sont pleines, après 13 tours. Le plus grand total gagne.</p>
+<h2>Petits conseils</h2>
+<ul>
+<li>Visez le bonus : il vaut plus qu’un full.</li>
+<li>S’il faut barrer une case, sacrifiez plutôt celle des As : elle rapporte peu.</li>
+<li>Gardez la case Chance pour un tour raté.</li>
+</ul>
+<h2>Les variantes</h2>
+<p>Selon les feuilles, le brelan et le carré comptent la somme des cinq dés ou seulement celle des dés identiques. Certaines tables donnent aussi 100 points pour un deuxième Yams. Choisissez avant de commencer.</p>
+""",
+ "cta":"L’appli Score de jeux affiche la grille du Yams de chaque joueur, calcule les totaux et ajoute le bonus toute seule."},
+{"slug":"regles-coinche","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
+ "titre":"Les règles de la Coinche : enchères et points","date":"2027-02-15","lecture":"6 min",
+ "resume":"Les annonces de 80 au capot, le rôle du coinché et du surcoinché, et le calcul des points quand le contrat est réussi ou chuté.",
+ "corps":"""
+<p>La Coinche, ou Belote contrée, se joue comme la Belote : à quatre, en deux équipes de deux, avec 32 cartes. La grande différence tient aux enchères. On ne prend pas une carte retournée, on annonce <b>combien de points on pense faire</b>.</p>
+<h2>La distribution</h2>
+<p>Toutes les cartes sont distribuées d’un coup : chacun en a huit avant de parler.</p>
+<h2>Les enchères</h2>
+<p>Chacun à son tour passe ou annonce un contrat : un nombre de points et une couleur d’atout, par exemple « 90 cœur ».</p>
+<ul>
+<li>On commence à <b>80</b> et on monte de 10 en 10, jusqu’à 160.</li>
+<li>Chaque annonce doit dépasser la précédente.</li>
+<li>Au-dessus, il y a le <b>capot</b> : faire tous les plis.</li>
+<li>Les enchères s’arrêtent après trois « passe » de suite. Si tout le monde passe, on redistribue.</li>
+</ul>
+<h2>Coincher et surcoincher</h2>
+<p>Si vous pensez que l’équipe adverse ne fera pas son contrat, dites « <b>coinché</b> » : l’enjeu est doublé et les enchères s’arrêtent. L’équipe visée peut répondre « <b>surcoinché</b> » : il est alors multiplié par quatre.</p>
+<h2>La valeur des cartes</h2>
+<table><thead><tr><th>Carte</th><th>À l’atout</th><th>Hors atout</th></tr></thead><tbody>
+<tr><td>Valet</td><td>20</td><td>2</td></tr>
+<tr><td>9</td><td>14</td><td>0</td></tr>
+<tr><td>As</td><td>11</td><td>11</td></tr>
+<tr><td>10</td><td>10</td><td>10</td></tr>
+<tr><td>Roi</td><td>4</td><td>4</td></tr>
+<tr><td>Dame</td><td>3</td><td>3</td></tr>
+<tr><td>8 et 7</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p>Avec les 10 points du dernier pli, une donne vaut <b>162 points</b>. Le roi et la dame d’atout dans la même main, la belote-rebelote, ajoutent 20 points.</p>
+<h2>Compter la donne</h2>
+<p>La façon la plus simple de compter :</p>
+<ul>
+<li><b>Contrat réussi</b> : l’équipe qui a annoncé marque ses points faits plus la valeur du contrat. L’autre équipe marque les points de ses plis.</li>
+<li><b>Contrat chuté</b> : elle marque 0, sauf sa belote. L’autre équipe marque 160 plus la valeur du contrat.</li>
+</ul>
+<h2>Un exemple</h2>
+<p>Nord-Sud annoncent 100 à pique et font 112 points. Ils marquent 112 + 100 = <b>212</b>, et Est-Ouest marquent 50.</p>
+<p>S’ils n’avaient fait que 95, le contrat serait chuté : 0 pour eux, et 160 + 100 = <b>260</b> pour Est-Ouest.</p>
+<h2>La fin de la partie</h2>
+<p>Avec ce comptage, on joue souvent en <b>2000 points</b>. Certaines tables préfèrent 1000 ou 1500.</p>
+<h2>À décider avant de jouer</h2>
+<ul>
+<li>L’équipe qui réussit marque-t-elle ses points et son contrat, ou le contrat seul ?</li>
+<li>Le coinché double-t-il tout, ou seulement le contrat ?</li>
+<li>Arrondit-on les scores à la dizaine ?</li>
+<li>Joue-t-on les annonces « sans atout » et « tout atout », qui changent la valeur des cartes ?</li>
+</ul>
+<p class="petit">Il n’existe pas une seule façon officielle de compter la Coinche : les usages changent d’une région et d’un club à l’autre.</p>
+""",
+ "cta":"L’appli Score de jeux calcule chaque donne de Coinche : contrat, coinché, surcoinché, belote et capot, avec la partie en 2000."},
+{"slug":"regles-uno","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
+ "titre":"Les règles du Uno et le comptage des points","date":"2027-03-01","lecture":"4 min",
+ "resume":"Ce qu’on a le droit de poser, l’effet de chaque carte spéciale, la règle du +4 et la valeur des cartes en fin de manche.",
+ "corps":"""
+<p>Tout le monde connaît le Uno, mais chaque famille a ses habitudes. Voici les règles de la notice, avec le comptage des points que l’on oublie souvent.</p>
+<h2>La mise en place</h2>
+<p>Chacun reçoit <b>7 cartes</b>. Le reste forme la pioche, et on retourne la première carte pour commencer.</p>
+<h2>À son tour</h2>
+<p>On pose une carte de la <b>même couleur</b>, du <b>même numéro</b> ou du <b>même symbole</b> que celle du dessus. Si on ne peut pas, on pioche une carte. Si elle convient, on peut la poser tout de suite. Sinon, on passe son tour.</p>
+<h2>Les cartes spéciales</h2>
+<table><thead><tr><th>Carte</th><th>Effet</th></tr></thead><tbody>
+<tr><td>+2</td><td>Le suivant pioche 2 cartes et passe son tour</td></tr>
+<tr><td>Inversion</td><td>On change de sens</td></tr>
+<tr><td>Passe ton tour</td><td>Le suivant ne joue pas</td></tr>
+<tr><td>Joker</td><td>On choisit la couleur</td></tr>
+<tr><td>Joker +4</td><td>On choisit la couleur, le suivant pioche 4 cartes et passe son tour</td></tr>
+</tbody></table>
+<h2>Le +4 ne se pose pas n’importe quand</h2>
+<p>On ne peut le jouer que si l’on n’a <b>aucune carte de la couleur demandée</b>. Le joueur suivant peut le contester : celui qui l’a posé lui montre alors sa main. S’il a triché, c’est lui qui pioche les 4 cartes. Sinon, celui qui a contesté en pioche 6.</p>
+<h2>Dire « Uno »</h2>
+<p>En posant son avant-dernière carte, il faut dire « Uno ». Si quelqu’un remarque l’oubli avant que le joueur suivant ne joue, on pioche 2 cartes.</p>
+<h2>Compter les points</h2>
+<p>Le premier qui n’a plus de cartes gagne la manche. Il marque la valeur de <b>toutes les cartes restées dans la main des autres</b> :</p>
+<table><thead><tr><th>Cartes</th><th>Points</th></tr></thead><tbody>
+<tr><td>0 à 9</td><td>Leur valeur</td></tr>
+<tr><td>+2, Inversion, Passe ton tour</td><td>20</td></tr>
+<tr><td>Joker et Joker +4</td><td>50</td></tr>
+</tbody></table>
+<p>Le premier à <b>500 points</b> gagne la partie.</p>
+<h2>Un exemple</h2>
+<p>Léo termine. Il reste à Mia un 7 et un +2, soit 27 points, et à Sam un joker, soit 50 points. Léo marque 77 points.</p>
+<h2>Peut-on empiler les +2 ?</h2>
+<p>Pas selon la règle classique : le joueur visé pioche et passe son tour. C’est une variante très répandue, à décider ensemble avant de commencer.</p>
+<p class="petit">Une autre façon de compter : chacun note les points de ses propres cartes restantes, et le plus petit total gagne quand un joueur atteint 500.</p>
+""",
+ "cta":"L’appli Score de jeux additionne les manches du Uno jusqu’à 500 points, ou jusqu’à l’objectif que vous choisissez."},
+{"slug":"regles-rami","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
+ "titre":"Les règles du Rami : poser à 51 et compter","date":"2027-03-15","lecture":"5 min",
+ "resume":"Les combinaisons, la première pose à 51 points, l’échange du joker et les pénalités des cartes restées en main.",
+ "corps":"""
+<p>Le Rami se joue de 2 à 5 joueurs avec deux jeux de 52 cartes et des jokers. Le but est de poser toutes ses cartes en formant des combinaisons.</p>
+<h2>La mise en place</h2>
+<p>On distribue <b>13 cartes</b> à chacun. Le reste forme la pioche, et on retourne une carte pour commencer la défausse.</p>
+<h2>Les combinaisons</h2>
+<ul>
+<li><b>La suite</b> : au moins trois cartes qui se suivent, de la même couleur. Par exemple 5, 6 et 7 de cœur.</li>
+<li><b>Le brelan ou le carré</b> : trois ou quatre cartes de même valeur, de couleurs différentes.</li>
+</ul>
+<p>L’as se place avant le 2 ou après le roi, mais jamais au milieu : roi, as, 2 n’est pas une suite. Le <b>joker</b> remplace n’importe quelle carte.</p>
+<h2>À son tour</h2>
+<ol>
+<li>On prend une carte, dans la pioche ou sur la défausse.</li>
+<li>On pose des combinaisons si on le peut et si on le veut.</li>
+<li>On termine en défaussant une carte.</li>
+</ol>
+<h2>La première pose</h2>
+<p>La première fois, il faut poser au moins <b>51 points</b> en un seul tour, avec souvent une suite sans joker. Les cartes comptent ainsi :</p>
+<table><thead><tr><th>Carte</th><th>Points</th></tr></thead><tbody>
+<tr><td>2 à 10</td><td>Leur valeur</td></tr>
+<tr><td>Valet, dame, roi</td><td>10</td></tr>
+<tr><td>As</td><td>11, ou 1 devant un 2</td></tr>
+<tr><td>Joker posé</td><td>La carte qu’il remplace</td></tr>
+</tbody></table>
+<p>Exemple : 9, 10 et valet de pique font 29 points, et trois 8 font 24 points. Total : 53, on peut poser.</p>
+<h2>Après la première pose</h2>
+<p>On peut compléter les combinaisons déjà sur la table, y compris celles des autres. On peut aussi reprendre un joker en le remplaçant par la carte qu’il représente, à condition de le rejouer aussitôt.</p>
+<h2>La fin de la manche</h2>
+<p>La manche s’arrête quand un joueur n’a plus de cartes, après sa dernière défausse. Il marque 0. Les autres comptent les cartes qu’il leur reste, au même barème, avec <b>20 points par joker</b> et 11 par as.</p>
+<p>Poser toute sa main en un seul tour s’appelle un <b>rami sec</b>. Beaucoup de tables doublent alors les pénalités des autres.</p>
+<h2>La fin de la partie</h2>
+<p>On fixe une limite avant de commencer, par exemple 100 points pour une partie courte ou 500 pour une longue. Quand un joueur l’atteint, le plus petit total gagne.</p>
+<p class="petit">Le Rami a de nombreuses variantes : pose à 30 ou 40 points, 14 cartes pour le premier joueur, joker à 25 points. Mettez-vous d’accord avant de distribuer.</p>
+""",
+ "cta":"L’appli Score de jeux additionne les pénalités du Rami manche après manche, avec la limite de points que vous choisissez."},
+{"slug":"regles-6-qui-prend","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
+ "titre":"Les règles du 6 qui prend ! et les têtes de bœuf","date":"2027-03-29","lecture":"4 min",
+ "resume":"Où placer sa carte, ce qui se passe à la sixième, combien valent les têtes de bœuf et quand la partie s’arrête.",
+ "corps":"""
+<p>Le 6 qui prend ! se joue de 2 à 10 joueurs avec 104 cartes, numérotées de 1 à 104. Chaque carte porte des têtes de bœuf : ce sont des points de pénalité, et il faut en ramasser <b>le moins possible</b>.</p>
+<h2>La mise en place</h2>
+<p>Chacun reçoit <b>10 cartes</b>. On en pose quatre autres au milieu de la table, les unes sous les autres : elles commencent les <b>quatre rangées</b>.</p>
+<h2>Le tour de jeu</h2>
+<p>Tout le monde choisit une carte et la pose face cachée. On les retourne en même temps, puis on les place, <b>de la plus petite à la plus grande</b>.</p>
+<p>Chaque carte va au bout de la rangée dont la dernière carte est plus petite qu’elle, et la plus proche possible.</p>
+<h2>Un exemple</h2>
+<p>Les rangées se terminent par 12, 37, 58 et 90. Un 41 va après le 37. Un 60 va après le 58. Un 95 va après le 90.</p>
+<h2>La sixième carte</h2>
+<p>Une rangée est complète à cinq cartes. Celui qui doit y poser la <b>sixième ramasse les cinq premières</b>, et sa carte commence une nouvelle rangée. Les cartes ramassées ne vont pas dans sa main : elles restent de côté jusqu’au comptage.</p>
+<h2>Une carte trop petite</h2>
+<p>Si votre carte est plus petite que la fin de toutes les rangées, vous ramassez la <b>rangée de votre choix</b>, en général celle qui a le moins de têtes de bœuf. Votre carte la remplace.</p>
+<h2>Combien de têtes de bœuf ?</h2>
+<table><thead><tr><th>Cartes</th><th>Têtes de bœuf</th></tr></thead><tbody>
+<tr><td>55</td><td>7</td></tr>
+<tr><td>11, 22, 33… (les doublets)</td><td>5</td></tr>
+<tr><td>10, 20, 30… (les dizaines)</td><td>3</td></tr>
+<tr><td>5, 15, 25… (finissent par 5)</td><td>2</td></tr>
+<tr><td>Toutes les autres</td><td>1</td></tr>
+</tbody></table>
+<h2>La fin de la partie</h2>
+<p>La manche s’arrête quand les 10 cartes sont jouées. Chacun compte ses têtes de bœuf, on les note, et on redistribue. Quand un joueur <b>atteint 66</b>, la partie s’arrête : celui qui a le moins de têtes de bœuf gagne.</p>
+<h2>Petits conseils</h2>
+<ul>
+<li>Une carte juste au-dessus de la fin d’une rangée courte est presque sans risque.</li>
+<li>Méfiez-vous des rangées de quatre ou cinq cartes : un autre joueur peut passer avant vous.</li>
+<li>Ramasser une rangée qui ne vaut qu’une ou deux têtes est parfois une bonne affaire.</li>
+</ul>
+""",
+ "cta":"L’appli Score de jeux additionne les têtes de bœuf de 2 à 10 joueurs et arrête la partie à 66."},
 ]
