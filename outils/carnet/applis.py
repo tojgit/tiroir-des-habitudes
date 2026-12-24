@@ -101,7 +101,7 @@ APPS=[
   ("Combien de joueurs ?","Cela dépend du jeu : de 1 à 12 joueurs en Score libre, 3 à 5 au Tarot, 2 à 8 au Skyjo."),
   ("Fonctionne-t-elle sans connexion ?","Oui, une fois ouverte une première fois ou installée sur l’écran d’accueil."),
  ],
- "captures":[("scores-1.jpg","Choix du jeu parmi plus de vingt jeux de cartes, de dés, de plateau et d’extérieur"),("scores-2.jpg","Partie de Tarot à quatre : scores des joueurs et tableau des manches")]},
+ "captures":[("scores-1.jpg","L’accueil et ses deux portes : la ludothèque et la salle de jeux"),("scores-2.jpg","La ludothèque : choix du jeu parmi les cartes, les dés, le plateau et l’extérieur"),("scores-3.jpg","Partie de Tarot à quatre : la course des pions et le carnet des manches")]},
 {"id":"menage","name":"Routine ménage","status":"Bientôt","cat":"Quotidien","color":"#c9962f",
  "short":"Des tâches par pièce et par fréquence, avec ce qui reste à faire.",
  "desc":"Un programme de tâches ménagères réparties par pièce et par fréquence.",
