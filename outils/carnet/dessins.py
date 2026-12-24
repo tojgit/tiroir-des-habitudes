@@ -1,0 +1,139 @@
+# Illustrations des articles du Carnet. ARTICLES_ILLUSTRES[slug] : le dessin d'en-tête, sa légende et trois repères « en bref ».
+# BLOCS[nom] : dessins placés dans le texte par « <!--dessin:nom--> » (articles.py).
+# Les figurines viennent de l'appli Séances (js/animations.js), copiées dans figurines.json.
+import json,math,os
+FIG=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"figurines.json"),encoding="utf-8"))
+OS=[("S","E2",1),("E2","H2",1),("P","K2",1),("K2","F2",1),("S","P",0),("P","K",0),("K","F",0),("S","E",0),("E","H",0)]
+def pose(**k):
+    for a in "EHKF": k.setdefault(a+"2",k[a])
+    return k
+# Poses absentes de l'appli
+FIG["pompesMur"]={"p":2.4,"prop":[[126,20,126,103]],"f":[pose(head=[89,24],S=[84,37],E=[104,40],H=[124,42],P=[72,68],K=[64,84],F=[56,100]),pose(head=[107,28],S=[101,40],E=[100,54],H=[124,42],P=[82,70],K=[69,85],F=[56,100])]}
+FIG["pompesChaise"]={"p":2.4,"prop":[[96,76,128,76],[100,76,100,103],[124,76,124,103]],"f":[pose(head=[111,37],S=[103,46],E=[106,60],H=[109,75],P=[72,70],K=[52,86],F=[33,100]),pose(head=[118,57],S=[108,64],E=[94,66],H=[109,75],P=[74,80],K=[53,90],F=[33,100])]}
+FIG["plancheGenoux"]={"p":3,"prop":[],"f":[pose(head=[121,75],S=[110,81],E=[108,100],H=[124,100],P=[78,87],K=[52,99],F=[34,92]),pose(head=[121,76],S=[110,82],E=[108,100],H=[124,100],P=[78,88],K=[52,99],F=[34,92])]}
+FIG["rotationBuste"]={"p":2,"prop":[],"f":[pose(head=[80,18],S=[80,30],E=[64,38],H=[50,44],E2=[72,42],H2=[56,50],P=[80,60],K=[75,80],F=[73,100],K2=[85,80],F2=[87,100]),pose(head=[80,18],S=[80,30],E=[88,42],H=[104,50],E2=[96,38],H2=[110,44],P=[80,60],K=[75,80],F=[73,100],K2=[85,80],F2=[87,100])]}
+def cadre(k,marge=9):
+    pts=[(c[0],c[1],10 if a=="head" else 4) for f in FIG[k]["f"] for a,c in f.items()]+[(x,y,2) for l in FIG[k]["prop"] for x,y in ((l[0],l[1]),(l[2],l[3]))]
+    return min(x-m for x,y,m in pts)-marge,min(y-m for x,y,m in pts)-marge,max(x+m for x,y,m in pts)+marge,108
+def figurine(k,x=0,y=0,w=None,h=None,classe=""):
+    """Figurine animée, cadrée dans une boîte w × h posée en (x, y) ; sans boîte, un <svg> à part entière."""
+    A=FIG[k];f=A["f"];n=len(f);x0,y0,x1,y1=cadre(k)
+    def an(attr,vals):
+        v=vals+[vals[0]]
+        return "" if len(set(v))==1 else f'<animate attributeName="{attr}" dur="{A["p"]}s" repeatCount="indefinite" calcMode="spline" keyTimes="{";".join(f"{i/n:.3g}" for i in range(n+1))}" keySplines="{";".join([".4 0 .6 1"]*n)}" values="{";".join(map(str,v))}"/>'
+    s="".join(f'<line x1="{l[0]}" y1="{l[1]}" x2="{l[2]}" y2="{l[3]}" stroke="#b8863a" stroke-width="3.5"/>' for l in A["prop"])
+    s+=f'<path d="M{x0+3} 104H{x1-3}" stroke="#c9bfa9" stroke-width="2"/>'
+    for a,b,fond in OS:
+        co=[("x1",a,0),("y1",a,1),("x2",b,0),("y2",b,1)]
+        s+=f'<line {" ".join(f"""{t}="{f[0][j][i]}" """.strip() for t,j,i in co)} stroke="{"#8c93a3" if fond else "#1f2a44"}" stroke-width="6">'+"".join(an(t,[p[j][i] for p in f]) for t,j,i in co)+"</line>"
+    s+=f'<circle cx="{f[0]["head"][0]}" cy="{f[0]["head"][1]}" r="8" fill="var(--c)">'+an("cx",[p["head"][0] for p in f])+an("cy",[p["head"][1] for p in f])+"</circle>"
+    pos=f'x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMax meet"' if w else 'class="figurine" aria-hidden="true"'
+    return f'<svg {pos} viewBox="{x0} {y0} {x1-x0} {y1-y0}"><g fill="none" stroke-linecap="round">{s}</g></svg>'
+
+COEUR="M10 18C2 12 0 8 2 4.5 4 1.5 8 2 10 6 12 2 16 1.5 18 4.5 20 8 18 12 10 18Z"
+PIQUE="M10 1C16 7 20 9 18 13 16 16 13 15 11 13L13 19H7L9 13C7 15 4 16 2 13 0 9 4 7 10 1Z"
+CARREAU="M10 0 18 10 10 20 2 10Z"
+TREFLE="M10 1a4.5 4.5 0 0 1 4 6.5 4.5 4.5 0 1 1-3 6.500L13 19H7l2-5a4.5 4.5 0 1 1-3-6.500A4.5 4.5 0 0 1 10 1Z"
+ENCRE,ROUGE,OR,VERT,BLEU="#1f2a44","#c8323f","#e0a52e","#3d8a5f","#2f6ea3"
+def txt(x,y,s,t=20,c=ENCRE,a="middle",g=900): return f'<text x="{x}" y="{y}" text-anchor="{a}" font-family="Nunito,sans-serif" font-weight="{g}" font-size="{t}" fill="{c}">{s}</text>'
+def carte(x,y,l,val,fond="#fff",c=ENCRE,rot=0,motif=None,bord=ENCRE,taille=None):
+    """Carte centrée en (x, y), largeur l."""
+    h=l*1.45;t=taille or l*.5
+    m=f'<path transform="translate({-l*.2:.1f} {h*.1:.1f}) scale({l*.02:.3f})" d="{motif}" fill="{c}"/>' if motif else ""
+    return f'<g transform="translate({x} {y}) rotate({rot})"><rect x="{-l/2+3}" y="{-h/2+5}" width="{l}" height="{h}" rx="{l*.12:.1f}" fill="#1f2a4426"/><rect x="{-l/2}" y="{-h/2}" width="{l}" height="{h}" rx="{l*.12:.1f}" fill="{fond}" stroke="{bord}" stroke-width="2.5"/>'+(txt(0,(-h*.08 if motif else t*.35),val,t,c) if val!="" else "")+m+"</g>"
+def dos(x,y,l,rot=0):
+    h=l*1.45
+    return f'<g transform="translate({x} {y}) rotate({rot})"><rect x="{-l/2}" y="{-h/2}" width="{l}" height="{h}" rx="{l*.12:.1f}" fill="#fff" stroke="{ENCRE}" stroke-width="2.5"/><rect x="{-l/2+l*.12}" y="{-h/2+l*.12}" width="{l*.76}" height="{h-l*.24}" rx="{l*.06:.1f}" fill="var(--c)" opacity=".8"/></g>'
+def de(x,y,v,t=62,rot=0,actif=True):
+    P={1:[(0,0)],2:[(-1,-1),(1,1)],3:[(-1,-1),(0,0),(1,1)],4:[(-1,-1),(1,-1),(-1,1),(1,1)],5:[(-1,-1),(1,-1),(0,0),(-1,1),(1,1)],6:[(-1,-1),(1,-1),(-1,0),(1,0),(-1,1),(1,1)]}[v]
+    return f'<g transform="translate({x} {y}) rotate({rot})"><rect x="{-t/2+3}" y="{-t/2+5}" width="{t}" height="{t}" rx="{t*.2}" fill="#1f2a4426"/><rect x="{-t/2}" y="{-t/2}" width="{t}" height="{t}" rx="{t*.2}" fill="{"var(--c)" if actif else "#fff"}" stroke="{ENCRE}" stroke-width="2.5"/>'+"".join(f'<circle cx="{a*t*.26:.1f}" cy="{b*t*.26:.1f}" r="{t*.09:.1f}" fill="{"#fff" if actif else ENCRE}"/>' for a,b in P)+"</g>"
+N=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5]
+def cible(cx,cy,R,vifs=None,doubles=False):
+    """Cible ; vifs = numéros mis en avant (None : tous), doubles = seul l'anneau des doubles ressort."""
+    k=R/206
+    pt=lambda r,a:f"{r*math.sin(a):.1f} {-r*math.cos(a):.1f}"
+    arc=lambda r1,r2,a,b:f"M{pt(r2,a)}A{r2} {r2} 0 0 1 {pt(r2,b)}L{pt(r1,b)}A{r1} {r1} 0 0 0 {pt(r1,a)}Z"
+    s=f'<circle cx="4" cy="8" r="206" fill="#1f2a4426"/><circle r="206" fill="{ENCRE}"/>'
+    for i,n in enumerate(N):
+        a=(i-.5)*math.pi/10;b=a+math.pi/10;p=i%2;on=vifs is None or n in vifs
+        simple=("#f3e7cc" if p else "#3a4663") if on and not doubles else ("#d9d5ca" if p else "#c3c3c4")
+        anneau=(VERT if p else ROUGE) if on and not doubles else "#aeb0b5"
+        for r1,r2,c in ((16,99,simple),(107,162,simple),(99,107,anneau),(162,170,OR if doubles else anneau)):
+            s+=f'<path d="{arc(r1,r2,a,b)}" fill="{c}" stroke="#fffdf8" stroke-width=".8"/>'
+        x,y=pt(188,i*math.pi/10).split()
+        s+=txt(x,float(y)+7,n,20,"#fff" if on else "#8c93a3")
+    s+=f'<circle r="16" fill="{OR if doubles else VERT}"/><circle r="7" fill="{ROUGE}"/>'
+    return f'<g transform="translate({cx} {cy}) scale({k:.3f})">{s}</g>'
+def flechette(x,y,rot=0): return f'<g transform="translate({x} {y}) rotate({rot})"><path d="M4 6 32 42" stroke="#0004" stroke-width="5"/><path d="M0 0 18 22" stroke="#d5d9e2" stroke-width="3"/><path d="M15 19 28 35" stroke="{OR}" stroke-width="7" stroke-linecap="round"/><path d="M26 30 46 40 40 54 24 40Z" fill="var(--c)" stroke="#fff" stroke-width="1.5"/></g>'
+def repere(x1,y1,x2,y2,t,sous=""): return f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{ENCRE}" stroke-width="2"/><circle cx="{x1}" cy="{y1}" r="4.5" fill="{OR}" stroke="{ENCRE}" stroke-width="2"/>'+txt(x2+8,y2+2,t,20,a="start")+(txt(x2+8,y2+21,sous,15,"#5e6372","start",700) if sous else "")
+def bulle(x,y,l,t,c,fond,queue): return f'<path d="M{x+queue} {y+44}l-4 26 26-26z" fill="{fond}" stroke="{ENCRE}" stroke-width="2.5"/><rect x="{x}" y="{y}" width="{l}" height="48" rx="24" fill="{fond}" stroke="{ENCRE}" stroke-width="2.5"/><path d="M{x+queue+1} {y+44}h20v3h-20z" fill="{fond}"/>'+txt(x+l/2,y+33,t,25,c)
+def semaine(jours,douces=()):
+    s=""
+    for i,j in enumerate("LMMJVSD"):
+        x=10+i*66;f=i in jours;d=i in douces
+        s+=f'<rect x="{x}" y="4" width="58" height="58" rx="14" fill="{"var(--c)" if f else "#fff"}" stroke="{"var(--c)" if f or d else "#cfc6b2"}" stroke-width="2.5"{" stroke-dasharray=\"6 5\"" if d else ""}/>'+txt(x+29,41,j,22,"#fff" if f else "#5e6372")
+    return s
+def quille(x,y,n): return f'<path d="M{x-19} {y+34}V{y-14}l38-15v63z" fill="#e8c88f" stroke="{ENCRE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M{x+9} {y-24}l10-4v62H{x+9}z" fill="#1f2a4422"/><path d="M{x-19} {y-14}l38-15v7l-38 15z" fill="#c99a55"/>'+txt(x-1,y+21,n,20)
+def bandes(l):
+    s=""
+    for r,(fin,nouv) in enumerate(l):
+        y=43+r*77
+        s+="".join(f'<rect x="{34+i*62}" y="{y-34}" width="48" height="68" rx="6" fill="#efe7d6"/>' for i in range(2))+carte(182,y,48,fin,c=ENCRE,taille=22)
+        s+=(f'<path d="M216 {y}h38m-9-8 9 8-9 8" fill="none" stroke="{ENCRE}" stroke-width="3" stroke-linecap="round"/>'+carte(290,y,48,nouv,"var(--c)","#fff",3,taille=22)) if nouv else ""
+        s+=txt(330,y+7,{12:"",37:"41 va après 37",58:"60 va après 58",90:"95 va après 90"}[fin],16,"#5e6372","start",800)
+    return s
+def skyjo():
+    g=[["dos",9,3,"dos"],[5,9,"dos",0],["dos",9,-1,7]];F={9:"#e58a2c",3:"#7fbf6a",5:"#e9cf4a",0:"#8cc6e8",-1:"#5a6fc0",7:"#e9b23a"};s='<rect x="155" y="4" width="80" height="304" rx="14" fill="none" stroke="var(--c)" stroke-width="4" stroke-dasharray="9 7"/>'
+    for r,l in enumerate(g):
+        for c,v in enumerate(l):
+            x=105+c*90;y=54+r*97
+            s+=dos(x,y,60) if v=="dos" else carte(x,y,60,str(v).replace("-","−"),F[v],"#fff" if v in(-1,9) else ENCRE)
+    return s+f'<rect x="146" y="290" width="98" height="28" rx="14" fill="{ENCRE}"/>'+txt(195,310,"0 point",17,"#fff")
+def tarot():
+    def t(x,y,r,v,d): return f'<g transform="translate({x} {y}) rotate({r})"><rect x="-55" y="-118" width="116" height="240" rx="12" fill="#1f2a4426"/><rect x="-58" y="-122" width="116" height="240" rx="12" fill="#fff" stroke="{ENCRE}" stroke-width="2.5"/><rect x="-46" y="-84" width="92" height="164" rx="6" fill="{d[0]}"/>{d[1]}{txt(-38,-94,v,24,a="start")}<g transform="rotate(180)">{txt(-38,-90,v,24,a="start")}</g></g>'
+    soleil=f'<circle r="26" fill="{OR}"/>'+"".join(f'<path d="M0-34v-14" stroke="{OR}" stroke-width="6" stroke-linecap="round" transform="rotate({i*45})"/>' for i in range(8))
+    fleur='<path d="M0 60C-4 20 4 10 0-10" stroke="#fff" stroke-width="5" fill="none"/>'+"".join(f'<ellipse cy="-34" rx="11" ry="20" fill="#fff" transform="rotate({i*72} 0 -14)"/>' for i in range(5))+f'<circle cy="-14" r="9" fill="{OR}"/>'
+    fou=f'<path d="M-30 6Q-44-44-14-34L0-56 14-34Q44-44 30 6Z" fill="#fff"/><circle cx="-31" cy="-36" r="7" fill="{OR}"/><circle cy="-60" r="7" fill="{OR}"/><circle cx="31" cy="-36" r="7" fill="{OR}"/><circle cy="26" r="24" fill="#f6d9b8"/><path d="M-10 32q10 10 20 0M-8 20v3M8 20v3" stroke="{ENCRE}" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+    return t(112,170,-9,"1",(VERT,fleur))+t(368,170,9,"21",(BLEU,soleil))+t(240,160,0,"★",("var(--c)",fou))
+def uno():
+    inv='<path d="M-12 6V-6L6-24M6-24H-8M6-24v14M12-2v12L-6 28M-6 28H8M-6 28V14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+    s=""
+    for x,y,r,f,v in((82,184,-18,ROUGE,"7"),(178,156,-6,BLEU,"+2"),(290,156,6,VERT,None),(392,184,18,ENCRE,"+4")):
+        q="".join(f'<path d="M0 0V-26A26 26 0 0 1 26 0Z" transform="translate(0 0) rotate({i*90})" fill="{c}"/>' for i,c in enumerate((ROUGE,BLEU,OR,VERT))) if v=="+4" else ""
+        s+=f'<g transform="translate({x} {y}) rotate({r})"><rect x="-54" y="-82" width="116" height="172" rx="14" fill="#1f2a4426"/><rect x="-58" y="-86" width="116" height="172" rx="14" fill="#fff" stroke="{ENCRE}" stroke-width="2.5"/><rect x="-47" y="-75" width="94" height="150" rx="9" fill="{f}"/>'+(f'<g transform="translate(0 -20)">{q}</g>'+txt(0,56,v,38,"#fff") if q else inv if v is None else txt(0,20,v,58,"#fff"))+"</g>"
+    return s
+A=ENCRE
+HEROS={
+"respiration-pilates":('<g fill="none" stroke="var(--c)" stroke-width="3">'+"".join(f'<circle cx="240" cy="150" r="{r}" opacity="{o}"><animate attributeName="r" values="{r};{r+24};{r}" dur="10s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;1" keySplines=".4 0 .6 1;.4 0 .6 1"/></circle>' for r,o in((70,.5),(94,.3),(118,.16)))+"</g>"+figurine("respLaterale",70,50,340,230),
+ "Le cercle s’ouvre : inspirez. Il se referme : expirez.",[("Nez","pour inspirer, côtes ouvertes"),("Bouche","pour expirer, ventre rentré"),("2 min","pour essayer avant la séance")]),
+"regles-tarot":(tarot(),"Les trois bouts : le Petit, l’Excuse et le 21.",[("3 à 5","joueurs"),("78","cartes, dont 21 atouts"),("91","points dans le jeu")]),
+"regles-501-flechettes":(cible(240,160,150)+"".join(flechette(x,y,r) for x,y,r in((236,85,-8),(243,84,8),(240,87,26))),"Trois triples 20 : 180, le meilleur tour possible.",[("501","points au départ"),("0 pile","pour gagner, sur un double"),("180","au maximum par tour")]),
+"regles-jeux-flechettes":(cible(158,160,150)+repere(158,41,322,48,"Double","anneau extérieur")+repere(230,150,322,128,"Triple","anneau du milieu")+repere(168,163,322,208,"Centre","25, et 50 au cœur"),"Trois zones à connaître, et tous les jeux deviennent simples.",[("7","jeux expliqués"),("1,73 m","la hauteur du centre"),("2,37 m","la distance de lancer")]),
+"regles-cricket-flechettes":(cible(240,160,150,{15,16,17,18,19,20}),"Au Cricket, seuls les secteurs en couleur et le centre comptent.",[("7","cibles à fermer"),("3","touches pour fermer"),("2 et plus","joueurs")]),
+"s-entrainer-seul-flechettes":(cible(240,160,150,None,True)+flechette(240,40,6),"L’anneau des doubles : c’est lui qui fait gagner les parties.",[("5","exercices"),("15 à 30","minutes par séance"),("1","score à battre à chaque fois")]),
+"bien-faire-une-pompe":(figurine("pompes",30,50,420,230),"Une seule ligne droite, de la tête aux talons.",[("45°","entre les coudes et le corps"),("8 à 12","pompes propres : le bon niveau"),("5","variantes pour progresser")]),
+"echauffement-5-minutes":(figurine("talons",10,60,140,220)+figurine("bras",170,60,140,220)+figurine("jacks",330,60,140,220),"Le souffle monte, les articulations se réveillent.",[("5 min","avant chaque séance"),("8","mouvements"),("0","matériel")]),
+"gainage-sans-mal-de-dos":(figurine("planche",30,50,420,230),"Bassin légèrement rentré : le bas du dos ne se creuse pas.",[("20 à 45 s","par série"),("5","étapes, de la plus douce"),("0","record à battre")]),
+"combien-de-seances-par-semaine":(f'<g transform="translate(4 24)">{semaine({0,3})}</g>'+figurine("squat",28,110,190,186)+figurine("fentes",262,110,190,186),"Lundi et jeudi : deux séances suffisent pour commencer.",[("2 à 3","séances par semaine"),("1 jour","de repos entre deux"),("15 min","comptent déjà")]),
+"compter-points-belote":(carte(150,166,140,"V",c=ROUGE,rot=-6,motif=COEUR)+carte(330,166,140,"9",c=ROUGE,rot=6,motif=COEUR)+"".join(f'<circle cx="{x}" cy="58" r="38" fill="{OR}" stroke="{A}" stroke-width="2.5"/>'+txt(x,69,v,32) for x,v in((226,20),(410,14))),"À l’atout, le valet vaut 20 points et le 9 en vaut 14.",[("162","points par donne"),("82","pour réussir le contrat"),("20","de belote-rebelote")]),
+"regles-skyjo":(skyjo(),"Trois cartes identiques dans une colonne : elle s’en va.",[("2 à 8","joueurs"),("12","cartes devant soi"),("100","points : fin de la partie")]),
+"regles-yams":(de(84,112,4,84,-8)+de(198,84,4,84,6)+de(312,112,4,84,-4)+de(142,222,4,84,10)+de(270,226,2,84,-10,False)+txt(400,190,"18",64,"var(--c)")+txt(400,216,"points",19),"Quatre 4 et un 2 : un carré à 18 points.",[("3","lancers par tour"),("63","points en haut pour le bonus"),("13","tours en tout")]),
+"regles-coinche":("".join(dos(94+i*26,246,58,-18+i*12) for i in range(4))+"".join(dos(302+i*26,246,58,-18+i*12) for i in range(4))+bulle(30,60,150,"100 cœur",A,"#fff",70)+bulle(254,30,196,"Coinché !","#fff","var(--c)",110),"Une équipe annonce, l’autre n’y croit pas : l’enjeu double.",[("4","joueurs, en deux équipes"),("80","la première annonce"),("× 2","quand on coinche")]),
+"regles-uno":(uno(),"Même couleur, même chiffre ou même symbole : on peut poser.",[("7","cartes au départ"),("50","points pour un joker"),("500","points pour gagner")]),
+"regles-rami":("".join(carte(64+i*74,88,66,v,c=A,motif=PIQUE) for i,v in enumerate(("9","10","V")))+"".join(carte(64+i*74,226,66,"8",c=c,motif=m) for i,(c,m) in enumerate(((ROUGE,COEUR),(A,TREFLE),(ROUGE,CARREAU))))+txt(300,98,"29",36,a="start")+txt(300,236,"+ 24",36,a="start")+f'<path d="M388 60v190" stroke="#cfc6b2" stroke-width="3"/>'+txt(430,168,"53",44,"var(--c)")+txt(430,192,"on pose",17),"Une suite et un brelan : 53 points, la première pose passe.",[("2 à 5","joueurs"),("13","cartes chacun"),("51","points pour la première pose")]),
+"regles-6-qui-prend":(bandes([(12,""),(37,41),(58,60),(90,95)]),"Chaque carte va après la plus proche, juste en dessous d’elle.",[("2 à 10","joueurs"),("10","cartes par manche"),("66","têtes de bœuf : c’est fini")]),
+"regles-molkky":("".join(quille(240+(i-(len(l)-1)/2)*52,52+r*74,n) for r,l in enumerate(((7,9,8),(5,11,12,6),(3,10,4),(1,2))) for i,n in enumerate(l))+f'<path d="M356 296h84" stroke="{A}" stroke-width="16" stroke-linecap="round"/><path d="M356 296h84" stroke="#c99a55" stroke-width="11" stroke-linecap="round"/>'+txt(398,276,"le mölkky",16,"#5e6372",g=800),"La mise en place, vue par le lanceur : le 1 et le 2 devant.",[("50 pile","pour gagner"),("25","si on dépasse"),("3","lancers ratés : éliminé")]),
+}
+def rang(l): return f'<div class="fiches" style="--n:{len(l) if len(l)<6 else 4}">'+"".join(f'<figure>{figurine(k)}<figcaption><b>{n}</b>{t}</figcaption></figure>' for k,n,t in l)+"</div>"
+def sem(l): return '<div class="semaines">'+"".join(f'<div><svg viewBox="0 0 474 66" aria-hidden="true">{semaine(j,d)}</svg><p><b>{n}</b> {t}</p></div>' for j,d,n,t in l)+"</div>"
+def marques():
+    T=('<path d="M22 58 58 22"/>','<path d="M22 58 58 22M22 22l36 36"/>','<path d="M25 55 55 25M25 25l30 30"/><circle cx="40" cy="40" r="28"/>')
+    return '<div class="fiches trois" style="--n:3">'+"".join(f'<figure><svg class="figurine" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="var(--c)" stroke-width="7" stroke-linecap="round">{d}</g></svg><figcaption><b>{n}</b>{t}</figcaption></figure>' for d,n,t in zip(T,("1 touche","2 touches","3 touches"),("un trait","une croix","un cercle : fermé")))+"</div>"
+BLOCS={
+"respiration":rang([("cent","Le Cent","cinq battements par souffle"),("enroulementBassin","L’enroulement","on expire en montant"),("cygnePrep","Le cygne","on inspire en montant")]),
+"pompes":rang([("pompesMur","1. Au mur","pour reprendre"),("pompesChaise","2. Sur une chaise","mains en hauteur"),("pompesGenoux","3. Sur les genoux","dos toujours droit"),("pompes","4. Classique","puis mains serrées"),("pompesPieds","5. Pieds surélevés","la plus dure")]),
+"gainage":rang([("deadBug","1. Dead bug","dos collé au sol"),("plancheGenoux","2. Sur les genoux","20 à 30 s"),("planteLat","3. Latéral","de profil"),("planche","4. Planche","30 puis 45 s"),("taps","5. En mouvement","toucher d’épaules")]),
+"echauffement":rang([("talons","45 s","Marche sur place, genoux hauts, puis petites foulées"),("bras","30 s","Cercles de bras, en avant puis en arrière"),("rotationBuste","30 s","Rotations du buste, bras relâchés"),("hanches","30 s","Cercles de hanches, puis de genoux et de chevilles"),("squatLent","45 s","Squats lents, à mi-hauteur au début"),("fentesArriere","30 s","Fentes arrière alternées"),("chatVache","30 s","Chat-vache à quatre pattes, ou pompes contre un mur"),("jacks","60 s","Jumping jacks ou pas chassés, à un rythme qui fait légèrement souffler")]),
+"semaines":sem([({0,3},(),"2 par semaine :","deux séances complètes (full body)."),({0,2,4},(),"3 par semaine :","full body, ou haut, bas et abdos."),({0,2,4},(1,5),"4 et plus :","des séances intenses, et des douces en pointillés (étirements, Pilates).")]),
+"marques":marques(),
+}

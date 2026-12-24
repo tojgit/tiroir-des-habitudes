@@ -1,5 +1,6 @@
 # Contenu des articles du Carnet (HTML simple, vouvoiement comme le hub)
 # « format » = article mis en scène : son texte, ses styles et son script sont dans formats/<fichier>, à la place de « corps ».
+# « <!--dessin:nom--> » = illustration placée dans le texte ; dessin d'en-tête et repères : voir dessins.py
 # « date » = jour de publication : un article daté dans le futur reste caché jusqu'à ce jour-là.
 ARTICLES=[
 {"slug":"respiration-pilates","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
@@ -25,6 +26,7 @@ ARTICLES=[
 <li><b>L’enroulement du bassin</b> : on inspire pour préparer, on expire en décollant le dos vertèbre par vertèbre, on inspire en haut, on expire en redescendant.</li>
 <li><b>Le cygne</b> : allongé sur le ventre, on inspire en s’allongeant et en montant la poitrine, on expire pour redescendre.</li>
 </ul>
+<!--dessin:respiration-->
 <h2>Les erreurs courantes</h2>
 <ul>
 <li>Bloquer sa respiration quand l’exercice devient difficile.</li>
@@ -143,6 +145,7 @@ ARTICLES=[
 <li><b>Pompes classiques</b>, puis <b>pompes serrées</b> (mains sous les épaules, coudes le long du corps) pour insister sur les triceps.</li>
 <li><b>Pieds surélevés</b> : pieds sur une chaise, le haut des pectoraux et les épaules travaillent davantage.</li>
 </ol>
+<!--dessin:pompes-->
 <p>Le bon niveau ? Celui où vous faites 8 à 12 pompes propres. Au-delà de 15 faciles, passez à la variante suivante.</p>
 <h2>Si les poignets font mal</h2>
 <p>Posez les mains sur des haltères ou des poignées, ou faites les pompes poings fermés sur un tapis : le poignet reste droit. Un échauffement des poignets (cercles, appui progressif) aide aussi.</p>
@@ -161,16 +164,7 @@ ARTICLES=[
 <li><b>Répéter les mouvements de la séance</b>, en version légère : quelques squats avant des squats, quelques pompes contre le mur avant des pompes.</li>
 </ul>
 <h2>L’enchaînement de 5 minutes</h2>
-<table><thead><tr><th>Durée</th><th>Exercice</th></tr></thead><tbody>
-<tr><td>45 s</td><td>Marche sur place en montant les genoux, puis petites foulées</td></tr>
-<tr><td>30 s</td><td>Cercles de bras, en avant puis en arrière</td></tr>
-<tr><td>30 s</td><td>Rotations du buste, bras relâchés</td></tr>
-<tr><td>30 s</td><td>Cercles de hanches, puis de genoux et de chevilles</td></tr>
-<tr><td>45 s</td><td>Squats lents, à mi-hauteur au début</td></tr>
-<tr><td>30 s</td><td>Fentes arrière alternées</td></tr>
-<tr><td>30 s</td><td>Pompes contre un mur ou chat-vache à quatre pattes</td></tr>
-<tr><td>60 s</td><td>Jumping jacks ou pas chassés, à un rythme qui fait légèrement souffler</td></tr>
-</tbody></table>
+<!--dessin:echauffement-->
 <h2>Et les étirements ?</h2>
 <p>Avant l’effort, on privilégie les mouvements dynamiques ci-dessus. Les étirements longs et tenus, plutôt pour le retour au calme ou une séance dédiée.</p>
 <h2>Adapter selon la séance</h2>
@@ -207,6 +201,7 @@ ARTICLES=[
 <li><b>Planche complète</b>, en visant 30 puis 45 secondes.</li>
 <li><b>Planche haute</b> (mains au sol, bras tendus), puis variantes en mouvement : toucher d’épaules, jambe levée.</li>
 </ol>
+<!--dessin:gainage-->
 <h2>Combien de temps tenir ?</h2>
 <p>Inutile de chercher les records de plusieurs minutes. Plusieurs séries de 20 à 45 secondes, bien tenues, sont plus utiles qu’un long effort où la posture se dégrade.</p>
 <p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur.</p>
@@ -226,11 +221,7 @@ ARTICLES=[
 </ul>
 <p>Une séance au poids du corps de 20 à 30 minutes coche la case du renforcement, et compte aussi en partie pour l’activité d’endurance quand le rythme est soutenu.</p>
 <h2>Comment répartir</h2>
-<table><thead><tr><th>Séances</th><th>Exemple</th></tr></thead><tbody>
-<tr><td>2 par semaine</td><td>Lundi et jeudi : deux séances complètes (full body)</td></tr>
-<tr><td>3 par semaine</td><td>Lundi, mercredi, vendredi : full body, ou haut / bas / abdos</td></tr>
-<tr><td>4 et plus</td><td>Alterner des séances intenses et des séances douces (étirements, Pilates)</td></tr>
-</tbody></table>
+<!--dessin:semaines-->
 <p>Laissez au moins un jour entre deux séances qui travaillent les mêmes muscles : c’est pendant la récupération que le corps se renforce.</p>
 <h2>Les courbatures</h2>
 <p>Elles sont fréquentes les premières semaines et disparaissent en deux ou trois jours. Ce n’est pas un signe d’efficacité : elles diminuent quand le corps s’habitue, même si vous progressez. Une séance douce ou une marche aide à les faire passer.</p>
@@ -322,6 +313,7 @@ ARTICLES=[
 <p>Seuls comptent les numéros <b>15, 16, 17, 18, 19, 20</b> et le <b>bull</b>. Toutes les autres zones de la cible ne rapportent rien.</p>
 <h2>Fermer un numéro</h2>
 <p>Pour fermer un numéro, il faut le toucher trois fois. Un simple compte pour une marque, un double pour deux, un triple pour trois. On note les marques sur un tableau : un trait, une croix, puis un cercle quand le numéro est fermé.</p>
+<!--dessin:marques-->
 <p>Pour le bull, le cercle extérieur (25) compte une marque, le centre (50) deux marques.</p>
 <h2>Marquer des points</h2>
 <p>Une fois un numéro fermé chez vous, chaque nouvelle touche sur ce numéro rapporte sa valeur en points, <b>tant que l’adversaire ne l’a pas fermé</b>. Dès que les deux joueurs l’ont fermé, il est mort : plus personne n’y marque.</p>
