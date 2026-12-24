@@ -45,7 +45,7 @@ def article(a):
 <p class="meta">{mois(a['date'])} · {a['lecture']} de lecture</p>
 <p class="chapo">{html.escape(a['resume'])}</p>
 {a['corps']}
-<aside class="cta" style="--c:{a['couleur']}"><b>Essayez avec l’appli {html.escape(a['app_nom'])}</b><p>{html.escape(a['cta'])}</p>
+<aside class="cta" style="--c:{a['couleur']}"><b class="nom-appli petit-logo">{logo_appli(next(x for x in APPLIS if x["id"]==a["appli"]),"../../")}Essayez avec l’appli {html.escape(a['app_nom'])}</b><p>{html.escape(a['cta'])}</p>
 <div class="cta-btns"><a class="b plein" href="{a['app_url']}">Ouvrir l’appli</a><a class="b" href="{a['app_url']}?installer">Installer</a></div>{page_lien(a['appli'],'../../')}</aside>
 {('<nav class="autres"><h2>À lire aussi</h2>'+''.join(f'<a href="../{b["slug"]}/"><span class="etiquette" style="--c:{b["couleur"]}">{html.escape(b["app_nom"])}</span><b>{html.escape(b["titre"])}</b></a>' for b in autres)+'</nav>') if autres else ''}
 </main>
@@ -108,6 +108,10 @@ th,td{padding:9px 14px;border-bottom:1px solid #e2d9c6;text-align:left}th{font-w
 .pied{text-align:center;color:#5e6372;font-size:.9rem;padding:30px 20px 40px;border-top:1px solid #e2d9c6;max-width:760px;margin:0 auto}
 :focus-visible{outline:3px solid #c9962f;outline-offset:3px}
 .app-tete{display:flex;flex-direction:column;gap:12px}
+.nom-appli{display:flex;align-items:center;gap:16px}.nom-appli h1{margin:0}
+.logo-appli{flex:none;width:72px;height:72px;border-radius:18px}
+.nom-appli.petit-logo{gap:12px}.petit-logo .logo-appli{width:44px;height:44px;border-radius:12px}
+@media (max-width:640px){.app-tete .logo-appli{width:56px;height:56px;border-radius:15px}}
 .app-tete .cta-btns{margin-top:6px}
 .captures{display:flex;gap:14px;overflow-x:auto;margin:26px -20px 0;padding:4px 20px 12px;scroll-snap-type:x mandatory}
 .captures figure{margin:0;flex:none;width:min(62vw,240px);scroll-snap-align:start}
@@ -121,6 +125,9 @@ th,td{padding:9px 14px;border-bottom:1px solid #e2d9c6;text-align:left}th{font-w
 """
 
 # ---------- Pages des applis : applis/<page>/ ----------
+# Icône de l'appli ; le nom est toujours écrit à côté, donc alt vide
+def logo_appli(a,racine,classe="logo-appli"):
+    return f'<img class="{classe}" src="{racine}applis/logos/{a["logo"]}.png" alt="" width="192" height="192">' if a.get("logo") else ''
 def page_appli(a):
     url=SITE+"applis/"+a["page"]+"/";c=a["accent"]
     arts=[b for b in ARTICLES if b["appli"]==a["id"]]
@@ -140,13 +147,13 @@ def page_appli(a):
     faq=''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(r)}</p></details>' for q,r in a["faq"])
     liste_arts=('<nav class="autres"><h2>À lire dans le Carnet</h2>'+''.join(f'<a href="../../carnet/{b["slug"]}/"><span class="etiquette" style="--c:{b["couleur"]}">{html.escape(b["app_nom"])}</span><b>{html.escape(b["titre"])}</b></a>' for b in arts)+'</nav>') if arts else ''
     autres=[x for x in APPLIS if x.get("page") and x["id"]!=a["id"]]
-    liste_autres='<nav class="autres"><h2>Les autres applis du Tiroir</h2>'+''.join(f'<a href="../{x["page"]}/"><span class="etiquette" style="--c:{x["accent"]}">{html.escape(x["cat"])}</span><b>{html.escape(x["name"])}</b><span>{html.escape(x["short"])}</span></a>' for x in autres)+'</nav>'
+    liste_autres='<nav class="autres"><h2>Les autres applis du Tiroir</h2>'+''.join(f'<a href="../{x["page"]}/"><span class="etiquette" style="--c:{x["accent"]}">{html.escape(x["cat"])}</span><b class="nom-appli petit-logo">{logo_appli(x,"../../")}{html.escape(x["name"])}</b><span>{html.escape(x["short"])}</span></a>' for x in autres)+'</nav>'
     h=HEAD(a["titre_page"],a["meta"],url,css="../../carnet/carnet.css",og="website",suffixe="",image=SITE+"applis/og/"+a["page"]+".png")+f"""<header class="ent"><a href="../../" class="marque">{LOGO}<span>Tiroir des Habitudes</span></a><a href="../../carnet/" class="lien-carnet">Le Carnet</a></header>
 <main class="art">
 <p class="fil"><a href="../../">Les applis</a> › {html.escape(a['name'])}</p>
 <div class="app-tete">
 <p class="etiquette" style="--c:{c}">{html.escape(a['cat'])} · Gratuit · Sans publicité</p>
-<h1>{html.escape(a['name'])}</h1>
+<div class="nom-appli">{logo_appli(a,"../../")}<h1>{html.escape(a['name'])}</h1></div>
 <p class="chapo">{html.escape(a['intro'])}</p>
 <div class="cta-btns" style="--c:{c}"><a class="b plein" href="{a['url']}">Ouvrir l’appli</a><a class="b" href="{a['url']}?installer">Installer</a></div>
 </div>
@@ -154,7 +161,7 @@ def page_appli(a):
 {secs}
 <h2>Questions fréquentes</h2>
 <div class="faq">{faq}</div>
-<aside class="cta" style="--c:{c}"><b>Essayez {html.escape(a['name'])}</b><p>Elle s’ouvre dans le navigateur, sans téléchargement ni inscription, et s’installe sur l’écran d’accueil en un geste.</p>
+<aside class="cta" style="--c:{c}"><b class="nom-appli petit-logo">{logo_appli(a,"../../")}Essayez {html.escape(a['name'])}</b><p>Elle s’ouvre dans le navigateur, sans téléchargement ni inscription, et s’installe sur l’écran d’accueil en un geste.</p>
 <div class="cta-btns"><a class="b plein" href="{a['url']}">Ouvrir l’appli</a><a class="b" href="{a['url']}?installer">Installer</a></div></aside>
 {liste_arts}
 {liste_autres}
@@ -196,7 +203,7 @@ TONS={'Disponible':'#3d5a45','En préparation':'#b8863a'}
 def carte_appli(a):
     ton=TONS.get(a['status'],'#5e6372')
     return f"""<button class="lift reveal carte" data-open="{a['id']}" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
-      <span aria-hidden="true" class="coin" style="background:{a['color']}"></span>
+      {logo_appli(a,"") or f'<span aria-hidden="true" class="coin" style="background:{a["color"]}"></span>'}
       <span style="align-self:flex-start;font-size:13px;font-weight:800;color:{ton};border:2px solid {ton};border-radius:999px;padding:2px 10px">{e(a['status'])}</span>
       <span style="font-size:13px;font-weight:700;color:{a['color']}">{e(a['cat'])}</span>
       <h3 class="titre-carte">{e(a['name'])}</h3>
@@ -214,7 +221,7 @@ def entre(t,nom,contenu):
 t=remplir(t,"cats",''.join(bouton_cat(c) for c in COULEURS_CAT))
 t=remplir(t,"grille",''.join(carte_appli(a) for a in APPLIS))
 t=remplir(t,"carnet-liste",''.join(carte_carnet(a) for a in ARTICLES[:6]))
-champs=("id","name","status","cat","color","short","desc","detail","url","page","video")
+champs=("id","name","status","cat","color","short","desc","detail","url","page","video","logo")
 apps_js=",\n".join("  "+json.dumps({k:a.get(k) for k in champs},ensure_ascii=False) for a in APPLIS)
 t,n=re.subn(r"const APPS = \[.*?\];\n",lambda m:"const APPS = [\n"+apps_js+"\n];\n",t,count=1,flags=re.S);assert n==1
 t=entre(t,"liens-applis",''.join(f'<a href="applis/{a["page"]}/" style="border-bottom:1px solid #e2d9c6">{e(a["name"])}</a>' for a in APPLIS if a.get("page"))+'<a href="carnet/" style="border-bottom:1px solid #e2d9c6">Le Carnet</a>')
