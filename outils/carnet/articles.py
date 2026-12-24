@@ -1,4 +1,5 @@
 # Contenu des articles du Carnet (HTML simple, vouvoiement comme le hub)
+# « format » = article mis en scène : son texte, ses styles et son script sont dans formats/<fichier>, à la place de « corps ».
 # « date » = jour de publication : un article daté dans le futur reste caché jusqu'à ce jour-là.
 ARTICLES=[
 {"slug":"respiration-pilates","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
@@ -637,127 +638,16 @@ ARTICLES=[
 {"slug":"sport-pendant-les-fetes","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
  "titre":"Sport à Noël : 3 séances courtes pour bouger pendant les fêtes","date":"2026-12-24","lecture":"4 min",
  "resume":"Dix minutes entre deux repas, une promenade en famille, cinq minutes d’étirements : de quoi garder le rythme à Noël, sans matériel et sans culpabiliser.",
- "corps":"""
-<p>Entre les repas, la route et la famille, les séances habituelles passent souvent à la trappe fin décembre. Ce n’est pas grave : quelques jours plus calmes n’effacent pas vos progrès. Si vous avez envie de bouger quand même, voici trois formats courts qui tiennent dans une journée de fête.</p>
-<h2>1. Dix minutes dans la chambre d’amis</h2>
-<p>Sans matériel et sans saut, pour ne pas faire trembler le plafond du salon. Faites chaque exercice 30 secondes, soufflez 30 secondes, et recommencez l’ensemble une deuxième fois.</p>
-<table><thead><tr><th>Exercice</th><th>Repère</th></tr></thead><tbody>
-<tr><td>Squats</td><td>Les talons restent au sol</td></tr>
-<tr><td>Pompes sur les genoux ou contre un mur</td><td>Le corps reste droit</td></tr>
-<tr><td>Fentes arrière alternées</td><td>Le buste reste haut</td></tr>
-<tr><td>Pont fessier</td><td>On serre les fessiers en haut</td></tr>
-<tr><td>Planche sur les avant-bras</td><td>On respire sans bloquer</td></tr>
-</tbody></table>
-<p>Commencez par une ou deux minutes de marche sur place et de cercles de bras, surtout si vous sortez du lit.</p>
-<h2>2. La promenade du 25</h2>
-<p>Trente minutes de marche après le déjeuner, avec ceux qui veulent. Marchez à une allure où l’on peut encore parler. Pour les enfants, ajoutez un but : compter les sapins aux fenêtres, ou choisir la plus belle décoration de la rue.</p>
-<h2>3. Cinq minutes d’étirements avant de dormir</h2>
-<p>Après des heures assis à table ou en voiture, le dos et les hanches apprécient. Restez environ une minute sur chaque position, en respirant lentement :</p>
-<ul>
-<li><b>Chat-vache</b> : à quatre pattes, arrondissez puis creusez doucement le dos.</li>
-<li><b>Posture de l’enfant</b> : assis sur les talons, bras loin devant.</li>
-<li><b>Fente basse</b>, un genou au sol, pour l’avant de la hanche : 30 secondes de chaque côté.</li>
-<li><b>Torsion allongée</b>, genoux d’un côté puis de l’autre : 30 secondes de chaque côté.</li>
-<li><b>Sur le dos</b>, genoux ramenés contre la poitrine.</li>
-</ul>
-<h2>Quand caser sa séance ?</h2>
-<ul>
-<li>Le matin, avant que la maison se réveille : c’est le moment le plus facile à garder.</li>
-<li>Avant le repas plutôt que juste après. Après un repas copieux, préférez la marche.</li>
-<li>Pas le temps ? Un seul tour de cinq minutes compte aussi.</li>
-</ul>
-<h2>Pas besoin de « compenser »</h2>
-<p>Un repas de fête ne se rembourse pas en pompes. Bougez parce que cela fait du bien, pas pour vous punir de la bûche. Et si vous ne faites rien jusqu’en janvier, reprenez simplement un peu plus doucement que d’habitude.</p>
-<h2>L’idée en plus : le défi du salon</h2>
-<p>Qui tient la planche le plus longtemps, du cousin à la grand-mère ? Chacun choisit sa version, sur les genoux ou sur les pieds, et on s’arrête dès que le dos se creuse. Le gagnant choisit le premier chocolat.</p>
-<p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur. Évitez l’effort intense si vous avez bu de l’alcool.</p>
-""",
+ "format":"sport-pendant-les-fetes.html","polices":"Gloock&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Courier+Prime:wght@400;700",
  "cta":"L’appli Séances compose une séance sans matériel et vous guide à la voix. Pour les fêtes, choisissez le niveau Doux : la durée s’affiche avant de commencer."},
 {"slug":"tournoi-flechettes-noel","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
  "titre":"Organiser un tournoi de fléchettes à Noël, en famille","date":"2026-12-24","lecture":"4 min",
  "resume":"Le bon jeu selon les invités, le nombre de matchs à prévoir, des équipes équilibrées et deux petits jeux de Noël à essayer avec une cible.",
- "corps":"""
-<p>Une cible au pied du sapin, ou déjà accrochée au garage ? C’est l’occasion d’un petit tournoi entre deux repas. Voici comment l’organiser pour que tout le monde joue, y compris ceux qui n’ont jamais lancé une fléchette.</p>
-<h2>Installer la cible sans abîmer le mur</h2>
-<ul>
-<li>Le centre se place à <b>1,73 m</b> du sol, et on lance à <b>2,37 m</b> de la face de la cible.</li>
-<li>Prévoyez une protection derrière et autour : les premiers lancers partent loin.</li>
-<li>Choisissez un mur sans passage ni porte, et loin du sapin.</li>
-<li>Avec des enfants, prenez des fléchettes à bout plastique ou magnétiques et la cible qui va avec, rapprochez la ligne, et gardez un adulte à côté.</li>
-</ul>
-<h2>Choisir un jeu que tout le monde comprend</h2>
-<table><thead><tr><th>Vos invités</th><th>Le jeu</th></tr></thead><tbody>
-<tr><td>Des débutants</td><td>Count-up : on additionne ses points sur 8 tours</td></tr>
-<tr><td>Un groupe de 4 à 8</td><td>Killer : chacun son numéro et ses vies</td></tr>
-<tr><td>Des habitués</td><td>301, plus court que le 501</td></tr>
-</tbody></table>
-<p>Pour le 301, les règles sont celles du 501 : elles sont détaillées dans <a href="../regles-501-flechettes/">notre article sur le 501</a>. Entre débutants, laissez finir sur n’importe quelle case plutôt que sur un double : les parties durent beaucoup moins longtemps.</p>
-<h2>Combien de matchs prévoir ?</h2>
-<p>Le plus simple est que chacun rencontre tous les autres une fois. Le nombre de matchs grimpe vite :</p>
-<table><thead><tr><th>Joueurs ou équipes</th><th>Matchs</th></tr></thead><tbody>
-<tr><td>3</td><td>3</td></tr>
-<tr><td>4</td><td>6</td></tr>
-<tr><td>5</td><td>10</td></tr>
-<tr><td>6</td><td>15</td></tr>
-</tbody></table>
-<p>À partir de 6, faites deux poules de 3, soit 6 matchs, puis une finale entre les deux premiers. À 8, formez quatre équipes de deux : 6 matchs suffisent, et personne n’attend trop longtemps.</p>
-<h2>Équilibrer les niveaux</h2>
-<ul>
-<li>Formez les équipes en associant un habitué et un débutant.</li>
-<li>Donnez de l’avance : le plus fort part de 501, les autres de 301.</li>
-<li>Laissez deux ou trois volées d’essai à chacun avant de compter.</li>
-</ul>
-<h2>Deux petits jeux de Noël</h2>
-<p>Ce sont des règles maison, à adapter comme vous voulez.</p>
-<p><b>Le 24 pile.</b> Chacun a trois fléchettes pour totaliser exactement 24, comme le 24 décembre. On peut s’arrêter avant la troisième. Exemples : 20 puis 4, 12 puis 12, ou directement le double 12. Celui qui tombe le plus près marque un point, et un 24 pile en rapporte trois. Le premier à 5 points gagne.</p>
-<p><b>Le sapin.</b> En équipe, il faut toucher dans l’ordre le 1, le 2, le 3, le 4 et le 5, puis poser l’étoile : le centre de la cible, petit cercle extérieur compris. L’équipe qui termine avec le moins de fléchettes gagne.</p>
-<h2>Et le prix ?</h2>
-<p>Le vainqueur choisit sa part de bûche, le dernier fait le café. Écrivez les résultats quelque part : la revanche se jouera au Nouvel An.</p>
-<p class="petit">Les fléchettes et l’alcool ne font pas bon ménage : gardez la partie pour avant l’apéritif, et personne près de la cible pendant un lancer.</p>
-""",
+ "format":"tournoi-flechettes-noel.html","polices":"Cabin+Sketch:wght@700",
  "cta":"L’appli Fléchettes compte le Count-up, le Killer, le 301 et le 501. Au 301 et au 501, jouez en équipes, ou donnez à chacun son score de départ avec le handicap."},
 {"slug":"jeux-noel-en-famille","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
  "titre":"À quoi jouer à Noël en famille ? 13 jeux selon le nombre de joueurs","date":"2026-12-24","lecture":"4 min",
  "resume":"Skyjo, Uno, Tarot, Time’s Up, Yams : quel jeu sortir le soir de Noël selon le nombre de joueurs, l’âge des enfants et le temps qu’il reste avant la bûche.",
- "corps":"""
-<p>Le repas est fini, quelqu’un lance « on fait un jeu ? » et personne n’est d’accord. Pour trancher vite, partez du nombre de joueurs, puis de l’âge du plus jeune.</p>
-<h2>Le bon jeu selon le nombre de joueurs</h2>
-<table><thead><tr><th>Joueurs</th><th>À sortir</th></tr></thead><tbody>
-<tr><td>2 à 4</td><td>Rummikub, Kingdomino, Yams</td></tr>
-<tr><td>4 pile</td><td>Belote, Tarot</td></tr>
-<tr><td>5</td><td>Tarot, Skyjo, Papayoo</td></tr>
-<tr><td>6 à 8</td><td>Skyjo, Uno, 6 qui prend !</td></tr>
-<tr><td>8 et plus</td><td>Time’s Up, Pictionary, blind test</td></tr>
-</tbody></table>
-<h2>Avec des enfants</h2>
-<ul>
-<li><b>Dobble</b> : trouver le symbole commun à deux cartes. Les petits battent souvent les grands.</li>
-<li><b>Uno</b> : même couleur ou même chiffre, tout le monde connaît.</li>
-<li><b>Yams</b> : cinq dés et une feuille de score. Un enfant qui apprend à compter peut jouer en équipe avec un adulte.</li>
-</ul>
-<h2>Pour réunir toutes les générations</h2>
-<ul>
-<li><b>Skyjo</b> : on cherche à avoir le moins de points possible. Les règles s’apprennent en une manche.</li>
-<li><b>6 qui prend !</b> : chacun pose une carte en même temps, et celui qui pose la sixième d’une rangée la ramasse.</li>
-<li><b>Rummikub</b> : on pose des suites et des séries de tuiles, à son rythme.</li>
-</ul>
-<h2>Pour les amateurs de cartes</h2>
-<p>La <b>Belote</b> se joue à quatre, en deux équipes. Le <b>Tarot</b> se joue de trois à cinq, et le cinquième joueur ajoute le roi appelé. S’il y a un débutant à table, gardez <a href="../regles-tarot/">les règles du Tarot expliquées simplement</a> à portée de main.</p>
-<h2>Pour un grand groupe</h2>
-<p>À partir de huit, évitez les jeux où l’on attend son tour. <b>Time’s Up</b> et <b>Pictionary</b> se jouent en équipes, et un <b>blind test</b> de chansons de Noël ne demande qu’un téléphone : un point pour le titre, un point pour l’interprète.</p>
-<h2>Combien de temps avez-vous ?</h2>
-<ul>
-<li><b>Un quart d’heure avant de passer à table</b> : Dobble, ou une seule manche de Uno ou de 6 qui prend !.</li>
-<li><b>Une petite heure</b> : Skyjo, Yams, Kingdomino.</li>
-<li><b>Toute la soirée</b> : Tarot ou Belote.</li>
-</ul>
-<h2>Trois habitudes pour une soirée sans dispute</h2>
-<ol>
-<li>Fixez la fin avant de commencer : un nombre de manches, un score ou une heure.</li>
-<li>Mettez-vous d’accord sur les variantes maison. Au Uno, chaque famille a les siennes.</li>
-<li>Désignez une seule personne pour noter les points, et annoncez les totaux à chaque manche.</li>
-</ol>
-<p class="petit">Le nombre de joueurs conseillé peut changer selon l’édition : vérifiez sur la boîte.</p>
-""",
+ "format":"jeux-noel-en-famille.html","polices":"Shrikhand&family=Patrick+Hand",
  "cta":"Score de jeux compte les points de tous les jeux de cet article : choisissez le jeu, ajoutez les joueurs, l’appli fait les totaux et annonce le gagnant."},
 ]
