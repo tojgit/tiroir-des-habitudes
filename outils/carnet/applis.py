@@ -32,7 +32,7 @@ APPS=[
   ("Fonctionne-t-elle sans connexion ?","Oui. Une fois ouverte une première fois, ou installée sur l’écran d’accueil, elle fonctionne hors connexion."),
   ("Combien de temps dure une séance ?","Une demi-heure environ pour une séance Full body au niveau Normal, moins en Doux. La durée estimée s’affiche avant de commencer."),
  ],
- "captures":[("seances-1.jpg","Choix du thème, du matériel et du niveau de la séance"),("seances-2.jpg","Minuteur guidé avec la figurine de l’exercice")]},
+ "captures":[("seances-1.jpg","Choix du thème en séance libre, ou d’un programme étape par étape"),("seances-2.jpg","Minuteur guidé avec la figurine de l’exercice")]},
 {"id":"flechettes","name":"Fléchettes","status":"Disponible","cat":"Divertissement","color":"#5b7083",
  "logo":"flechettes",
  "video":"flechettes",
