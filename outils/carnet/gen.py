@@ -17,7 +17,7 @@ LOGO='<span class="logo" aria-hidden="true"><i style="background:#1f2a44"></i><i
 APPS={"seances":("Séances poids du corps","#3d5a45"),"scores":("Score de jeux","#e63946"),"flechettes":("Fléchettes","#5b7083")}
 def mois(d):
     y,m,j=d.split('-');M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
-    return f"{int(j)} {M[int(m)-1]} {y}"
+    return f"{'1er' if j=='01' else int(j)} {M[int(m)-1]} {y}"
 HEAD=lambda titre,desc,url,css=None,og="article",suffixe=" · Le Carnet du Tiroir des Habitudes",image=SITE+"og.png":f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titre)}{suffixe}</title>
@@ -44,6 +44,33 @@ from formats.cartes_noel import CARTES
 def mise_en_scene(a):
     t=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"formats",a["format"]),encoding="utf-8").read().replace("<!--CARTES-->",CARTES)
     return "".join(m if m.startswith(("<style","<script")) else insecables(m) for m in re.split(r"(<style>.*?</style>|<script>.*?</script>)",t,flags=re.S))
+# Article illustré : bandeau à la couleur de l'appli, dessin, trois repères, sommaire, encadrés (dessins.py)
+from dessins import HEROS,BLOCS
+def fonce(c,part=.74):
+    return "#"+"".join(f"{round(int(c[i:i+2],16)*part+int('#1f2a44'[i:i+2],16)*(1-part)):02x}" for i in (1,3,5))
+def article_illustre(a):
+    corps=insecables(a["corps"]);titres=[]
+    def h2(m):
+        titres.append(m[1]);return f'<h2 id="s{len(titres)}">{m[1]}</h2>'
+    corps=re.sub(r"<h2>(.*?)</h2>",h2,corps)
+    # « Un exemple », conseils et erreurs : dans un encadré, jusqu'au titre suivant
+    corps=re.sub(r'(<h2 id="s\d+">(?:Un exemple|Petits conseils|Un peu de stratégie|Les erreurs courantes|Les signes que)[^<]*</h2>.*?)(?=<h2|<p class="petit"|<!--dessin|\Z)',r'<section class="encadre">\1</section>\n',corps,flags=re.S)
+    corps=re.sub(r"<!--dessin:(\w+)-->",lambda m:insecables(BLOCS[m[1]]),corps)
+    corps=corps.replace("<table>",'<div class="tableau"><table>').replace("</table>","</table></div>")
+    svg,legende,bref=HEROS[a["slug"]]
+    sommaire='<nav class="sommaire" aria-label="Dans cet article">'+"".join(f'<a href="#s{i}">{x}</a>' for i,x in enumerate(titres,1))+"</nav>" if len(titres)>4 else ""
+    return f"""
+<main class="art article" style="--c:{a['couleur']};--b:{fonce(a['couleur'])}">
+<header class="bandeau"><div>
+<p class="etiquette">{html.escape(a['app_nom'])}</p>
+<h1>{html.escape(insecables(a['titre']))}</h1>
+<p class="chapo">{html.escape(insecables(a['resume']))}</p>
+<p class="meta">{mois(a['date'])} · {a['lecture']} de lecture</p></div>
+<figure><svg viewBox="0 0 480 320" aria-hidden="true">{svg}</svg><figcaption>{insecables(legende)}</figcaption></figure></header>
+<dl class="bref">{''.join(f'<div><dt>{insecables(v)}</dt><dd>{insecables(l)}</dd></div>' for v,l in bref)}</dl>
+<div class="texte">
+{sommaire}
+{corps}"""
 def article(a):
     url=SITE+"carnet/"+a["slug"]+"/"
     # Six au plus : d'abord ceux de la même appli, puis les plus récents
@@ -52,20 +79,15 @@ def article(a):
     h=HEAD(a["titre"],a["resume"],url,image=SITE+"carnet/og/"+a["slug"]+".jpg" if a.get("format") else SITE+"og.png")+entete("../")
     if a.get("format"):
         h=h.replace("</head>",f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={a["polices"]}&display=swap">\n</head>',1)+mise_en_scene(a)+'\n<div class="art suite">'
-    else: h+=f"""
-<main class="art">
-<p class="etiquette" style="--c:{a['couleur']}">{html.escape(a['app_nom'])}</p>
-<h1>{html.escape(a['titre'])}</h1>
-<p class="meta">{mois(a['date'])} · {a['lecture']} de lecture</p>
-<p class="chapo">{html.escape(insecables(a['resume']))}</p>
-{insecables(a['corps'])}"""
+    else: h+=article_illustre(a)
     h+=f"""
 <aside class="cta" style="--c:{a['couleur']}"><b class="nom-appli petit-logo">{logo_appli(next(x for x in APPLIS if x["id"]==a["appli"]),"../../")}Essayez avec l’appli {html.escape(a['app_nom'])}</b><p>{html.escape(a['cta'])}</p>
 <div class="cta-btns"><a class="b plein" href="{a['app_url']}">Ouvrir l’appli</a><a class="b" href="{a['app_url']}?installer">Installer</a></div>{page_lien(a['appli'],'../../')}</aside>
 {('<nav class="autres"><h2>À lire aussi</h2>'+''.join(f'<a href="../{b["slug"]}/"><span class="etiquette" style="--c:{b["couleur"]}">{html.escape(b["app_nom"])}</span><b>{html.escape(b["titre"])}</b></a>' for b in autres)+'</nav>') if autres else ''}
-{'</div>' if a.get('format') else '</main>'}
+{'</div>' if a.get('format') else '</div></main>'}
 <footer class="pied"><a href="../../">Tiroir des Habitudes</a> · Des petites applis simples, sans publicité</footer>
 <script type="application/ld+json">{json.dumps(j,ensure_ascii=False)}</script>
+<script>if(matchMedia("(prefers-reduced-motion:reduce)").matches)document.querySelectorAll("svg").forEach(s=>s.pauseAnimations&&s.pauseAnimations())</script>
 </body></html>"""
     os.makedirs(f"{BASE}/carnet/{a['slug']}",exist_ok=True)
     open(f"{BASE}/carnet/{a['slug']}/index.html","w",encoding="utf-8").write(h)
@@ -137,6 +159,47 @@ th,td{padding:9px 14px;border-bottom:1px solid #e2d9c6;text-align:left}th{font-w
 .faq details p{margin:8px 0 2px}
 .autres a span:not(.etiquette){color:#5e6372;font-size:.95rem;line-height:1.5}
 .fil{font-size:.9rem;color:#5e6372;margin:0}.fil a{text-decoration:none;border-bottom:1px solid #e2d9c6}
+/* Articles illustrés */
+main.article{max-width:none;padding:0 0 40px;overflow-x:clip}
+.article *{box-sizing:border-box;min-width:0}
+.bandeau{position:relative;isolation:isolate;overflow:hidden;background:var(--b);color:#fffdf8;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,52px);align-items:center;padding:clamp(28px,5vw,60px) max(20px,calc(50vw - 540px)) clamp(64px,8vw,92px)}
+.bandeau::before,.bandeau::after{content:"";position:absolute;z-index:-1;border-radius:0 100% 0 0;background:#fffdf8;opacity:.07}
+.bandeau::before{left:0;bottom:0;width:min(34vw,380px);aspect-ratio:1}.bandeau::after{right:0;bottom:0;width:min(46vw,520px);aspect-ratio:1;transform:scaleX(-1)}
+.bandeau h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.05;margin:14px 0;text-wrap:balance}
+.bandeau .etiquette{color:#fffdf8;border-color:#fffdf8}.bandeau .chapo{color:#fffdf8;margin:0 0 14px;text-wrap:pretty}.bandeau .meta{color:#fffdf8;opacity:.85}
+.bandeau figure{margin:0;background:#fffdf8;color:#1f2a44;border-radius:28px;padding:18px 18px 14px}
+.bandeau figure svg{display:block;width:100%;height:auto}
+.bandeau figcaption{text-align:center;font-size:.95rem;line-height:1.4;color:#5e6372;margin-top:10px;text-wrap:balance}
+.bref{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px;margin:-44px auto 0;background:#fffdf8;border:1px solid #e2d9c6;border-radius:22px;box-shadow:0 10px 24px #1f2a441f}
+.bref div{padding:18px 12px;text-align:center}.bref div+div{border-left:1px solid #e2d9c6}
+.bref dt{font:900 clamp(1.3rem,4.6vw,2rem)/1.05 Nunito,sans-serif;color:var(--b)}.bref dd{margin:6px 0 0;font-size:.9rem;line-height:1.35;color:#5e6372}
+.texte{max-width:760px;margin:0 auto;padding:26px 20px 0}
+.sommaire{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.sommaire a{font-size:.9rem;line-height:1.2;text-decoration:none;padding:9px 14px;border-radius:999px;background:#fffdf8;border:1px solid #e2d9c6}.sommaire a:hover{border-color:var(--c)}
+.article h2{display:flex;align-items:flex-start;gap:12px;scroll-margin-top:16px;margin:40px 0 10px;text-wrap:balance}
+.article .texte>h2::before,.encadre h2::before{content:"";flex:none;width:22px;height:22px;margin-top:4px;border-radius:0 100% 0 0;background:var(--c)}
+.article .texte ul:not([class]){list-style:none;padding:0}
+.article .texte ul:not([class])>li{position:relative;padding-left:26px;margin:10px 0}
+.article .texte ul:not([class])>li::before{content:"";position:absolute;left:2px;top:.55em;width:11px;height:11px;border-radius:0 100% 0 0;background:var(--c)}
+.article .texte ol{list-style:none;padding:0;counter-reset:e}
+.article .texte ol>li{counter-increment:e;position:relative;padding:4px 0 4px 50px;margin:12px 0;min-height:36px}
+.article .texte ol>li::before{content:counter(e);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--b);color:#fffdf8;font:900 1.1rem/36px Nunito,sans-serif;text-align:center}
+.encadre{background:#fffdf8;border:2px dashed color-mix(in srgb,var(--c) 45%,#e2d9c6);border-radius:22px;padding:20px 22px;margin:34px 0}
+.encadre h2{margin-top:0}.encadre>:last-child{margin-bottom:0}
+.tableau{overflow-x:auto;margin:18px 0;border-radius:18px;border:1px solid #e2d9c6}
+.tableau table{max-width:none;margin:0;border-radius:0}
+.tableau th{background:var(--b);color:#fffdf8;border:0}.tableau td:first-child{font-weight:600}.tableau tr:last-child td{border:0}
+.fiches{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px 0}
+.fiches figure{flex:0 0 calc((100% - 12px*(var(--n) - 1))/var(--n));margin:0;background:#fffdf8;border:1px solid #e2d9c6;border-radius:18px;padding:14px 12px;text-align:center}
+.figurine{display:block;width:100%;height:104px;margin-bottom:8px}
+.fiches figcaption{font-size:.88rem;line-height:1.4;color:#5e6372}.fiches b{display:block;font:900 1.05rem/1.2 Nunito,sans-serif;color:var(--b);margin-bottom:3px}
+.trois .figurine{height:70px}
+.semaines{display:grid;gap:14px;margin:20px 0}.semaines div{background:#fffdf8;border:1px solid #e2d9c6;border-radius:18px;padding:14px 16px}
+.semaines svg{display:block;width:100%;max-width:440px;height:auto}.semaines p{margin:10px 0 0}
+@media (max-width:820px){.bandeau{grid-template-columns:minmax(0,1fr);padding-bottom:72px}.bref{margin:-40px 16px 0}.bandeau figure{max-width:520px;width:100%;margin:0 auto}}
+@media (min-width:821px) and (max-width:1120px){.bandeau{padding-left:28px;padding-right:28px}}
+@media (max-width:420px){.bref div{padding:14px 7px}.bref dd{font-size:.8rem}.trois figure{padding:12px 6px}}
+@media (max-width:620px){.fiches:not(.trois){--n:2!important}}
 """
 
 # ---------- Pages des applis : applis/<page>/ ----------
