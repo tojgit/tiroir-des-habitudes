@@ -38,22 +38,32 @@ def page_lien(appli,prefix):
 def insecables(t):
     for x in (" :"," ;"," ?"," !"," »"): t=t.replace(x,"\u00a0"+x[1])
     return t.replace("« ","«\u00a0")
+# Article mis en scène (champ « format ») : la page vient de formats/<fichier>, sans toucher aux styles ni aux scripts
+import re
+from formats.cartes_noel import CARTES
+def mise_en_scene(a):
+    t=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"formats",a["format"]),encoding="utf-8").read().replace("<!--CARTES-->",CARTES)
+    return "".join(m if m.startswith(("<style","<script")) else insecables(m) for m in re.split(r"(<style>.*?</style>|<script>.*?</script>)",t,flags=re.S))
 def article(a):
     url=SITE+"carnet/"+a["slug"]+"/"
     # Six au plus : d'abord ceux de la même appli, puis les plus récents
     autres=sorted([b for b in ARTICLES if b["slug"]!=a["slug"]],key=lambda b:b["appli"]!=a["appli"])[:6]
     j={"@context":"https://schema.org","@type":"Article","headline":a["titre"],"description":a["resume"],"datePublished":a["date"],"inLanguage":"fr","mainEntityOfPage":url,"publisher":{"@type":"Organization","name":"Tiroir des Habitudes"}}
-    h=HEAD(a["titre"],a["resume"],url)+entete("../")+f"""
+    h=HEAD(a["titre"],a["resume"],url,image=SITE+"carnet/og/"+a["slug"]+".jpg" if a.get("format") else SITE+"og.png")+entete("../")
+    if a.get("format"):
+        h=h.replace("</head>",f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={a["polices"]}&display=swap">\n</head>',1)+mise_en_scene(a)+'\n<div class="art suite">'
+    else: h+=f"""
 <main class="art">
 <p class="etiquette" style="--c:{a['couleur']}">{html.escape(a['app_nom'])}</p>
 <h1>{html.escape(a['titre'])}</h1>
 <p class="meta">{mois(a['date'])} · {a['lecture']} de lecture</p>
 <p class="chapo">{html.escape(insecables(a['resume']))}</p>
-{insecables(a['corps'])}
+{insecables(a['corps'])}"""
+    h+=f"""
 <aside class="cta" style="--c:{a['couleur']}"><b class="nom-appli petit-logo">{logo_appli(next(x for x in APPLIS if x["id"]==a["appli"]),"../../")}Essayez avec l’appli {html.escape(a['app_nom'])}</b><p>{html.escape(a['cta'])}</p>
 <div class="cta-btns"><a class="b plein" href="{a['app_url']}">Ouvrir l’appli</a><a class="b" href="{a['app_url']}?installer">Installer</a></div>{page_lien(a['appli'],'../../')}</aside>
 {('<nav class="autres"><h2>À lire aussi</h2>'+''.join(f'<a href="../{b["slug"]}/"><span class="etiquette" style="--c:{b["couleur"]}">{html.escape(b["app_nom"])}</span><b>{html.escape(b["titre"])}</b></a>' for b in autres)+'</nav>') if autres else ''}
-</main>
+{'</div>' if a.get('format') else '</main>'}
 <footer class="pied"><a href="../../">Tiroir des Habitudes</a> · Des petites applis simples, sans publicité</footer>
 <script type="application/ld+json">{json.dumps(j,ensure_ascii=False)}</script>
 </body></html>"""
@@ -85,7 +95,7 @@ a{color:inherit}
 .marque{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 1.1rem/1 Nunito,sans-serif}
 .logo{display:flex}.logo i{width:22px;height:22px;border-radius:0 100% 0 0;display:block}.logo i+i{margin-left:-5px}
 .lien-carnet{white-space:nowrap;font-weight:600;text-decoration:none;border:1px solid #e2d9c6;padding:6px 14px;border-radius:999px;background:#fffdf8}
-main{max-width:760px;margin:0 auto;padding:10px 20px 40px}
+main:not([class$="-scene"],.pub,.table-jeux),.suite{max-width:760px;margin:0 auto;padding:10px 20px 40px}
 h1{font:900 clamp(2rem,6vw,2.8rem)/1.1 Nunito,sans-serif;margin:8px 0 10px}
 h2{font:900 1.45rem/1.2 Nunito,sans-serif;margin:34px 0 8px}
 .meta{color:#5e6372;font-size:.9rem;margin:0}

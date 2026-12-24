@@ -4,59 +4,158 @@
 <meta name="description" content="Le bon jeu selon les invités, le nombre de matchs à prévoir, des équipes équilibrées et deux petits jeux de Noël à essayer avec une cible.">
 <link rel="canonical" href="https://tiroirdeshabitudes.com/carnet/tournoi-flechettes-noel/">
 <meta property="og:type" content="article"><meta property="og:title" content="Organiser un tournoi de fléchettes à Noël, en famille"><meta property="og:description" content="Le bon jeu selon les invités, le nombre de matchs à prévoir, des équipes équilibrées et deux petits jeux de Noël à essayer avec une cible."><meta property="og:url" content="https://tiroirdeshabitudes.com/carnet/tournoi-flechettes-noel/"><meta property="og:locale" content="fr_FR">
-<meta property="og:image" content="https://tiroirdeshabitudes.com/og.png"><meta property="og:site_name" content="Tiroir des Habitudes">
+<meta property="og:image" content="https://tiroirdeshabitudes.com/carnet/og/tournoi-flechettes-noel.jpg"><meta property="og:site_name" content="Tiroir des Habitudes">
 <link rel="icon" href="https://tiroirdeshabitudes.com/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://tiroirdeshabitudes.com/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="https://tiroirdeshabitudes.com/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;600&display=swap">
 <link rel="stylesheet" href="../carnet.css">
-</head><body><header class="ent"><a href="../../" class="marque"><span class="logo" aria-hidden="true"><i style="background:#1f2a44"></i><i style="background:#3d5a45"></i><i style="background:#c9962f"></i><i style="background:#b8863a"></i></span><span>Tiroir des Habitudes</span></a><a href="../" class="lien-carnet">Le Carnet</a></header>
-<main class="art">
-<p class="etiquette" style="--c:#5b7083">Fléchettes</p>
-<h1>Organiser un tournoi de fléchettes à Noël, en famille</h1>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@700&display=swap">
+</head><body><header class="ent"><a href="../../" class="marque"><span class="logo" aria-hidden="true"><i style="background:#1f2a44"></i><i style="background:#3d5a45"></i><i style="background:#c9962f"></i><i style="background:#b8863a"></i></span><span>Tiroir des Habitudes</span></a><a href="../" class="lien-carnet">Le Carnet</a></header><style>
+.pub{--ard:#1b2523;--craie:#f2efe4;--laiton:#e2b65a;--rouge:#e2574c;--vert:#57b184;
+ background:#123f2f;color:var(--craie);font:400 1.05rem/1.65 Inter,system-ui,sans-serif;padding:clamp(18px,4vw,48px) 12px clamp(36px,6vw,72px)}
+.pub *{box-sizing:border-box;min-width:0}
+.ardoise{max-width:1000px;margin:0 auto;background:radial-gradient(ellipse at 20% 10%,#33413d 0,transparent 45%),radial-gradient(ellipse at 85% 60%,#2d3a37 0,transparent 40%),var(--ard);border:clamp(10px,2vw,18px) solid #6a4022;border-radius:6px;box-shadow:inset 0 0 0 3px #3d2310,0 0 0 2px #3d2310,0 24px 44px #05170f99;padding:clamp(24px,5vw,56px) clamp(18px,5vw,60px)}
+.pub h1,.pub h2,.pub .grand{font-family:"Cabin Sketch","Comic Sans MS",cursive;font-weight:700}
+.pub h1{font-size:clamp(2.4rem,8vw,4.2rem);line-height:1;margin:14px 0;text-wrap:balance}
+.pub h2{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.05;margin:0 0 12px;color:var(--laiton);text-wrap:balance}
+.pub .meta,.pub .petit{color:#c3ccc4}.pub .chapo{color:var(--craie);margin:0 0 14px}
+.pub .etiquette{color:var(--laiton);border-color:var(--laiton)}
+.pub a{color:var(--laiton)}
+.tete,.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.bloc{margin-top:clamp(44px,7vw,72px)}
+.jeu{text-align:center}
+.cible{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;cursor:crosshair;touch-action:manipulation;border-radius:50%}
+.cible:focus-visible{outline:3px solid var(--laiton);outline-offset:4px}
+.modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.pub button{font:700 1rem/1.1 Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--laiton);background:transparent;color:var(--laiton);cursor:pointer}
+.pub button[aria-pressed=true],.pub button.plein{background:var(--laiton);color:#1b2523}
+.etat{min-height:3.2em;margin:12px 0 8px}.etat .grand{display:block;font-size:1.9rem;line-height:1.15;color:var(--laiton)}
+.sous-cible{display:flex;align-items:center;justify-content:center;gap:16px;min-height:112px}#mini{display:none;width:84px;height:107px;flex:none}.sapin #mini{display:block}.sapin .etat{text-align:left}
+.regles p{margin:0 0 14px}
+.arbre{display:block;width:min(200px,60%);height:auto;margin:0 auto 14px}
+.arbre .b,#mini .b{fill:#34433f;stroke:var(--craie);stroke-width:2;transition:fill .3s}.arbre .on .b,#mini .on .b{fill:var(--rouge)}.arbre .on .e,#mini .on .e{fill:var(--laiton)}
+.arbre text,#mini text{font:700 17px Inter,sans-serif;fill:var(--craie);text-anchor:middle}
+.plan{display:block;width:100%;height:auto;margin:6px 0 18px}
+.plan text{font:700 17px Inter,sans-serif;fill:var(--craie)}
+.pub ul{padding-left:20px;margin:0}.pub li{margin:8px 0}
+.invites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:18px 0}
+.invites div{border:2px dashed #f2efe466;border-radius:14px;padding:18px}
+.invites .grand{display:block;font-size:1.9rem;line-height:1.05;color:var(--laiton)}
+.pub label{display:block;font-weight:600;margin-bottom:8px}
+.pub textarea{display:block;width:100%;min-height:170px;font:400 1.05rem/1.6 Inter,sans-serif;color:var(--craie);background:#0f1715;border:2px solid #f2efe466;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.tirage{list-style:none;padding:0!important}.tirage li{display:flex;gap:8px;justify-content:space-between;border-bottom:2px dashed #f2efe433;padding:9px 0;margin:0;overflow-wrap:anywhere}
+.tirage li b:last-child{text-align:right}.tirage li b{flex:1}.tirage li i{color:var(--laiton);font-style:normal}
+.tirage li.titre{border:0;padding-top:18px;color:var(--laiton);font:700 1.5rem/1.1 "Cabin Sketch",cursive}
+.barres{margin:18px 0 0}.barres div{display:grid;grid-template-columns:5.6em 1fr 5.4em;gap:12px;align-items:center;margin:8px 0}
+.barres i{display:block;font-style:normal;font-weight:700;color:#1b2523;background:var(--laiton);border-radius:4px;height:24px}
+@media(max-width:760px){.tete,.duo{grid-template-columns:minmax(0,1fr)}.invites{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+<main class="pub"><div class="ardoise">
+<div class="tete">
+<header>
+<p class="etiquette" style="--c:#e2b65a">Fléchettes</p>
+<h1>Le grand tournoi de fléchettes de Noël</h1>
+<p class="chapo">Une cible au pied du sapin, ou déjà accrochée au garage ? De quoi faire jouer toute la famille entre deux repas, même ceux qui n’ont jamais lancé une fléchette.</p>
 <p class="meta">24 décembre 2026 · 4 min de lecture</p>
-<p class="chapo">Le bon jeu selon les invités, le nombre de matchs à prévoir, des équipes équilibrées et deux petits jeux de Noël à essayer avec une cible.</p>
+</header>
+<div class="jeu" id="jeu" hidden>
+<div class="modes"><button type="button" data-m="24" aria-pressed="true">Le 24 pile</button><button type="button" data-m="sapin" aria-pressed="false">Le sapin</button></div>
+<svg class="cible" viewBox="-226 -226 452 452" tabindex="0" role="application" aria-label="Cible de fléchettes. Touchez pour lancer, ou visez avec les flèches du clavier et lancez avec Entrée."></svg>
+<div class="sous-cible"><svg id="mini" viewBox="0 0 220 280" aria-hidden="true"></svg><p class="etat" aria-live="polite"></p></div>
+</div>
+</div>
 
-<p>Une cible au pied du sapin, ou déjà accrochée au garage ? C’est l’occasion d’un petit tournoi entre deux repas. Voici comment l’organiser pour que tout le monde joue, y compris ceux qui n’ont jamais lancé une fléchette.</p>
-<h2>Installer la cible sans abîmer le mur</h2>
-<ul>
-<li>Le centre se place à <b>1,73 m</b> du sol, et on lance à <b>2,37 m</b> de la face de la cible.</li>
-<li>Prévoyez une protection derrière et autour : les premiers lancers partent loin.</li>
+<section class="bloc duo">
+<div class="regles"><h2>Deux petits jeux de Noël</h2>
+<p>Ce sont des règles maison, à adapter comme vous voulez. Essayez-les sur la cible de cette page : visez, la main tremble un peu.</p>
+<p><b>Le 24 pile.</b> Trois fléchettes pour totaliser exactement 24, comme le 24 décembre. On peut s’arrêter avant la troisième. Exemples : 20 puis 4, 12 puis 12, ou directement le double 12. Le plus près marque un point, et un 24 pile en rapporte trois. Le premier à 5 points gagne.</p>
+<p><b>Le sapin.</b> En équipe, il faut toucher dans l’ordre le 1, le 2, le 3, le 4 et le 5, puis poser l’étoile : le centre de la cible, petit cercle extérieur compris. L’équipe qui termine avec le moins de fléchettes gagne.</p></div>
+<svg class="arbre" viewBox="0 0 220 280" role="img" aria-label="Le sapin : du 1 au 5, puis l’étoile"><path d="M110 34 158 100H138L182 164H160L206 236H14L60 164H38L82 100H62Z" fill="#2c7a55" stroke="#f2efe4" stroke-width="3" stroke-linejoin="round"/><path d="M96 238h28v30H96z" fill="#6a4022" stroke="#f2efe4" stroke-width="3"/><g id="arbre"></g></svg>
+</section>
+
+<section class="bloc duo"><div><h2>Installer la cible sans abîmer le mur</h2>
+<ul><li>Prévoyez une protection derrière et autour : les premiers lancers partent loin.</li>
 <li>Choisissez un mur sans passage ni porte, et loin du sapin.</li>
-<li>Avec des enfants, prenez des fléchettes à bout plastique ou magnétiques et la cible qui va avec, rapprochez la ligne, et gardez un adulte à côté.</li>
-</ul>
-<h2>Choisir un jeu que tout le monde comprend</h2>
-<table><thead><tr><th>Vos invités</th><th>Le jeu</th></tr></thead><tbody>
-<tr><td>Des débutants</td><td>Count-up : on additionne ses points sur 8 tours</td></tr>
-<tr><td>Un groupe de 4 à 8</td><td>Killer : chacun son numéro et ses vies</td></tr>
-<tr><td>Des habitués</td><td>301, plus court que le 501</td></tr>
-</tbody></table>
-<p>Pour le 301, les règles sont celles du 501 : elles sont détaillées dans <a href="../regles-501-flechettes/">notre article sur le 501</a>. Entre débutants, laissez finir sur n’importe quelle case plutôt que sur un double : les parties durent beaucoup moins longtemps.</p>
-<h2>Combien de matchs prévoir ?</h2>
-<p>Le plus simple est que chacun rencontre tous les autres une fois. Le nombre de matchs grimpe vite :</p>
-<table><thead><tr><th>Joueurs ou équipes</th><th>Matchs</th></tr></thead><tbody>
-<tr><td>3</td><td>3</td></tr>
-<tr><td>4</td><td>6</td></tr>
-<tr><td>5</td><td>10</td></tr>
-<tr><td>6</td><td>15</td></tr>
-</tbody></table>
-<p>À partir de 6, faites deux poules de 3, soit 6 matchs, puis une finale entre les deux premiers. À 8, formez quatre équipes de deux : 6 matchs suffisent, et personne n’attend trop longtemps.</p>
-<h2>Équilibrer les niveaux</h2>
-<ul>
-<li>Formez les équipes en associant un habitué et un débutant.</li>
-<li>Donnez de l’avance : le plus fort part de 501, les autres de 301.</li>
-<li>Laissez deux ou trois volées d’essai à chacun avant de compter.</li>
-</ul>
-<h2>Deux petits jeux de Noël</h2>
-<p>Ce sont des règles maison, à adapter comme vous voulez.</p>
-<p><b>Le 24 pile.</b> Chacun a trois fléchettes pour totaliser exactement 24, comme le 24 décembre. On peut s’arrêter avant la troisième. Exemples : 20 puis 4, 12 puis 12, ou directement le double 12. Celui qui tombe le plus près marque un point, et un 24 pile en rapporte trois. Le premier à 5 points gagne.</p>
-<p><b>Le sapin.</b> En équipe, il faut toucher dans l’ordre le 1, le 2, le 3, le 4 et le 5, puis poser l’étoile : le centre de la cible, petit cercle extérieur compris. L’équipe qui termine avec le moins de fléchettes gagne.</p>
-<h2>Et le prix ?</h2>
-<p>Le vainqueur choisit sa part de bûche, le dernier fait le café. Écrivez les résultats quelque part : la revanche se jouera au Nouvel An.</p>
-<p class="petit">Les fléchettes et l’alcool ne font pas bon ménage : gardez la partie pour avant l’apéritif, et personne près de la cible pendant un lancer.</p>
+<li>Avec des enfants, prenez des fléchettes à bout plastique ou magnétiques et la cible qui va avec, rapprochez la ligne, et gardez un adulte à côté.</li></ul></div>
+<svg class="plan" viewBox="0 0 440 300" role="img" aria-label="Le centre de la cible est à 1,73 m du sol, et on lance à 2,37 m de sa face"><g fill="none" stroke="#f2efe4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40 20V260H420"/><path d="M42 52h12v62H42z" fill="#e2574c"/><path d="M330 254v12" stroke="#e2b65a" stroke-width="6"/><circle cx="352" cy="82" r="17"/><path d="M352 99v84M352 183l-16 76M352 183l18 76M352 118l-34-6 4-34M352 120l20 40"/><path d="M318 74l-22 3M296 77l-8-4M296 77l-7 6"/></g><g stroke="#e2b65a" stroke-width="2.5" fill="none" stroke-dasharray="6 6"><path d="M70 86V258M58 278H330"/><path d="M286 76Q170 40 60 82"/></g><g><text x="82" y="180">1,73 m</text><text x="160" y="272" style="paint-order:stroke;stroke:#1b2523;stroke-width:10px">2,37 m</text></g></svg></section>
 
+<section class="bloc"><h2>Choisir un jeu que tout le monde comprend</h2>
+<div class="invites"><div><span class="grand">Count-up</span>Pour des débutants : on additionne ses points sur 8 tours.</div><div><span class="grand">Killer</span>Pour un groupe de 4 à 8 : chacun son numéro et ses vies.</div><div><span class="grand">301</span>Pour des habitués : plus court que le 501.</div></div>
+<p>Pour le 301, les règles sont celles du 501 : elles sont détaillées dans <a href="../regles-501-flechettes/">notre article sur le 501</a>. Entre débutants, laissez finir sur n’importe quelle case plutôt que sur un double : les parties durent beaucoup moins longtemps.</p></section>
+
+<section class="bloc duo" style="align-items:start"><div><h2>Combien de matchs prévoir ?</h2>
+<p>Le plus simple est que chacun rencontre tous les autres une fois. Le nombre de matchs grimpe vite :</p>
+<div class="barres"><div>3 joueurs<i style="width:20%"></i><b>3 matchs</b></div><div>4 joueurs<i style="width:40%"></i><b>6 matchs</b></div><div>5 joueurs<i style="width:67%"></i><b>10 matchs</b></div><div>6 joueurs<i style="width:100%"></i><b>15 matchs</b></div></div>
+<p>À partir de 6, faites deux poules, puis une finale entre les deux premiers. À 8, formez quatre équipes de deux : 6 matchs suffisent, et personne n’attend trop longtemps.</p></div>
+<div id="tirage" hidden><h2>Le tirage au sort</h2>
+<label for="noms">Un prénom par ligne, de 3 à 10 joueurs</label>
+<textarea id="noms" spellcheck="false">Mamie
+Papa
+Léo
+Tante Julie</textarea>
+<button type="button" class="plein" id="tirer">Tirer les matchs</button>
+<ul class="tirage" aria-live="polite"></ul></div></section>
+
+<section class="bloc duo" style="align-items:start"><div><h2>Équilibrer les niveaux</h2>
+<ul><li>Formez les équipes en associant un habitué et un débutant.</li><li>Donnez de l’avance : le plus fort part de 501, les autres de 301.</li><li>Laissez deux ou trois volées d’essai à chacun avant de compter.</li></ul></div>
+<div><h2>Et le prix ?</h2><p>Le vainqueur choisit sa part de bûche, le dernier fait le café. Écrivez les résultats quelque part : la revanche se jouera au Nouvel An.</p></div></section>
+<p class="petit" style="margin:36px 0 0">Les fléchettes et l’alcool ne font pas bon ménage : gardez la partie pour avant l’apéritif, et personne près de la cible pendant un lancer.</p>
+</div></main>
+<script>
+{const $=s=>document.querySelector(s),nb=s=>s.replace(/ ([:;?!])/g,'\u00a0$1');
+const N=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5],c=$('.cible'),etat=$('.etat');
+const pt=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)].map(v=>v.toFixed(2)).join(' ');
+const arc=(r1,r2,a,b)=>`M${pt(r2,a)}A${r2} ${r2} 0 0 1 ${pt(r2,b)}L${pt(r1,b)}A${r1} ${r1} 0 0 0 ${pt(r1,a)}Z`;
+let s='<circle r="225" fill="#0d1110"/><circle r="223" fill="none" stroke="#e2b65a" stroke-width="3"/>';
+N.forEach((n,i)=>{const a=(i-.5)*Math.PI/10,b=a+Math.PI/10,p=i%2;
+ [[16,99,p?'#f1e3c2':'#191d1c'],[107,162,p?'#f1e3c2':'#191d1c'],[99,107,p?'#1f8a5b':'#c8362f'],[162,170,p?'#1f8a5b':'#c8362f']].forEach(q=>s+=`<path d="${arc(q[0],q[1],a,b)}" fill="${q[2]}" stroke="#b9b39d" stroke-width=".8"/>`);
+ const [x,y]=pt(194,i*Math.PI/10).split(' ');s+=`<text x="${x}" y="${+y+8}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="23" fill="#f2efe4">${n}</text>`});
+c.innerHTML=s+'<circle r="15.9" fill="#1f8a5b" stroke="#b9b39d"/><circle r="6.4" fill="#c8362f" stroke="#b9b39d"/><g id="fl"></g><path id="vis" d="M-14 0h28M0-14v28" stroke="#fff" stroke-width="3" visibility="hidden"/>';
+const boules=[[76,214],[144,214],[84,146],[136,146],[110,88]],ab=$('#arbre');
+ab.innerHTML=boules.map((p,i)=>`<g><circle class="b" cx="${p[0]}" cy="${p[1]}" r="16"/><text x="${p[0]}" y="${p[1]+6}">${i+1}</text></g>`).join('')+'<g class="et"><path class="b e" d="M110 4l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z"/></g>';
+$('#mini').innerHTML=$('.arbre').innerHTML.replace('id="arbre"','id="arbre2"');const am=$('#arbre2');$('#jeu').hidden=false;
+let mode='24',vol=[],pas=0,nbf=0,fini=false,vx=0,vy=0;
+const fl=$('#fl'),dit=(g,p)=>{etat.innerHTML=`<span class="grand">${nb(g)}</span>${nb(p)}`};
+const lire=(x,y)=>{const r=Math.hypot(x,y);if(r<=6.4)return{v:50,n:25,t:'Plein centre, 50'};if(r<=15.9)return{v:25,n:25,t:'Centre, 25'};if(r>170)return{v:0,n:0,t:'À côté'};
+ const n=N[Math.round((Math.atan2(x,-y)+2*Math.PI)/(Math.PI/10))%20],m=r>=162?2:r>=99&&r<=107?3:1;return{v:n*m,n,t:(m===2?'Double ':m===3?'Triple ':'')+n}};
+function neuf(){vol=[];pas=nbf=0;fini=false;fl.innerHTML='';$('#jeu').classList.toggle('sapin',mode==='sapin');[...ab.children,...am.children].forEach(g=>g.classList.remove('on'));
+ mode==='24'?dit('Visez 24 !','Trois fléchettes, touchez la cible pour lancer.'):dit('Visez le 1','Puis 2, 3, 4, 5 et le centre pour l’étoile.')}
+function lancer(x,y){if(fini){neuf();return}
+ if(mode==='24'&&!vol.length||mode==='sapin'&&nbf%3===0)fl.innerHTML='';
+ const u=13*Math.sqrt(-2*Math.log(1-Math.random())),w=Math.random()*6.283;x+=u*Math.cos(w);y+=u*Math.sin(w);
+ const q=lire(x,y);nbf++;fl.insertAdjacentHTML('beforeend',`<g transform="translate(${x} ${y})"><path d="M3 5 17 25" stroke="#0007" stroke-width="5" stroke-linecap="round"/><path d="M0 0 12 15" stroke="#e8e4d6" stroke-width="3" stroke-linecap="round"/><path d="M10 12 20 26" stroke="#e2b65a" stroke-width="6" stroke-linecap="round"/><path d="M18 22 34 30 28 40 16 30Z" fill="#e2574c" stroke="#fff"/></g>`);
+ if(mode==='24'){vol.push(q.v);const t=vol.reduce((a,b)=>a+b,0),r=3-vol.length;
+  if(t===24){fini=true;dit('24 pile !',`Dernière fléchette : ${q.t}. Trois points pour vous. Touchez la cible pour rejouer.`)}
+  else if(t>24||!r){fini=true;dit(`${t}, à ${Math.abs(24-t)} du compte`,`Dernière fléchette : ${q.t}. Touchez la cible pour rejouer.`)}
+  else dit(`${t}, il manque ${24-t}`,`${q.t}. Encore ${r} fléchette${r>1?'s':''}.`)}
+ else{const but=pas<5?pas+1:25;if(q.n===but){ab.children[pas].classList.add('on');am.children[pas].classList.add('on');pas++}
+  if(pas===6){fini=true;dit('L’étoile est posée !',`Sapin décoré en ${nbf} fléchettes. Touchez la cible pour rejouer.`)}
+  else dit(pas<5?`Visez le ${pas+1}`:'Visez le centre',`${q.t}. ${pas} sur 6 en ${nbf} fléchette${nbf>1?'s':''}.`)}}
+c.onclick=e=>{if(!e.detail)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(c.getScreenCTM().inverse());$('#vis').setAttribute('visibility','hidden');lancer(p.x,p.y)};
+c.onkeydown=e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];
+ if(d){e.preventDefault();vx=Math.max(-200,Math.min(200,vx+d[0]));vy=Math.max(-200,Math.min(200,vy+d[1]));$('#vis').setAttribute('visibility','visible');$('#vis').setAttribute('transform',`translate(${vx} ${vy})`)}
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();lancer(vx,vy)}};
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));neuf()});
+neuf();
+// Tirage au sort : tous contre tous, deux poules à partir de 6, équipes de deux à partir de 8
+$('#tirage').hidden=false;
+const melange=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ronde=e=>{const a=e.length%2?[...e,null]:[...e],m=[];for(let t=1;t<a.length;t++){for(let i=0;i<a.length/2;i++)if(a[i]!==null&&a[a.length-1-i]!==null)m.push([a[i],a[a.length-1-i]]);a.splice(1,0,a.pop())}return m};
+$('#tirer').onclick=()=>{const l=$('.tirage'),n=$('#noms').value.split('\n').map(x=>x.trim()).filter(Boolean);l.textContent='';
+ const li=(...t)=>{const e=document.createElement('li');if(t.length===1){e.className='titre';e.textContent=nb(t[0])}else t.forEach((x,i)=>{const b=document.createElement(i===1?'i':'b');b.textContent=x;e.append(b)});l.append(e)};
+ if(n.length<3||n.length>10){li(n.length<3?'Il faut au moins 3 joueurs':'10 joueurs au maximum');return}
+ const j=melange(n),tout=e=>ronde(e).forEach(m=>li(m[0],'contre',m[1]));
+ if(j.length<6){li('Tous contre tous');tout(j)}
+ else if(j.length<8){const k=Math.ceil(j.length/2);li('Poule sapin');tout(j.slice(0,k));li('Poule étoile');tout(j.slice(k));li('Finale');li('1er sapin','contre','1er étoile')}
+ else{const eq=[];for(let i=0;i+1<j.length;i+=2)eq.push([j[i],j[i+1]]);if(j.length%2)eq[eq.length-1].push(j[j.length-1]);li('Par équipes');tout(eq.map(e=>e.join(' et ')))}};
+$('#tirer').click();
+}
+</script>
+
+<div class="art suite">
 <aside class="cta" style="--c:#5b7083"><b class="nom-appli petit-logo"><img class="logo-appli" src="../../applis/logos/flechettes.png" alt="" width="192" height="192">Essayez avec l’appli Fléchettes</b><p>L’appli Fléchettes compte le Count-up, le Killer, le 301 et le 501. Au 301 et au 501, jouez en équipes, ou donnez à chacun son score de départ avec le handicap.</p>
 <div class="cta-btns"><a class="b plein" href="https://flechettes.tiroirdeshabitudes.com/">Ouvrir l’appli</a><a class="b" href="https://flechettes.tiroirdeshabitudes.com/?installer">Installer</a></div><p class="petit"><a href="../../applis/flechettes/">Tout savoir sur l’appli Fléchettes ›</a></p></aside>
 <nav class="autres"><h2>À lire aussi</h2><a href="../regles-501-flechettes/"><span class="etiquette" style="--c:#5b7083">Fléchettes</span><b>Règles du 501 aux fléchettes : points, bust et finishs</b></a><a href="../sport-pendant-les-fetes/"><span class="etiquette" style="--c:#3d5a45">Séances poids du corps</span><b>Sport à Noël : 3 séances courtes pour bouger pendant les fêtes</b></a><a href="../jeux-noel-en-famille/"><span class="etiquette" style="--c:#e63946">Score de jeux</span><b>À quoi jouer à Noël en famille ? 13 jeux selon le nombre de joueurs</b></a><a href="../respiration-pilates/"><span class="etiquette" style="--c:#3d5a45">Séances poids du corps</span><b>Respirer en Pilates : les bases</b></a><a href="../regles-tarot/"><span class="etiquette" style="--c:#e63946">Score de jeux</span><b>Les règles du Tarot expliquées simplement</b></a></nav>
-</main>
+</div>
 <footer class="pied"><a href="../../">Tiroir des Habitudes</a> · Des petites applis simples, sans publicité</footer>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Organiser un tournoi de fléchettes à Noël, en famille", "description": "Le bon jeu selon les invités, le nombre de matchs à prévoir, des équipes équilibrées et deux petits jeux de Noël à essayer avec une cible.", "datePublished": "2026-12-24", "inLanguage": "fr", "mainEntityOfPage": "https://tiroirdeshabitudes.com/carnet/tournoi-flechettes-noel/", "publisher": {"@type": "Organization", "name": "Tiroir des Habitudes"}}</script>
 </body></html>

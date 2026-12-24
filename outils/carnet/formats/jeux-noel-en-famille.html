@@ -1,0 +1,82 @@
+<style>
+.table-jeux{--tapis:#8c1f33;--carte:#fffaf0;--encre:#2a1520;--or:#ffc94d;background:radial-gradient(ellipse at 50% 0,#ab2c44,transparent 60%),var(--tapis);color:#fff3e4;font:400 1.05rem/1.65 Inter,system-ui,sans-serif;padding:clamp(26px,5vw,60px) 16px clamp(40px,7vw,80px);overflow-x:clip}
+.table-jeux *{box-sizing:border-box;min-width:0}
+.tj{max-width:1080px;margin:0 auto}
+.table-jeux h1,.table-jeux h2,.jc h3,.gros{font-family:Shrikhand,"Arial Black",sans-serif;font-weight:400}
+.table-jeux header{text-align:center}
+.table-jeux h1{font-size:clamp(2.6rem,9.5vw,5rem);line-height:1;margin:16px auto;color:var(--or);text-wrap:balance}
+.table-jeux h2{font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.08;margin:0 0 14px;color:var(--or);text-wrap:balance}
+.table-jeux .etiquette{color:#fff3e4;border-color:#fff3e4}
+.table-jeux .meta,.table-jeux .petit{color:#f3cfc9}.table-jeux .chapo{color:#fff3e4;max-width:34em;margin:0 auto 14px;text-wrap:pretty}
+.table-jeux a{color:var(--or)}
+.choix{background:#5d1022;border-radius:28px;padding:22px clamp(14px,3vw,32px);margin:28px auto 0}
+.choix fieldset{border:0;margin:0 0 16px;padding:0}.choix legend{font-weight:700;margin-bottom:10px;padding:0}
+.jetons{display:flex;flex-wrap:wrap;gap:10px}
+.jetons button{font:800 1.15rem/1 Nunito,sans-serif;color:var(--encre);min-width:52px;height:52px;padding:0 16px;border:0;border-radius:999px;background:var(--carte);cursor:pointer;box-shadow:0 4px 0 #2a0610}
+#nb button{width:56px;height:56px;padding:0;background:radial-gradient(circle,#fffaf0 0 55%,transparent 56%),repeating-conic-gradient(#1f5d8c 0 30deg,#fffaf0 30deg 60deg)}
+.jetons button[aria-pressed=true]{background-color:var(--or);transform:translateY(4px);box-shadow:none;outline:3px solid var(--or);outline-offset:3px}
+.verdict{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:2px dashed #fff3e44d;padding-top:16px}
+.verdict p{margin:0;font-weight:600}.verdict .gros{color:var(--or);font-size:1.7rem;line-height:1.1;display:block}
+.table-jeux .pioche{font:800 1.05rem/1 Nunito,sans-serif;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--or);color:var(--encre);cursor:pointer}
+.jeu-cartes{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 20px;list-style:none;margin:34px 0 0;padding:0}
+.jc{position:relative;flex:0 0 clamp(120px,calc(50% - 10px),190px);aspect-ratio:5/7.4;margin:0;perspective:900px;transform:rotate(var(--r));transition:transform .35s,opacity .35s}
+.jc>div{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s}
+.jc.dos{opacity:.62}.jc.dos>div{transform:rotateY(180deg)}
+.jc.tiree{transform:translateY(-10px) scale(1.08);z-index:2}.jc.tiree .face{box-shadow:0 0 0 5px var(--or),0 18px 30px #2a061099}
+.face,.verso{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 16px #2a061080}
+.face{background:var(--carte);color:var(--encre);padding:9px 11px 10px;display:flex;flex-direction:column;line-height:1.3}
+.verso{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#1f5d8c 0 8px,#2d74a8 8px 16px);border:8px solid var(--carte)}
+.coin-c{display:flex;justify-content:space-between;align-items:center;font:900 1.02rem/1 Nunito,sans-serif;color:var(--k)}
+.coin-c svg{width:20px;height:20px;fill:var(--k)}
+.jc .dessin{flex:1;width:100%;min-height:0;margin:4px 0}
+.jc h3{font-size:1.24rem;line-height:1.05;margin:0 0 4px;color:var(--k)}
+.jc p{margin:0;font-size:.82rem}
+.bas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,56px);margin-top:clamp(44px,7vw,76px);align-items:start}
+.feuille{background:linear-gradient(90deg,transparent 43px,#d8606b 43px 45px,transparent 45px),repeating-linear-gradient(#fffdf6 0 35px,#a9c4dc 35px 36px) 0 10px;color:#23314f;padding:18px 20px 40px 58px;transform:rotate(-1.2deg);box-shadow:0 14px 28px #2a061099;font:400 1.32rem/36px "Patrick Hand","Comic Sans MS",cursive}
+.feuille h2{color:#c3283b;font-size:1.6rem;line-height:36px;margin:0}
+.feuille ol{margin:0;padding:0;list-style:none;counter-reset:q}.feuille li{margin:0;counter-increment:q;position:relative}
+.feuille li::before{content:counter(q);position:absolute;left:-42px;color:#c3283b}
+.a-savoir p{margin:0 0 14px}
+@media(max-width:760px){.bas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.jeu-cartes{gap:16px 12px}.jc{flex-basis:calc(50% - 6px);aspect-ratio:5/8.6}}
+@media(prefers-reduced-motion:reduce){.jc,.jc>div{transition:none}}
+</style>
+<main class="table-jeux"><div class="tj">
+<header><p class="etiquette" style="--c:#fff3e4">Score de jeux</p>
+<h1>À quoi on joue ce&#32;<span style="white-space:nowrap">soir&#32;?</span></h1>
+<p class="chapo">Le repas est fini, quelqu’un lance « on fait un jeu ? » et personne n’est d’accord. Treize jeux sont sur la table : dites combien vous êtes, les mauvaises cartes se retournent.</p>
+<p class="meta">24 décembre 2026 · 4 min de lecture</p></header>
+<div class="choix" hidden>
+<fieldset><legend>Combien êtes-vous ?</legend><div class="jetons" id="nb"></div></fieldset>
+<fieldset><legend>Quel âge a le plus jeune ?</legend><div class="jetons" id="age"></div></fieldset>
+<fieldset><legend>Combien de temps avez-vous ?</legend><div class="jetons" id="temps"></div></fieldset>
+<div class="verdict"><p aria-live="polite"></p><button type="button" class="pioche">Piochez pour nous</button></div></div>
+<ul class="jeu-cartes"><!--CARTES--></ul>
+<div class="bas">
+<section class="feuille"><h2>Règlement de la maison</h2><ol>
+<li>On fixe la fin avant de commencer : un nombre de manches, un score ou une heure.</li>
+<li>On se met d’accord sur les variantes. Au Uno, chaque famille a les siennes.</li>
+<li>Une seule personne note les points, et annonce les totaux à chaque manche.</li></ol></section>
+<section class="a-savoir"><h2>Bon à savoir</h2>
+<p><b>Un débutant au Tarot ?</b> Gardez <a href="../regles-tarot/">les règles du Tarot expliquées simplement</a> à portée de main.</p>
+<p><b>Un enfant qui apprend à compter ?</b> Il joue au Yams en équipe avec un adulte.</p>
+<p><b>Plus de huit ?</b> Évitez les jeux où l’on attend son tour, et formez des équipes.</p>
+<p><b>Un blind test maison ?</b> Des chansons de Noël et un téléphone suffisent : un point pour le titre, un point pour l’interprète.</p></section></div>
+<p class="petit" style="margin:34px 0 0">Le nombre de joueurs, l’âge et la durée sont des repères, qui changent selon l’édition : vérifiez sur la boîte.</p>
+</div></main>
+<script>
+{const $=s=>document.querySelector(s),L=[...document.querySelectorAll('.jc')],sel={nb:5,age:8,temps:2};
+const G={nb:[[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6'],[7,'7'],[8,'8'],[9,'9+']],age:[[7,'7 ans'],[8,'8 ans ou plus'],[14,'Que des grands']],temps:[[1,'Un quart d’heure'],[2,'Une petite heure'],[3,'Toute la soirée']]};
+$('.choix').hidden=false;
+const bons=()=>L.filter(c=>{const d=c.dataset;return +d.min<=sel.nb&&+d.max>=sel.nb&&+d.age<=sel.age&&+d.t<=sel.temps});
+function maj(){const b=bons();L.forEach(c=>{const v=!b.includes(c);c.classList.toggle('dos',v);c.classList.remove('tiree');c.querySelector('.face').setAttribute('aria-hidden',v)});
+ $('.verdict p').innerHTML=`<span class="gros">${b.length} jeu${b.length>1?'x':''} pour vous</span>`;
+ for(const k in G)[...$('#'+k).children].forEach((x,i)=>x.setAttribute('aria-pressed',G[k][i][0]===sel[k]))}
+for(const k in G){$('#'+k).innerHTML=G[k].map(x=>`<button type="button">${x[1]}</button>`).join('');[...$('#'+k).children].forEach((x,i)=>x.onclick=()=>{sel[k]=G[k][i][0];maj()})}
+let avant=null;
+$('.pioche').onclick=()=>{let b=bons();if(b.length>1)b=b.filter(c=>c!==avant);const c=b[Math.floor(Math.random()*b.length)];avant=c;L.forEach(x=>x.classList.toggle('tiree',x===c));
+ $('.verdict p').innerHTML=`<span class="gros">Ce sera ${c.querySelector('h3').textContent.replace(/\s?!$/,'')} !</span>`;
+ c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+maj();
+}
+</script>

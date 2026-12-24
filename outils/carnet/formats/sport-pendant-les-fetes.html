@@ -1,0 +1,154 @@
+<style>
+.menu-scene{--vert:#1d4a35;--creme:#fdf6e6;--encre:#3a1418;--rouge:#a81e2c;
+ background:repeating-linear-gradient(90deg,#a81e2c59 0 28px,transparent 28px 56px),repeating-linear-gradient(0deg,#a81e2c59 0 28px,transparent 28px 56px),#f7e3dc;
+ padding:clamp(20px,5vw,56px) 12px clamp(40px,7vw,80px);color:var(--encre);font:400 1.12rem/1.55 "EB Garamond",Georgia,serif}
+.menu-scene *{box-sizing:border-box;min-width:0}
+.menu{position:relative;max-width:680px;margin:0 auto;background:var(--creme);padding:clamp(34px,7vw,64px) clamp(22px,7vw,68px);box-shadow:0 2px 0 #e9dcc0,0 22px 44px #4a12183d}
+.menu::before{content:"";position:absolute;inset:10px;border:3px double var(--vert);pointer-events:none}
+.menu h1,.menu h2,.menu h3,.ticket h2,.service h2{font-family:Gloock,Georgia,serif;font-weight:400}
+.menu header{text-align:center}
+.menu .etiquette{background:transparent}
+.menu h1{font-size:clamp(2.3rem,8.5vw,3.5rem);line-height:1.04;margin:16px 0 12px;color:var(--rouge);text-wrap:balance}
+.menu .meta{font-family:Inter,sans-serif;color:#6d4a45}
+.menu .chapo{font-size:1.25rem;line-height:1.45;color:var(--encre);margin:14px auto;max-width:28em;text-wrap:pretty}
+.houx{display:block;width:150px;margin:0 auto 14px}
+.plat{border-top:1px solid #1d4a3555;margin-top:38px;padding-top:30px}
+.plat .rang{display:block;text-align:center;color:var(--vert);font-style:italic;font-size:1.3rem}
+.plat h2{font-size:clamp(1.7rem,6vw,2.2rem);line-height:1.1;text-align:center;margin:2px 0 14px;text-wrap:balance}
+.carte-l{list-style:none;margin:18px 0;padding:0!important}
+.carte-l li{margin:0;padding:9px 8px;border-radius:8px}
+.carte-l b{display:flex;align-items:baseline;gap:8px;font-weight:600;font-size:1.2rem;line-height:1.25}
+.carte-l b::after{content:"";order:1;flex:1 1 20px;border-bottom:2px dotted #3a141866}
+.carte-l b i{order:2;font-style:normal;white-space:nowrap}
+.carte-l span{display:block;font-style:italic;color:#6d4a45}
+.carte-l li.en-cours{background:#1d4a351f}
+.guirlande{display:block;width:100%;height:auto;margin:6px 0 0}
+.guirlande circle{fill:#d9ccb0;transition:fill .4s}
+.guirlande .allumee:nth-of-type(3n+1){fill:#d8303f}.guirlande .allumee:nth-of-type(3n+2){fill:#e9a91c}.guirlande .allumee:nth-of-type(3n){fill:#2c8a5b}
+.service-chrono{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;margin:6px 0 16px}
+.bt{font:700 1rem/1 Inter,sans-serif;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--vert);color:#fff;cursor:pointer}
+.bt.clair{background:transparent;color:var(--vert);box-shadow:inset 0 0 0 2px var(--vert)}
+.dit{text-align:center;margin:0;font-size:1.2rem;min-height:1.6em}.dit strong{font-variant-numeric:tabular-nums}
+.rue{display:block;width:100%;height:auto;border-radius:10px;margin:18px 0 8px}
+.rue [data-f]{cursor:pointer}
+.rue .vu .halo{opacity:1}.rue .halo{opacity:0}
+.buche{display:grid;grid-template-columns:repeat(5,1fr);max-width:480px;margin:18px auto 6px}
+.buche button{appearance:none;border:0;background:none;padding:0;cursor:pointer;transition:opacity .4s,transform .4s;color:#fff}
+.buche svg{display:block;width:100%;height:auto;overflow:visible}
+.buche button[aria-pressed=true]{opacity:.16;transform:translateY(8px)}
+.etapes{padding-left:0!important;list-style:none;counter-reset:p}
+.etapes li{counter-increment:p;position:relative;padding-left:46px;margin:14px 0}
+.etapes li::before{content:counter(p);position:absolute;left:0;top:1px;width:31px;height:31px;border-radius:50%;background:#6b3a22;color:#fff;font:700 1rem/31px Inter,sans-serif;text-align:center}
+.etapes li.mange{opacity:.5}
+.cafe{text-align:center}
+.a-cote{max-width:680px;margin:34px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.ticket{background:#fff;padding:26px 22px 34px;transform:rotate(-1.4deg);box-shadow:0 12px 26px #4a121838;font:400 .95rem/1.5 "Courier Prime",monospace;color:#222;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px))}
+.ticket h2{font-size:1.6rem;margin:0 0 10px;text-align:center}
+.ticket dl{margin:0 0 12px;border-block:1px dashed #777;padding:8px 0}
+.ticket dl div{display:flex;justify-content:space-between;gap:10px}.ticket dd{margin:0;white-space:nowrap}
+.ticket .tot{font-weight:700;font-size:1.15rem}
+.service{background:var(--vert);color:#fdf6e6;padding:26px 24px;border-radius:6px}
+.service h2{font-size:1.6rem;line-height:1.1;margin:0 0 12px}.service p{margin:0 0 12px}.service p:last-child{margin:0}
+.menu-scene .petit{max-width:680px;margin:28px auto 0;background:#fdf6e6;padding:12px 16px;border-radius:8px;color:#5a3532;font-family:Inter,sans-serif}
+@media(max-width:620px){.a-cote{grid-template-columns:1fr}.ticket{margin:0 10px}}
+@media(prefers-reduced-motion:reduce){.menu-scene *{transition:none!important}}
+</style>
+<main class="menu-scene">
+<div class="menu">
+<header>
+<svg class="houx" viewBox="0 0 150 56" aria-hidden="true"><g fill="#1d4a35"><path d="M70 30C58 12 44 22 38 12 32 22 20 14 8 24c12 2 12 12 24 12 6 10 26 8 38-6z"/><path d="M80 30C92 12 106 22 112 12c6 10 18 2 30 12-12 2-12 12-24 12-6 10-26 8-38-6z"/></g><path d="M66 30C50 24 32 26 16 25M84 30c16-6 34-4 50-5" stroke="#7fae8f" stroke-width="1.6" fill="none"/><g fill="#a81e2c"><circle cx="68" cy="34" r="8"/><circle cx="83" cy="33" r="8"/><circle cx="75" cy="44" r="8"/></g><g fill="#fff" opacity=".6"><circle cx="65" cy="31" r="2"/><circle cx="80" cy="30" r="2"/><circle cx="72" cy="41" r="2"/></g></svg>
+<p class="etiquette" style="--c:#1d4a35">Séances poids du corps</p>
+<h1>Le menu de Noël qui fait bouger</h1>
+<p class="chapo">Trois séances courtes à la carte : dix minutes entre deux repas, une promenade en famille et cinq minutes d’étirements. Sans matériel et sans culpabiliser.</p>
+<p class="meta">24 décembre 2026 · 4 min de lecture</p>
+</header>
+<p>Entre les repas, la route et la famille, les séances habituelles passent souvent à la trappe fin décembre. Ce n’est pas grave : quelques jours plus calmes n’effacent pas vos progrès. Si vous avez envie de bouger quand même, piochez dans le menu.</p>
+
+<section class="plat" id="entree"><span class="rang">Entrée</span>
+<h2>Dix minutes dans la chambre d’amis</h2>
+<p>Sans saut, pour ne pas faire trembler le plafond du salon. Chaque exercice dure 30 secondes, suivies de 30 secondes de pause, et on se ressert une fois. Avant de commencer : une ou deux minutes de marche sur place et de cercles de bras.</p>
+<ul class="carte-l">
+<li><b>Squats<i>30 s</i></b><span>servis lents, talons au sol</span></li>
+<li><b>Pompes<i>30 s</i></b><span>sur les genoux ou contre un mur, corps bien droit</span></li>
+<li><b>Fentes arrière alternées<i>30 s</i></b><span>le buste reste haut</span></li>
+<li><b>Pont fessier<i>30 s</i></b><span>on serre les fessiers en haut</span></li>
+<li><b>Planche sur les avant-bras<i>30 s</i></b><span>on respire sans bloquer</span></li>
+</ul>
+<div id="chrono" hidden>
+<svg class="guirlande" viewBox="0 -8 520 66" aria-hidden="true"></svg>
+<p class="dit" aria-live="polite">Une ampoule s’allume à chaque exercice terminé.</p>
+<div class="service-chrono"><button class="bt" id="servir" type="button">Servir l’entrée</button><button class="bt clair" id="desservir" type="button" hidden>Recommencer</button></div>
+</div></section>
+
+<section class="plat" id="plat"><span class="rang">Plat</span>
+<h2>La promenade du 25</h2>
+<p>Trente minutes de marche après le déjeuner, avec ceux qui veulent, à une allure où l’on peut encore parler. Pour les enfants, ajoutez un but : compter les sapins aux fenêtres. On s’entraîne ici ?</p>
+<svg class="rue" viewBox="0 0 560 300" role="group" aria-label="Une rue le soir de Noël, avec des sapins cachés derrière certaines fenêtres"></svg>
+<p class="dit" id="sapins" aria-live="polite">Cinq sapins se cachent dans la rue. Touchez-les.</p></section>
+
+<section class="plat" id="dessert"><span class="rang">Dessert</span>
+<h2>La bûche d’étirements, en cinq parts</h2>
+<p>Après des heures assis à table ou en voiture, le dos et les hanches apprécient. Environ une minute par part, en respirant lentement, avant de dormir. Touchez une part quand elle est finie.</p>
+<div class="buche"></div>
+<ol class="etapes">
+<li><b>Chat-vache.</b> À quatre pattes, arrondissez puis creusez doucement le dos.</li>
+<li><b>Posture de l’enfant.</b> Assis sur les talons, bras loin devant.</li>
+<li><b>Fente basse.</b> Un genou au sol, pour l’avant de la hanche : 30 secondes de chaque côté.</li>
+<li><b>Torsion allongée.</b> Genoux d’un côté puis de l’autre : 30 secondes de chaque côté.</li>
+<li><b>Genoux contre la poitrine.</b> Sur le dos, on se laisse bercer.</li>
+</ol></section>
+
+<section class="plat cafe"><span class="rang">Café et chocolats</span>
+<h2>Le défi du salon</h2>
+<p>Qui tient la planche le plus longtemps, du cousin à la grand-mère ? Chacun choisit sa version, sur les genoux ou sur les pieds, et on s’arrête dès que le dos se creuse. Le gagnant choisit le premier chocolat.</p></section>
+</div>
+
+<div class="a-cote">
+<section class="ticket"><h2>L’addition</h2>
+<dl><div><dt>Foie gras, 2 toasts</dt><dd>0 pompe</dd></div><div><dt>Dinde et marrons</dt><dd>0 squat</dd></div><div><dt>Bûche, 2 parts</dt><dd>0 abdo</dd></div><div class="tot"><dt>À compenser</dt><dd>rien</dd></div></dl>
+<p>Un repas de fête ne se rembourse pas en pompes. Bougez parce que cela fait du bien. Et si vous ne faites rien jusqu’en janvier, reprenez simplement un peu plus doucement.</p></section>
+<section class="service"><h2>Heures de service</h2>
+<p><b>Le matin</b>, avant que la maison se réveille : c’est le moment le plus facile à garder.</p>
+<p><b>Avant le repas</b> plutôt que juste après. Après un repas copieux, préférez la marche.</p>
+<p><b>Pas le temps ?</b> Un seul tour de cinq minutes compte aussi.</p></section>
+</div>
+<p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur. Évitez l’effort intense si vous avez bu de l’alcool.</p>
+</main>
+<script>
+{const $=s=>document.querySelector(s),nb=s=>s.replace(/ ([:;?!])/g,'\u00a0$1');
+// Entrée : 5 exercices, 30 s d'effort et 30 s de pause, deux tours. Une ampoule par exercice.
+const g=$('.guirlande');let s='<path d="M4 12Q65 46 130 14T260 14T390 14T516 12" fill="none" stroke="#1d4a35" stroke-width="3"/>';
+const fil=document.createElementNS('http://www.w3.org/2000/svg','path');fil.setAttribute('d','M4 12Q65 46 130 14T260 14T390 14T516 12');
+const lg=fil.getTotalLength();let am='';
+for(let i=0;i<10;i++){const p=fil.getPointAtLength(lg*(i+.5)/10);s+=`<rect x="${p.x-4}" y="${p.y-2}" width="8" height="9" rx="2" fill="#1d4a35"/>`;am+=`<circle cx="${p.x}" cy="${p.y+16}" r="10"/>`}
+g.innerHTML=s+'<g>'+am+'</g>';$('#chrono').hidden=false;
+const lis=[...document.querySelectorAll('.carte-l li')],nom=lis.map(l=>l.querySelector('b').firstChild.data),amp=[...g.querySelectorAll('circle')],dit=$('#chrono .dit'),go=$('#servir'),raz=$('#desservir');
+let t=0,depart=0,minu=null,annonce='';
+const FIN=570; // la dernière pause ne sert à rien
+function voir(){const n=Math.floor(t/60),effort=t%60<30,fini=t>=FIN;
+ amp.forEach((a,i)=>a.classList.toggle('allumee',t>=i*60+30));
+ lis.forEach((l,i)=>l.classList.toggle('en-cours',!fini&&t>0&&effort&&n%5===i));
+ if(fini){dit.textContent=nb('Entrée terminée, la guirlande est allumée. Bravo !');arret();go.hidden=true;return}
+ const r=Math.ceil(30-t%30);dit.innerHTML=(effort?`${nom[n%5]} · tour ${n<5?1:2}`:`Pause, puis ${nom[(n+1)%5].toLowerCase()}`)+` · <strong>${r} s</strong>`}
+function arret(){clearInterval(minu);minu=null;go.textContent='Reprendre'}
+go.onclick=()=>{raz.hidden=false;if(minu){arret();return}dit.setAttribute('aria-live','off');depart=performance.now()-t*1000;go.textContent='Pause';minu=setInterval(()=>{t=Math.min(FIN,(performance.now()-depart)/1000);voir()},200);voir()};
+raz.onclick=()=>{arret();t=0;voir();dit.textContent='Une ampoule s’allume à chaque exercice terminé.';go.hidden=false;go.textContent='Servir l’entrée';raz.hidden=true};
+// Plat : la rue et ses fenêtres
+const sapin=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><circle class="halo" r="26" cy="-12" fill="#ffe9a3"/><path d="M0-34 13-14H7L17 2H-17L-7-14H-13Z" fill="#1f7048"/><path d="M-3 2h6v6h-6z" fill="#6b3a22"/><circle cy="-34" r="3.4" fill="#f3b61f"/><circle cx="-5" cy="-4" r="2.4" fill="#d8303f"/><circle cx="5" cy="-10" r="2.4" fill="#d8303f"/></g>`;
+const murs=[[0,96,104,'#8f3b34'],[104,60,96,'#c98a4a'],[200,112,120,'#4d6a78'],[320,74,100,'#a5563f'],[420,102,140,'#6b5a7a']];
+const avec=new Set(['0-1','1-2','2-0','3-3','4-2']);let r='<rect width="560" height="300" fill="#16233d"/><circle cx="486" cy="44" r="20" fill="#f6ecc8"/><g fill="#fff">'+[[40,30],[96,56],[160,24],[232,70],[290,36],[356,20],[410,62],[540,90]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.8"/>`).join('')+'</g>',nbS=0;
+murs.forEach(([x,y,w,c],m)=>{r+=`<path d="M${x} ${y}h${w}V270H${x}z" fill="${c}"/><path d="M${x+w-14} ${y}h14V270h-14z" fill="#0003"/><path d="M${x-4} ${y+8}L${x+w/2} ${y-34}L${x+w+4} ${y+8}z" fill="#f5f3ee"/><path d="M${x+6} ${y+10}L${x+w/2} ${y-22}L${x+w-6} ${y+10}z" fill="#3b2b33"/>`;
+ for(let i=0;i<4;i++){const wx=x+w/2-38+(i%2)*42,wy=y+22+(i>1?62:0),k=m+'-'+i,o=avec.has(k),lum=o||(m+i)%3!==0;
+ r+=`<g ${o?`data-f="${++nbS}" tabindex="0" role="button" aria-label="Fenêtre avec un sapin"`:''}><rect x="${wx}" y="${wy}" width="34" height="46" fill="${lum?'#f7c95c':'#2a3350'}"/>${o?`<svg x="${wx}" y="${wy}" width="34" height="46" viewBox="0 0 34 46">${sapin(17,40,.95)}</svg>`:`<path d="M${wx+17} ${wy}v46M${wx} ${wy+22}h34" stroke="#3b2b33" stroke-width="2"/>`}<path d="M${wx-3} ${wy+46}h40v5h-40z" fill="#f5f3ee"/></g>`}});
+r+='<path d="M0 262q70-14 140 0t140 0 140 0 140 0v38H0z" fill="#f5f3ee"/><path d="M0 284q90-10 190 0t190 0 180-2v18H0z" fill="#d7dfe8"/>';
+const rue=$('.rue');rue.innerHTML=r;const vus=new Set,mots=['zéro','un','deux','trois','quatre'];
+const trouve=e=>{const f=e.target.closest('[data-f]');if(!f)return;if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}
+ f.classList.add('vu');vus.add(f.dataset.f);$('#sapins').textContent=nb(vus.size===5?'Les cinq sapins sont trouvés. À vous la vraie rue !':`${vus.size} sur 5. Il en reste ${mots[5-vus.size]}.`)};
+rue.addEventListener('click',trouve);rue.addEventListener('keydown',trouve);
+// Dessert : la bûche
+const b=$('.buche'),et=[...document.querySelectorAll('.etapes li')];
+b.innerHTML=et.map((l,i)=>`<button type="button" aria-pressed="false" aria-label="Part ${i+1}"><svg viewBox="0 0 100 130" aria-hidden="true"><path d="M${i?0:14} 30H${i===4?86:100}V112H${i?0:14}z" fill="#6b3a22"/><path d="M${i?0:16} 44H${i===4?84:100}M${i?0:16} 66H${i===4?84:100}M${i?0:16} 90H${i===4?84:100}" stroke="#4b2614" stroke-width="3" stroke-dasharray="22 9 40 7"/><path d="M${i?0:8} 40V28Q24 8 50 20T${i===4?92:100} 24V38Q${i===4?84:88} 52 76 40T52 44 28 42 ${i?0:8} 40z" fill="#fffaf0"/>${i<4?'<path d="M100 24V112" stroke="#fdf6e6" stroke-width="3"/>':'<ellipse cx="86" cy="70" rx="13" ry="42" fill="#f0c987"/><path d="M86 46c8 0 8 46 0 46-6 0-6-34 0-34 4 0 4 22 0 22" fill="none" stroke="#6b3a22" stroke-width="3.5"/>'}${i%2?'<circle cx="46" cy="18" r="6" fill="#a81e2c"/><circle cx="58" cy="19" r="6" fill="#a81e2c"/><path d="M50 14q-12-14-22-4 8 10 22 4z" fill="#1d4a35"/>':''}<text x="50" y="92" text-anchor="middle" font-family="Gloock,serif" font-size="30" fill="#fdf6e6">${i+1}</text></svg></button>`).join('');
+b.onclick=e=>{const x=e.target.closest('button');if(!x)return;const i=[...b.children].indexOf(x),o=x.getAttribute('aria-pressed')!=='true';x.setAttribute('aria-pressed',o);et[i].classList.toggle('mange',o)};
+}
+</script>

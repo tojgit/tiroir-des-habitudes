@@ -4,7 +4,7 @@ a{color:inherit}
 .marque{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 1.1rem/1 Nunito,sans-serif}
 .logo{display:flex}.logo i{width:22px;height:22px;border-radius:0 100% 0 0;display:block}.logo i+i{margin-left:-5px}
 .lien-carnet{white-space:nowrap;font-weight:600;text-decoration:none;border:1px solid #e2d9c6;padding:6px 14px;border-radius:999px;background:#fffdf8}
-main{max-width:760px;margin:0 auto;padding:10px 20px 40px}
+main:not([class$="-scene"],.pub,.table-jeux),.suite{max-width:760px;margin:0 auto;padding:10px 20px 40px}
 h1{font:900 clamp(2rem,6vw,2.8rem)/1.1 Nunito,sans-serif;margin:8px 0 10px}
 h2{font:900 1.45rem/1.2 Nunito,sans-serif;margin:34px 0 8px}
 .meta{color:#5e6372;font-size:.9rem;margin:0}
