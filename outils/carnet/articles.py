@@ -649,7 +649,7 @@ ARTICLES=[
 # Même datés, ils attendent que l'appli ait son adresse (« url ») dans applis.py : pas d'article avant l'appli.
 # Avant de dater : relire le « cta », écrit d'après la maquette, et vérifier que l'appli fait bien ce qu'il annonce.
 # Clé = id de l'appli dans applis.py ; valeur = nom affiché, couleur des articles.
-NOUVELLES={"respiration":("Respiration guidée","#34697a"),"cetait-quand":("C’était quand ?","#2747b0"),"ou-je-l-ai-mis":("Où je l’ai mis ?","#17505e"),"habitudes":("Suivi d’habitudes","#a3315f"),"gratitude":("Journal de gratitude","#a81f3f")}
+NOUVELLES={"respiration":("Respiration guidée","#34697a"),"cetait-quand":("C’était quand ?","#2c4fb3"),"ou-je-l-ai-mis":("Où je l’ai mis ?","#17505e"),"habitudes":("Suivi d’habitudes","#a3315f"),"gratitude":("Journal de gratitude","#a81f3f")}
 ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]][1]) for a in [
 {"slug":"coherence-cardiaque-5-minutes","appli":"respiration","lecture":"4 min",
  "titre":"La cohérence cardiaque en 5 minutes",
