@@ -1,6 +1,6 @@
 // C'était quand ? : tout se passe sur l'appareil, dans localStorage (clé « cetaitQuand.v1 »).
 // À chaque nouvelle version : changer VERSION ici et CACHE dans sw.js.
-const VERSION='1.0';
+const VERSION='1.1';
 const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -43,18 +43,29 @@ const reveil=c=>{const d=jour0();d.setDate(1);do d.setMonth(d.getMonth()+1);whil
 /* S : c = choses {id, nom, d dessin, env rythme supposé, sais saisons, f dates}, b = bulles du bocal, et = bocaux rangés, but = récompense */
 const CLE='cetaitQuand.v1',PLEIN=20;
 const JOUR=/^\d{4}-\d\d-\d\d$/;
-const neuf=()=>({v:1,vu:0,son:true,teinte:'',but:'',b:[],et:0,c:[]});
-/* Une sauvegarde relue ou un ancien enregistrement : on ne garde que ce qui a la bonne forme */
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+/* c : les choses (g = groupe ou '', f = dates, q = qui l'a fait, m = qui a dit merci). b : les bulles, 20 par bocal.
+   u, nom, g : le compte (compte.js). rap, min, nr : rappels de cet appareil, leur heure en minutes, les choses exclues. */
+const neuf=()=>({v:2,vu:0,son:true,teinte:'',carnet:true,but:'',u:'',nom:'',g:[],b:[],c:[],rap:false,min:1110,nr:[]});
+const texte=(t,n)=>typeof t==='string'?t.slice(0,n):'',objet=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},liste=l=>Array.isArray(l)?l:[];
+/* Une sauvegarde relue ou un ancien enregistrement (1.0) : on ne garde que ce qui a la bonne forme */
 function propre(o){
-  if(!o||!Array.isArray(o.c))return null;const ids=new Set;
-  const c=o.c.filter(x=>x&&typeof x.nom==='string'&&x.nom.trim()).map((x,i)=>{let id=String(x.id||'c'+i);while(ids.has(id))id+='b';ids.add(id);
-    return{id,nom:x.nom.trim().slice(0,32),d:D[x.d]?x.d:'etoile',env:+x.env>0?Math.min(3650,Math.round(+x.env)):0,sais:Array.isArray(x.sais)?[...new Set(x.sais.filter(n=>[0,1,2,3].includes(n)))]:[],
-      f:[...new Set((Array.isArray(x.f)?x.f:[]).filter(s=>JOUR.test(s)&&cle(lire(s))===s))].sort()}});
-  return{v:1,vu:o.vu?1:0,son:o.son!==false,teinte:['light','dark'].includes(o.teinte)?o.teinte:'',but:typeof o.but==='string'?o.but.slice(0,28):'',carnet:o.carnet!==false,
-    b:(Array.isArray(o.b)?o.b:[]).filter(n=>n>=0&&n<6).slice(0,PLEIN-1),et:Math.max(0,Math.floor(+o.et)||0),c}}
+  if(!o||!Array.isArray(o.c))return null;const ids=new Set,u=UUID.test(o.u)?o.u:'';
+  const g=u?liste(o.g).filter(x=>x&&UUID.test(x.id)).map(x=>({id:x.id,nom:texte(x.nom,28),but:texte(x.but,28),code:texte(x.code,8),m:liste(x.m).filter(m=>m&&UUID.test(m.id)).map(m=>({id:m.id,nom:texte(m.nom,24)}))})):[],dans=i=>g.some(x=>x.id===i);
+  const c=o.c.filter(x=>x&&typeof x.nom==='string'&&x.nom.trim()&&(!x.g||dans(x.g))).map(x=>{const id=UUID.test(x.id)&&!ids.has(x.id)?x.id:crypto.randomUUID(),gr=x.g||'',q={},m={};ids.add(id);
+    const f=[...new Set(liste(x.f).filter(s=>JOUR.test(s)&&cle(lire(s))===s))].sort();
+    if(gr)f.forEach(j=>{if(typeof objet(x.q)[j]==='string')q[j]=x.q[j];const l=liste(objet(x.m)[j]).filter(i=>UUID.test(i));if(l.length)m[j]=l});
+    return{id,g:gr,nom:x.nom.trim().slice(0,32),d:D[x.d]?x.d:'etoile',env:+x.env>0?Math.min(3650,Math.round(+x.env)):0,sais:[...new Set(liste(x.sais).filter(n=>[0,1,2,3].includes(n)))],f,q,m}});
+  // En 1.0, b ne contenait que le bocal en cours et et le nombre de bocaux pleins
+  const vieux=liste(o.b).filter(n=>typeof n==='number'),kOk=k=>Number.isInteger(k)&&k>=0&&k<6;
+  const b=o.v===2?liste(o.b).filter(x=>x&&typeof x.i==='string'&&x.i&&kOk(x.k)&&(!x.g||dans(x.g))).map(x=>({i:x.i.slice(0,60),g:x.g||'',k:x.k,q:texte(x.q,40)}))
+    :[...Array.from({length:Math.min(100,Math.max(0,Math.floor(+o.et)||0))*PLEIN},(_,i)=>i%6),...vieux.filter(kOk).slice(0,PLEIN-1)].map(k=>({i:'v1:'+crypto.randomUUID(),g:'',k,q:''}));
+  return{v:2,vu:o.vu?1:0,son:o.son!==false,teinte:['light','dark'].includes(o.teinte)?o.teinte:'',but:texte(o.but,28),carnet:o.carnet!==false,u,nom:texte(o.nom,24),g,b,c,
+    rap:o.rap===true,min:Number.isInteger(o.min)&&o.min>=0&&o.min<1440?o.min:1110,nr:liste(o.nr).filter(i=>ids.has(i))}}
 const charger=()=>{try{return propre(JSON.parse(localStorage.getItem(CLE)))}catch{return null}};
 let S=charger()||neuf(),alerte=false;
-const garder=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch{if(!alerte){alerte=true;setTimeout(()=>message("Ce navigateur refuse d'enregistrer : tes dates seront perdues à la fermeture"),1500)}}};
+/* envoi = false : ce qui vient d'être enregistré arrive du compte, inutile de l'y renvoyer */
+const garder=(envoi=true)=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch{if(!alerte){alerte=true;setTimeout(()=>message("Ce navigateur refuse d'enregistrer : tes dates seront perdues à la fermeture"),1500)}}if(envoi)synchroBientot();rappelsBientot()};
 const der=c=>c.f[c.f.length-1];
 /* Le rythme : médiane des 5 derniers écarts dès 3 dates ; avant, celui que la personne a indiqué */
 const appris=c=>c.f.length>=3;
@@ -99,7 +110,7 @@ addEventListener('pointerup',()=>{if(AC?.state==='suspended')AC.resume()});
 const GAMME=[0,2,4,7,9,12,14,16,19,21,24];
 function note(t,demi,v=.16,l=.5){const a=AC,o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter(),q=392*2**(demi/12);o.type='sine';o.frequency.setValueAtTime(q*1.25,t);o.frequency.exponentialRampToValueAtTime(q,t+.06);f.type='lowpass';f.frequency.value=1900;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+l);o.connect(f).connect(g).connect(a.destination);o.start(t);o.stop(t+l+.05)}
 function frou(t){const a=AC,n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.16,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.frequency.value=1100;g.gain.value=.12;n.buffer=b;n.connect(f).connect(g).connect(a.destination);n.start(t)}
-function sonFait(){const a=audio();if(!a)return;const n=Math.min(8,S.c.filter(c=>c.f.includes(moins(0))).length-1),t=a.currentTime+.02;frou(t);note(t+.05,GAMME[Math.max(0,n)]);note(t+.15,GAMME[Math.max(0,n)+2],.13,.7)}
+function sonFait(){const a=audio();if(!a)return;const n=Math.max(0,Math.min(8,S.c.filter(c=>c.f.includes(moins(0))).length-1)),t=a.currentTime+.02;frou(t);note(t+.05,GAMME[Math.max(0,n)]);note(t+.15,GAMME[Math.max(0,n)+2],.13,.7)}
 function sonFete(){const a=audio();if(!a)return;[0,2,4,5,7,10].forEach((n,i)=>note(a.currentTime+.05+i*.11,GAMME[n],.14,.9))}
 const vibre=n=>{try{navigator.vibrate?.(n)}catch{}};
 
@@ -138,15 +149,15 @@ const chasser=pl=>$$('.mouton',pl).forEach(m=>{m.classList.add('fuit');setTimeou
 let minuteur,ficheId=null,ordre=[],onglet='accueil';
 function noter(id,date,pl){
   const c=trouve(id);if(c.f.includes(date)){message(`${c.nom} : déjà noté ${dit(age(date)).toLowerCase()}`);const v=vign(id);if(v)voiler(v.querySelector('canvas'),part(c),graine(id));return}
-  const avant=JSON.stringify(S),dataient=retards().length,vieux=part(c)>=1.3;
-  c.f=[...c.f,date].sort();S.vu=1;
-  const k=(D[c.d]||D.etoile)[0],plein=S.b.push(k)>=PLEIN;garder();garderAuChaud();
+  const avant=JSON.stringify(S),pleinAvant=pleins(S.b,c.g),dataient=retards().length,vieux=part(c)>=1.3;
+  c.f=[...c.f,date].sort();if(c.g)c.q[date]=S.u;S.vu=1;
+  const k=(D[c.d]||D.etoile)[0],bulle=id+':'+date;if(!S.b.some(b=>b.i===bulle))S.b.push({i:bulle,g:c.g,k,q:S.u});const plein=pleins(S.b,c.g)>pleinAvant;garder();garderAuChaud();
   sonFait();vibre([12,40,22]);const cible=pl||(ficheId===id?$('.grande .plaque'):vign(id)?.querySelector('.plaque'));
   rafraichir(id,true);if(cible?.isConnected){eclats(cible);vole(cible,k);chasser(cible)}
-  const undo=()=>{S=JSON.parse(avant);garder();tout()};
+  const undo=annulable(avant);
   const net=!plein&&dataient&&!retards().length;
-  message(vieux?`${c.nom} : moutons chassés !`:`${c.nom} : ${STYLE.bravo[c.f.length%3].toLowerCase()}`,[['Un autre jour ?',()=>{undo();choisirJour(id)}],['Annuler',undo]]);
-  if(plein)setTimeout(()=>bocalPlein(),1250);else if(net)setTimeout(toutFrais,900)}
+  message(vieux?`${c.nom} : moutons chassés !`:`${c.nom} : ${STYLE.bravo[c.f.length%3].toLowerCase()}`,[...(aPlusieurs(c)?[["C'était qui ?",()=>choisirQui(id,date)]]:[]),['Un autre jour ?',()=>{undo();choisirJour(id)}],['Annuler',undo]]);
+  if(plein)setTimeout(()=>bocalPlein(c.g),1250);else if(net)setTimeout(toutFrais,900)}
 function message(t,b=[]){const z=$('#toast');z.innerHTML=`<span>${esc(t)}</span>`+b.map(x=>`<button>${x[0]}</button>`).join('');$$('button',z).forEach((e,i)=>e.onclick=()=>{z.classList.remove('la');b[i][1]()});z.style.setProperty('--tb',ficheId?'142px':'90px');z.classList.add('la');clearTimeout(minuteur);minuteur=setTimeout(()=>z.classList.remove('la'),b.length?6500:2800)}
 function feuille(h){entrer($('#voile'));$('#feuille').innerHTML=h;$('#voile').classList.add('la')}
 const fermer=()=>$('#voile').classList.remove('la');
@@ -155,21 +166,31 @@ const JOURS=[["Aujourd'hui",0],['Hier',1],['Avant-hier',2],['Il y a une semaine'
 function choisirJour(id){feuille(`<h2>C'était quand ?</h2><div class="puces">${JOURS.map(j=>`<button data-j="${j[1]}">${j[0]}</button>`).join('')}</div><label for="quel">Ou un jour précis</label><input class="ch" type="date" id="quel" max="${moins(0)}"><button class="gros" id="okjour" style="margin-top:14px" disabled>Noter ce jour</button>`);
   $$('#feuille [data-j]').forEach(b=>b.onclick=()=>{fermer();noter(id,moins(+b.dataset.j))});const q=$('#quel');q.oninput=()=>$('#okjour').disabled=!q.value||q.value>moins(0);$('#okjour').onclick=()=>{fermer();noter(id,q.value)}}
 
+/* Dans un groupe, on peut noter pour un autre membre */
+const aPlusieurs=c=>groupe(c.g)?.m.length>1;
+function choisirQui(id,date){const c=trouve(id);if(!c||!aPlusieurs(c))return;
+  feuille(`<h2>C'était qui ?</h2>${groupe(c.g).m.map(m=>`<button class="ligne" data-q="${esc(m.id)}">${pastille(m.id)}<span style="flex:1">${m.id===S.u?'Toi':esc(m.nom||"Quelqu'un")}</span></button>`).join('')}<button class="clair" id="non">Fermer</button>`);$('#non').onclick=fermer;
+  $$('#feuille [data-q]').forEach(b=>b.onclick=()=>{fermer();const q=b.dataset.q,u=S.b.find(b=>b.i===id+':'+date);if(!c.f.includes(date))return;c.q[date]=q;delete c.m[date];if(u?.g)u.q=q;garder();tout();message(`${c.nom} : c'était ${q===S.u?'toi':nomDe(q)}`)})}
+
 /* ---------- Fêtes ---------- */
 function fete(titre,texte,bouton,fin,image){const z=$('#fete');z.innerHTML=`<canvas></canvas>${image}<h2>${titre}</h2><p>${texte}</p><button class="gros">${bouton}</button>`;entrer(z);z.classList.add('la');sonFete();vibre([20,60,20,60,60]);$('#toast').classList.remove('la');
   const ok=z.querySelector('button');ok.onclick=()=>{z.classList.remove('la');arret=true;fin?.()};setTimeout(()=>ok.focus({preventScroll:true}),50);let arret=calme;const cv=z.querySelector('canvas'),x=cv.getContext('2d'),w=cv.width=cv.clientWidth,h=cv.height=cv.clientHeight,cs=[0,1,2,3,4,5].map(coul);
   const P=Array.from({length:46},(_,i)=>({x:w/2+(Math.random()-.5)*60,y:h*.9,vx:(Math.random()-.5)*11,vy:-9-Math.random()*13,r:8+Math.random()*10,a:Math.random()*6,k:cs[i%6]}));
   const pas=()=>{if(arret)return;x.clearRect(0,0,w,h);P.forEach(p=>{p.vy+=.24;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.vx*.02;if(p.y>h+30){p.y=-20;p.x=Math.random()*w;p.vy=1+Math.random()*2;p.vx=(Math.random()-.5)*2}x.save();x.translate(p.x,p.y);x.rotate(p.a);STYLE.bille(x,p.r,p.k);x.restore()});requestAnimationFrame(pas)};pas()}
-function bocalPlein(){S.b=S.b.slice(PLEIN);S.et++;garder();
-  fete('Bocal plein !',`${PLEIN} choses faites. C'est l'heure de la récompense : <b>${esc(S.but||'à toi de choisir')}</b>.`,"Le ranger sur l'étagère",()=>{retourTout();page('bocal')},MINI(8).replace('<svg','<svg class="bj"'))}
+function bocalPlein(g){const gr=groupe(g);
+  fete('Bocal plein !',`${PLEIN} choses faites${gr?` pour ${esc(gr.nom)}`:''}. C'est l'heure de la récompense : <b>${esc((gr||S).but||(gr?'à vous de choisir':'à toi de choisir'))}</b>.`,"Le ranger sur l'étagère",()=>{retourTout();leBocal=gr?g:'';page('bocal')},MINI(8).replace('<svg','<svg class="bj"'))}
 function toutFrais(){$$('.vign').forEach((v,i)=>{v.classList.remove('cascade');void v.offsetWidth;v.style.animationDelay=i*70+'ms';v.classList.add('cascade')});setTimeout(()=>fete('Tout est frais !','Les moutons ont fait leurs valises. Plus rien ne date ici.','Profiter',null,MOUTON('bj mout','<path d="M72 30 88 6" stroke="#8a5a34" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="8" r="9" fill="#ee8ca4"/><path d="M78 2l-5-3M88 1l4-4" stroke="#c95f7b" stroke-width="3" stroke-linecap="round"/>')),650)}
 
 /* ---------- Accueil ---------- */
-const retards=()=>S.c.filter(c=>part(c)>=1);
-const fraicheur=()=>{const l=S.c.filter(enSaison);return l.length?Math.round(l.reduce((s,c)=>s+1-Math.min(1,Math.max(0,part(c)-.1)/1.1),0)/l.length*100):100};
+/* Ce que l'accueil montre : tout, le perso ('') ou un groupe */
+let filtre='tout';
+const vues=()=>{if(filtre&&!groupe(filtre))filtre='tout';return S.c.filter(c=>filtre==='tout'||c.g===filtre)};
+const FILTRES=(l,v)=>S.g.length?`<div class="filtres">${l.map(([k,n])=>`<button data-f="${esc(k)}" aria-pressed="${k===v}">${esc(n)}</button>`).join('')}</div>`:'';
+const retards=()=>vues().filter(c=>part(c)>=1);
+const fraicheur=()=>{const l=vues().filter(enSaison);return l.length?Math.round(l.reduce((s,c)=>s+1-Math.min(1,Math.max(0,part(c)-.1)/1.1),0)/l.length*100):100};
 const vign=id=>$$('.vign').find(v=>v.dataset.id===id);
-const trier=()=>ordre=[...S.c].sort((a,b)=>part(b)-part(a)).map(c=>c.id);
-const bas=(c,une)=>`<span><b>${c.f.length?dit(age(der(c))):'À noter'}</b><small>${esc(c.nom)}${une&&rythme(c)?`, ${appris(c)?"d'habitude":'environ tous les'} ${duree(rythme(c))}`:''}</small></span>`;
+const trier=()=>ordre=vues().sort((a,b)=>part(b)-part(a)).map(c=>c.id);
+const bas=(c,une)=>`<span><b>${c.f.length?dit(age(der(c))):'À noter'}</b><small>${esc(c.nom)}${une&&rythme(c)?`, ${appris(c)?"d'habitude":'environ tous les'} ${duree(rythme(c))}`:''}</small></span>${c.g&&c.f.length?pastille(c.q[der(c)]):''}`;
 function entete(monte){const n=retards().length;$('#avant').textContent=n?'En ce moment':'Rien ne traîne';$('#titre').textContent=n?`${n} chose${n>1?'s':''} date${n>1?'nt':''}`:'Tout est frais';
   const f=fraicheur();$('#jauge i').style.width=f+'%';$('#jauge b').textContent=f+' %';if(monte){$('#jauge').classList.remove('monte');void $('#jauge').offsetWidth;$('#jauge').classList.add('monte')}}
 const LOUPE='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>',MICRO='<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>';
@@ -180,17 +201,17 @@ const brancher=p=>$$('[data-idee]',p).forEach(b=>b.onclick=()=>forme(null,IDEES.
 function accueil(){
   const p=$('#p-accueil'),y=p.scrollTop,l=ordre.map(trouve).filter(Boolean),ac=l.filter(enSaison),re=l.filter(c=>!enSaison(c));
   const tete=`<div class="barre">${LOGO()}<h1 class="nom">C'était quand ?</h1><button class="rond" id="moi" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button></div>`;
-  $('.menu').hidden=!l.length;
-  if(!l.length){
-    p.innerHTML=`<div class="haut">${tete}</div><div class="vide">${MOUTON()}<h3>Que veux-tu retenir ?</h3><p>Choisis une première chose et dis quand c'était. Elle prendra la poussière avec le temps, et tu l'essuieras du doigt quand ce sera refait.</p></div><button class="gros" id="libre" style="margin:18px 0 20px">Écrire la mienne</button>${TUILES(idees())}<p class="note"><button id="recup">J'ai déjà une sauvegarde</button></p>`;
-    $('#libre').onclick=()=>forme(null,['','etoile',0]);brancher(p);$('#moi').onclick=reglages;$('#recup').onclick=restaurer;p.scrollTop=y;return}
+  $('.menu').hidden=!S.c.length&&!S.g.length;
+  if(!S.c.length&&!S.g.length){
+    p.innerHTML=`<div class="haut">${tete}</div><div class="vide">${MOUTON()}<h3>Que veux-tu retenir ?</h3><p>Choisis une première chose et dis quand c'était. Elle prendra la poussière avec le temps, et tu l'essuieras du doigt quand ce sera refait.</p></div><button class="gros" id="libre" style="margin:18px 0 20px">Écrire la mienne</button>${TUILES(idees())}<p class="note"><button id="dejac">J'ai un compte ou une invitation</button><br><button id="recup">J'ai déjà une sauvegarde</button></p>`;
+    $('#libre').onclick=()=>forme(null,['','etoile',0]);brancher(p);$('#moi').onclick=reglages;$('#recup').onclick=restaurer;$('#dejac').onclick=reglages;p.scrollTop=y;return}
   p.innerHTML=`<div class="haut">${tete}
   <div class="cherche" id="ouvrir" role="button" tabindex="0" aria-label="Chercher">${LOUPE}<span>C'était quand, les draps ?</span>${RECO?`<button class="micro" id="m1" aria-label="Demander à la voix">${MICRO}</button>`:''}</div>
   <p class="avant" id="avant"></p><h2 class="trace">${TRACE}<span id="titre"></span></h2><div class="jauge" id="jauge"><span>Fraîcheur</span><div><i><svg viewBox="0 0 62 44">${STYLE.outil}</svg></i></div><b></b></div></div>
-  <p class="doux" style="margin:14px 0 12px">${S.vu?'':STYLE.geste}</p>
+  ${FILTRES([['tout','Tout'],...espaces()],filtre)||'<div style="height:14px"></div>'}${S.vu?'':`<p class="doux" style="margin:0 0 12px">${STYLE.geste}</p>`}${l.length?'':'<p class="doux" style="margin:0 0 12px">Rien ici pour l\'instant. Ajoute une première chose avec le bouton +.</p>'}
   <div class="grille">${ac.map((c,i)=>VIGN(c,i===0&&part(c)>=1)).join('')}</div>
   ${re.length?`<div class="repos"><h3>Au repos jusqu'à la saison</h3>${re.map(c=>`<button class="passe" data-r="${esc(c.id)}"><span class="plaque">${svg(c.d)}</span><span><b>${esc(c.nom)}</b><small>Revient en ${reveil(c)}</small></span></button>`).join('')}</div>`:''}`;
-  entete();p.scrollTop=y;
+  entete();p.scrollTop=y;$$('.filtres button',p).forEach(b=>b.onclick=()=>{filtre=b.dataset.f;trier();accueil()});
   $$('.vign',p).forEach(e=>{const id=e.dataset.id,c=trouve(id);voiler(e.querySelector('canvas'),part(c),graine(id));essuyable(e,id,pl=>noter(id,moins(0),pl));e.onclick=()=>{if(Date.now()-glisse>350)fiche(id)}});
   $$('[data-r]',p).forEach(b=>b.onclick=()=>fiche(b.dataset.r));$('#moi').onclick=reglages;
   $('#ouvrir').onclick=()=>chercher();$('#ouvrir').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='ouvrir')chercher()};if($('#m1'))$('#m1').onclick=e=>{e.stopPropagation();chercher(true);ecouter()}}
@@ -211,23 +232,27 @@ addEventListener('popstate',()=>{if(!reculer())history.back()});
 
 /* ---------- Fiche ---------- */
 function fiche(id,neuf){
-  const c=trouve(id);ficheId=id;const r=rythme(c),d=c.f.length&&der(c),a=d&&age(d),repos=!enSaison(c),k=articleDe(c),sait=appris(c);let fil='';
+  const c=trouve(id);if(!c)return;ficheId=id;const r=rythme(c),d=c.f.length&&der(c),a=d&&age(d),repos=!enSaison(c),k=articleDe(c),sait=appris(c),qui=d&&c.g?c.q[d]:'',autre=qui&&qui!==S.u&&groupe(c.g)?.m.some(m=>m.id===qui),dit1=!!c.m[d]?.includes(S.u);let fil='';
   if(repos)fil=`<div class="bloc"><h3>Au repos</h3><p>Rien à faire pour l'instant. Ça reviendra dans ta liste en ${reveil(c)}.</p></div>`;
   else if(r&&d){const f=c.f.slice(-6),pr=lire(d);pr.setDate(pr.getDate()+r);const pro=cle(pr),deb=f[0],fd=pro>moins(0)?pro:moins(0),L=ecart(deb,fd)||1,x=s=>ecart(deb,s)/L*100,e=f.map((s,i,t)=>i?ecart(t[i-1],s):0).slice(1),mi=Math.min(...e),ma=Math.max(...e),reste=r-a;
     fil=`<div class="bloc"><h3>${sait?`Ton rythme : tous les ${duree(r)}`:`Pour l'instant : environ tous les ${duree(r)}`}</h3><p>${reste>0?`La prochaine fois, ce serait vers le ${loin(pro)}.`:reste===0?"C'est à peu près le moment.":`${sait?"D'habitude, ce serait":'Ce serait'} fait vers le ${loin(pro)}.`}${sait?'':` Encore ${3-c.f.length} fois et je me fierai à tes vraies dates.`}</p><div class="fil" aria-hidden="true"><i style="left:0;right:0"></i><i class="p" style="left:0;width:${x(d)}%"></i>${f.map(s=>`<u style="left:${x(s)}%"></u>`).join('')}<u class="apres" style="left:${x(pro)}%"></u><u class="now" style="left:${x(moins(0))}%"></u></div><div class="sous"><span>${court(deb)}</span><span>${e.length<2||mi===ma?'':`entre ${ma<60?mi:duree(mi)} et ${duree(ma)} d'écart`}</span></div></div>`}
   else fil=`<div class="bloc"><h3>J'apprends ton rythme</h3><p>${c.f.length?`Encore ${3-c.f.length} fois et je saurai tous les combien tu le fais.`:'Note une première fois pour commencer.'}</p></div>`;
     const s=glisser('#p-fiche',esc(c.nom),`<div class="grande${neuf?' neuf':''}"><span class="plaque">${svg(c.d)}<canvas></canvas>${troupeau(part(c))}</span></div>
   <p class="lede">${!d?'La dernière fois':a>1?'Il y a':"C'était"}</p><h2 class="trace">${TRACE}${d?dit(a):'Jamais noté'}</h2>
-  ${d?`<p class="doux">${long(d)}</p>`:''}
+  ${d?`<p class="doux">${long(d)}${c.g?', '+esc(parQui(qui)):''}</p>`:''}${c.g?`<p class="doux">Partagé avec ${esc(groupe(c.g)?.nom||'')}</p>`:''}
+  ${autre?`<button class="gros merci" id="merci" ${dit1?'disabled':''}>${dit1?'Merci envoyé':`Dire merci à ${esc(nomDe(qui))}`}</button>`:''}
   ${fil}
+  ${r&&(pushPossible()||IOS)?`<div class="bloc">${interrupteur('rapc','Me le rappeler',S.rap?`Vers ${heure(S.min).replace(':',' h ')}, le jour où ça dépasse le rythme.`:"Une notification, le jour où ça dépasse le rythme.",rappelable(c))}</div>`:''}
   ${k?`<div class="carnet-z"><a class="carnet" href="../carnet/${encodeURIComponent(k.slug)}/" target="_blank" rel="noopener"><small>Le Carnet</small><b>${esc(k.titre)}</b><span>${esc(k.lecture)} de lecture</span></a><button class="carnet-x" id="plusdecarnet" aria-label="Ne plus proposer d'articles">×</button></div>`:''}
-  ${c.f.length?`<div class="bloc"><h3>Toutes les fois</h3>${[...c.f].reverse().slice(0,12).map((z,i,t)=>`<button class="ligne" data-s="${z}"><span>${court(z)}</span><small>${t[i+1]?`${duree(ecart(t[i+1],z))} après`:'première fois'}</small></button>`).join('')}</div>`:''}`,
+  ${c.f.length?`<div class="bloc"><h3>Toutes les fois</h3>${[...c.f].reverse().slice(0,12).map((z,i,t)=>`<button class="ligne" data-s="${z}"><span>${court(z)}</span><small>${c.g?esc(nomDe(c.q[z]))+', ':''}${t[i+1]?`${duree(ecart(t[i+1],z))} après`:'première fois'}</small></button>`).join('')}</div>`:''}`,
   `<button class="gros" id="fait">C'est fait</button><button class="clair" id="autre">C'était un autre jour</button>`,`<button class="rond" id="modif" aria-label="Modifier"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19 4 20Z"/></svg></button>`);
   voiler($('.grande canvas'),part(c),graine(id));essuyable($('.grande'),id,()=>noter(id,moins(0)));
+  if($('#merci'))$('#merci').onclick=()=>{(c.m[d]??=[]).push(S.u);garder();const m=$('#merci');eclats(m,12);sonFait();m.textContent='Merci envoyé';m.disabled=true;message(`${nomDe(qui)} verra ton merci`)};
+  if($('#rapc'))$('#rapc').onclick=async()=>{const b=$('#rapc'),oui=!rappelable(c);b.disabled=true;if(oui){S.nr=S.nr.filter(i=>i!==id);if(!S.rap&&!await activerRappels()){if(ficheId===id)fiche(id);return}message(`${c.nom} : je te le rappellerai`)}else S.nr.push(id);garder();if(ficheId===id)fiche(id)};
   $('#fait').onclick=()=>noter(id,moins(0));$('#autre').onclick=()=>choisirJour(id);$('#modif').onclick=()=>forme(c);
   if($('#plusdecarnet'))$('#plusdecarnet').onclick=()=>{S.carnet=false;garder();fiche(id);message('Plus d\'articles proposés',[['Annuler',()=>{S.carnet=true;garder();if(ficheId)fiche(ficheId)}]])};
-  $$('.ligne',s).forEach(b=>b.onclick=()=>{const z=b.dataset.s;feuille(`<h2>${long(z)}</h2><button class="clair" id="oter">Supprimer cette date</button><button class="gros" id="non">Fermer</button>`);$('#non').onclick=fermer;
-   $('#oter').onclick=()=>{const av=[...c.f];c.f=c.f.filter(y=>y!==z);garder();fermer();rafraichir(id);message('Date supprimée',[['Annuler',()=>{c.f=av;garder();rafraichir(id)}]])}})}
+  $$('.ligne',s).forEach(b=>b.onclick=()=>{const z=b.dataset.s;feuille(`<h2>${long(z)}</h2>${aPlusieurs(c)?`<button class="clair" id="quic">C'était ${esc(nomDe(c.q[z]).toLowerCase()==='toi'?'toi':nomDe(c.q[z]))}. Changer</button>`:''}<button class="clair" id="oter">Supprimer cette date</button><button class="gros" id="non">Fermer</button>`);$('#non').onclick=fermer;if($('#quic'))$('#quic').onclick=()=>choisirQui(id,z);
+   $('#oter').onclick=()=>{const av=JSON.stringify(S);c.f=c.f.filter(y=>y!==z);delete c.q[z];delete c.m[z];garder();fermer();rafraichir(id);message('Date supprimée',[['Annuler',annulable(av)]])}})}
 
 /* ---------- Recherche et voix ---------- */
 const plat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -236,7 +261,7 @@ const NB={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,dix:10};
 function comprendre(t){const q=plat(t),m=q.split(' ').filter(z=>z.length>2&&!VIDES.has(z)),sc=S.c.map(c=>{const n=plat(c.nom).split(' ').filter(z=>!VIDES.has(z)),y=(SYN[c.d]||'').split(' ');let s=0;m.forEach(z=>{const p=z.slice(0,Math.max(3,Math.min(5,z.length-1)));if(n.some(k=>k.startsWith(p)))s+=3;else if(y.some(k=>k&&k.startsWith(p)))s+=1.500});return{c,s}}).filter(z=>z.s).sort((a,b)=>b.s-a.s);
   let j=null;const n=q.match(/il y a (\d+|[a-z]+) (jour|semaine|mois)/);if(/avant hier/.test(q))j=2;else if(/\bhier\b/.test(q))j=1;else if(n){const v=+n[1]||NB[n[1]];if(v)j=v*(n[2]==='jour'?1:n[2]==='semaine'?7:30)}else{const i=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'].findIndex(z=>q.includes(z));if(i>=0)j=(new Date().getDay()-i+7)%7||7}
   return{r:sc.filter(z=>z.s>=sc[0].s*.6).map(z=>z.c),fait:/\b(j ai|on a|je viens|est fait|nous avons)\b/.test(q)&&!/quand/.test(q),j:j??0,date:/\b(date|datent|retard|traine|urgent|a faire)\b/.test(q)}}
-function chercher(voix){const n=S.c[0].nom,ex=[`${n}, c'était quand ?`,`${(S.c[1]||S.c[0]).nom}, c'est fait`,"Qu'est-ce qui date ?"];
+function chercher(voix){if(!S.c.length)return;const n=S.c[0].nom,ex=[`${n}, c'était quand ?`,`${(S.c[1]||S.c[0]).nom}, c'est fait`,"Qu'est-ce qui date ?"];
   glisser('#p-cherche','Demande-moi',`<div class="cherche">${LOUPE}<input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Ta question" placeholder="Les draps, le coiffeur…">${RECO?`<button class="micro" id="m2" aria-label="Parler">${MICRO}</button>`:''}</div><div id="rep"></div>`);
   const q=$('#q'),vide=()=>{$('#rep').innerHTML=`<p class="lab">Tu peux dire ou écrire</p><div class="puces">${ex.map(e=>`<button>${esc(e)}</button>`).join('')}</div>`;$$('#rep button').forEach(b=>b.onclick=()=>{q.value=b.textContent;repondre(q.value)})};vide();q.oninput=()=>q.value.trim()?repondre(q.value):vide();if($('#m2'))$('#m2').onclick=ecouter;if(!voix)setTimeout(()=>q.focus({preventScroll:true}),360)}
 function repondre(t,parle){const o=comprendre(t),z=$('#rep'),ligne=c=>`<button class="passe" data-i="${esc(c.id)}"><span class="plaque">${svg(c.d)}</span><span><b>${esc(c.nom)}</b><small>${c.f.length?(z=>z[0].toUpperCase()+z.slice(1))(phrase(age(der(c)))):'Jamais noté'}</small></span></button>`;let dire='';
@@ -270,24 +295,29 @@ function installer(){
   if(invite){invite.prompt();invite.userChoice.finally(()=>{invite=null;if(ouverte($('#p-compte')))reglages()});return}
   feuille(`<h2>Installer l'appli</h2><p style="margin:0 0 16px">${IOS?"Dans Safari, touche le bouton Partager, puis « Sur l'écran d'accueil ».":"Ouvre le menu du navigateur (⋮), puis « Installer l'application » ou « Ajouter à l'écran d'accueil »."}</p><button class="gros" id="non">D'accord</button>`);$('#non').onclick=fermer}
 function reglages(){
-  const p=glisser('#p-compte','Réglages',`${installee()?'':`<div class="bloc"><h3>Installer l'appli</h3><p>Elle s'ouvre depuis ton écran d'accueil et marche sans réseau.</p><button class="gros" id="inst" style="margin-top:12px">Installer</button></div>`}
+  const p=glisser('#p-compte','Réglages',`${COMPTE()}${RAPPELS()}${installee()?'':`<div class="bloc"><h3>Installer l'appli</h3><p>Elle s'ouvre depuis ton écran d'accueil et marche sans réseau.</p><button class="gros" id="inst" style="margin-top:12px">Installer</button></div>`}
   <div class="bloc">${interrupteur('son','Sons doux','Une note plus haute à chaque chose faite.',S.son)}${interrupteur('art','Articles du Carnet',"Un conseil de lecture sur la fiche, quand il y en a un.",S.carnet!==false)}<p class="lab" style="margin:14px 0 8px;color:var(--encre)">Thème</p><div class="puces">${[['','Auto'],['light','Clair'],['dark','Sombre']].map(([k,v])=>`<button data-t="${k}" aria-pressed="${S.teinte===k}">${v}</button>`).join('')}</div></div>
-  <div class="bloc"><h3>Tes données</h3><p>Tout reste sur cet appareil, sans compte. Garde un fichier de sauvegarde si tu changes de téléphone.</p><button class="gros" id="sauver" style="margin-top:12px" ${S.c.length?'':'disabled'}>Enregistrer une sauvegarde</button><button class="clair" id="relire">Reprendre une sauvegarde</button></div>
-  <div class="bloc" style="padding-block:6px"><a class="lien" href="confidentialite.html">Confidentialité</a><a class="lien" href="https://tiroirdeshabitudes.com/">Les autres applis du Tiroir</a><a class="lien" href="mailto:contact@tiroirdeshabitudes.com">Écrire au Tiroir</a></div><p class="note">Version ${VERSION}</p>`);
-  if($('#inst'))$('#inst').onclick=installer;
+  <div class="bloc"><h3>Tes données</h3><p>${compteSB?'Ta liste est sur cet appareil et dans ton compte. La sauvegarde ne contient que tes choses perso.':'Sans compte, tout reste sur cet appareil. Garde un fichier de sauvegarde si tu changes de téléphone.'}</p><button class="gros" id="sauver" style="margin-top:12px" ${S.c.some(c=>!c.g)?'':'disabled'}>Enregistrer une sauvegarde</button><button class="clair" id="relire">Reprendre une sauvegarde</button></div>
+  <div class="bloc" style="padding-block:6px"><a class="lien" href="confidentialite.html">Confidentialité</a><a class="lien" href="https://tiroirdeshabitudes.com/">Les autres applis du Tiroir</a><a class="lien" href="mailto:contact@tiroirdeshabitudes.com">Écrire au Tiroir</a></div>${COMPTE_BAS()}<p class="note">Version ${VERSION}</p>`);
+  brancherCompte(p);brancherRappels();if($('#inst'))$('#inst').onclick=installer;
   $('#son').onclick=()=>{S.son=!S.son;garder();$('#son').setAttribute('aria-checked',S.son);if(S.son)sonFait()};
   $('#art').onclick=()=>{S.carnet=S.carnet===false;garder();$('#art').setAttribute('aria-checked',S.carnet)};
   $$('[data-t]',p).forEach(b=>b.onclick=()=>{S.teinte=b.dataset.t;garder();teinte();reglages()});
   $('#sauver').onclick=sauver;$('#relire').onclick=restaurer}
 async function sauver(){
-  const nom=`cetait-quand-${moins(0)}.json`,f=new File([JSON.stringify({appli:'cetait-quand',le:moins(0),...S},null,1)],nom,{type:'application/json'});
+  const nom=`cetait-quand-${moins(0)}.json`,f=new File([JSON.stringify({appli:'cetait-quand',le:moins(0),v:2,vu:S.vu,son:S.son,teinte:S.teinte,carnet:S.carnet,but:S.but,b:S.b.filter(b=>!b.g),c:S.c.filter(c=>!c.g)},null,1)],nom,{type:'application/json'});
   if(IOS&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=nom;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);message(`Sauvegarde téléchargée : ${nom}`)}
 function restaurer(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{let n=null;try{const o=JSON.parse(await i.files[0].text());if(o?.appli==='cetait-quand')n=propre(o)}catch{}
   if(!n){message("Ce fichier n'est pas une sauvegarde de C'était quand ?");return}
-  const av=JSON.stringify(S),mettre=()=>{S=n;garder();teinte();retourTout();page('accueil');message(`Sauvegarde reprise : ${S.c.length} chose${S.c.length>1?'s':''}`,[['Annuler',()=>{S=JSON.parse(av);garder();teinte();tout()}]])};
-  if(!S.c.length)return mettre();
-  feuille(`<h2>Remplacer ta liste ?</h2><p style="margin:0 0 16px">La sauvegarde contient ${n.c.length} chose${n.c.length>1?'s':''}. Elle prendra la place de ce qui est sur cet appareil.</p><button class="gros" id="okr">Remplacer</button><button class="clair" id="non">Garder ma liste</button>`);$('#non').onclick=fermer;$('#okr').onclick=()=>{fermer();mettre()}};i.click()}
+  const perso=S.c.filter(c=>!c.g),mettre=()=>{const av=JSON.stringify(S),ids=new Map;
+    // Ce qui n'est plus dans la liste revient sous un nouveau numéro : l'ancien peut servir ailleurs (un groupe, un autre compte)
+    n.c.forEach(c=>{if(!perso.some(p=>p.id===c.id)){const i=crypto.randomUUID();ids.set(c.id,i);c.id=i}});
+    n.b.forEach(b=>{const[i,j]=b.i.split(':');if(ids.has(i))b.i=ids.get(i)+':'+j;else if(!S.b.some(x=>x.i===b.i&&!x.g))b.i='v1:'+crypto.randomUUID();b.q=S.u});
+    Object.assign(S,{vu:n.vu,son:n.son,teinte:n.teinte,carnet:n.carnet,but:n.but,c:[...S.c.filter(c=>c.g),...n.c],b:[...S.b.filter(b=>b.g),...n.b]});
+    garder();teinte();retourTout();filtre='tout';page('accueil');message(`Sauvegarde reprise : ${n.c.length} chose${n.c.length>1?'s':''}`,[['Annuler',annulable(av)]])};
+  if(!perso.length)return mettre();
+  feuille(`<h2>Remplacer ta liste ?</h2><p style="margin:0 0 16px">La sauvegarde contient ${n.c.length} chose${n.c.length>1?'s':''}. Elle prendra la place de tes choses perso${S.g.length?', sans toucher à celles de tes groupes':''}.</p><button class="gros" id="okr">Remplacer</button><button class="clair" id="non">Garder ma liste</button>`);$('#non').onclick=fermer;$('#okr').onclick=()=>{fermer();mettre()}};i.click()}
 /* Demande au navigateur de ne pas effacer les dates pour faire de la place */
 let demande=false;const garderAuChaud=()=>{if(demande)return;demande=true;navigator.storage?.persist?.().catch(()=>{})};
 function nommer(t,l,ph,b,ok,v=''){feuille(`<h2>${t}</h2><label for="champ" style="margin-top:0">${l}</label><input class="ch" type="text" id="champ" maxlength="28" autocomplete="off" placeholder="${ph}" value="${esc(v)}"><button class="gros" id="okn" style="margin-top:14px">${b}</button>`);const i=$('#champ');setTimeout(()=>i.focus({preventScroll:true}),200);const go=()=>{const n=i.value.trim();if(!n)return i.focus();fermer();ok(n)};$('#okn').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}}
@@ -295,12 +325,16 @@ function nommer(t,l,ph,b,ok,v=''){feuille(`<h2>${t}</h2><label for="champ" style
 /* ---------- Bocal ---------- */
 let boucle=0;
 const MINI=n=>{const t=['--p0','--p1','--p2','--p3','--p4','--p5'];return `<svg viewBox="0 0 46 58" aria-hidden="true"><path d="M10 8C4 12 3 17 3 22V48A8 8 0 0 0 11 56H35A8 8 0 0 0 43 48V22C43 17 42 12 36 8Z" fill="rgba(255,255,255,.45)" stroke="currentColor" stroke-width="2.500"/>${Array.from({length:n},(_,i)=>`<circle cx="${11+(i%3)*12}" cy="${49-Math.floor(i/3)*11}" r="5.500" fill="var(${t[i%6]})"/>`).join('')}<rect x="8" y="2" width="30" height="8" rx="3" fill="currentColor"/></svg>`};
+let leBocal='';
 function bocal(){
-  const b=S.b,et=S.et,reste=PLEIN-b.length,p=$('#p-bocal');
-  p.innerHTML=`<div class="haut"><p class="avant" style="margin-top:8px">Bocal plein, je m'offre</p><h2 class="trace">${TRACE}${esc(S.but||'Une surprise')}</h2><p style="margin:10px 0 0;color:var(--hautg)">Encore ${reste} chose${reste>1?'s':''} à faire. <button id="chbut" style="text-decoration:underline;font-weight:700;min-height:44px;color:var(--hautx)">${S.but?'Changer':'Choisir'} la récompense</button></p></div>
+  if(leBocal&&!groupe(leBocal))leBocal='';
+  const gr=groupe(leBocal),o=gr||S,l=auBocal(leBocal),b=l.map(x=>x.k),et=pleins(S.b,leBocal),reste=PLEIN-b.length,p=$('#p-bocal');
+  p.innerHTML=`<div class="haut">${FILTRES(espaces(),leBocal)}<p class="avant" style="margin-top:8px">Bocal plein, ${gr?"on s'offre":"je m'offre"}</p><h2 class="trace">${TRACE}${esc(o.but||'Une surprise')}</h2><p style="margin:10px 0 0;color:var(--hautg)">Encore ${reste} chose${reste>1?'s':''} à faire. <button id="chbut" style="text-decoration:underline;font-weight:700;min-height:44px;color:var(--hautx)">${o.but?'Changer':'Choisir'} la récompense</button></p></div>
   <canvas id="jarre" role="img" aria-label="Bocal : ${b.length} sur ${PLEIN}"></canvas><p style="text-align:center;margin:0;font-weight:700">${b.length} sur ${PLEIN}</p><p class="doux" style="text-align:center;margin:2px 0 0">${b.length?'Secoue-le du doigt.':'Chaque chose faite ajoute une bulle.'}</p>
+  ${gr&&gr.m.length>1&&b.length?`<div class="bloc"><h3>Qui l'a rempli</h3>${gr.m.map(m=>[m,l.filter(x=>x.q===m.id).length]).sort((a,b)=>b[1]-a[1]).map(([m,n])=>`<div class="ligne">${pastille(m.id)}<span style="flex:1">${m.id===S.u?'Toi':esc(m.nom||"Quelqu'un")}</span><small>${n} bulle${n>1?'s':''}</small></div>`).join('')}</div>`:''}
   <p class="lab">L'étagère${et>6?` : ${et} bocaux pleins`:''}</p><div class="etag">${et?MINI(9).repeat(Math.min(et,6)):'<span class="doux" style="padding-bottom:14px">Le premier bocal plein viendra ici.</span>'}</div>`;
-  $('#chbut').onclick=()=>nommer('La récompense','Quand le bocal est plein, je m\'offre','Un resto, une soirée jeux…','Choisir',n=>{S.but=n;garder();bocal()},S.but);jarre(b)}
+  $$('.filtres button',p).forEach(b=>b.onclick=()=>{leBocal=b.dataset.f;bocal()});
+  $('#chbut').onclick=()=>nommer('La récompense',`Quand le bocal est plein, ${gr?"on s'offre":"je m'offre"}`,'Un resto, une soirée jeux…','Choisir',n=>{(groupe(leBocal)||S).but=n;garder();bocal()},o.but);jarre(b)}
 function jarre(b){const cv=$('#jarre'),w=cv.clientWidth,h=cv.clientHeight,k=Math.min(2,devicePixelRatio||1);if(!w)return;cv.width=w*k;cv.height=h*k;const x=cv.getContext('2d');x.scale(k,k);const n=++boucle,L=Math.min(250,w-40),g=(w-L)/2,d=g+L,ht=34,f=h-14,r=L*.092,enc=getComputedStyle(H).getPropertyValue('--encre'),cs=[0,1,2,3,4,5].map(coul);
   const B=b.map((o,i)=>{const X=g+r+((i*61)%97)/97*(L-2*r),Y=calme?f-r-Math.floor(i/5)*r*1.8:-r-i*26;return{x:X,y:Y,px:X,py:Y,a:i,c:cs[o%6]}});let t0=0,doigt=null;
   const trace=()=>{x.beginPath();x.moveTo(g+30,ht);x.bezierCurveTo(g+4,ht+16,g,ht+34,g,ht+58);x.lineTo(g,f-34);x.quadraticCurveTo(g,f,g+34,f);x.lineTo(d-34,f);x.quadraticCurveTo(d,f,d,f-34);x.lineTo(d,ht+58);x.bezierCurveTo(d,ht+34,d-4,ht+16,d-30,ht);x.closePath()};
@@ -317,28 +351,29 @@ $('#plus').onclick=()=>{$('#toast').classList.remove('la');const l=idees();
   $('#p-idees #libre').onclick=()=>forme(null,['','etoile',0]);brancher(p)};
 let F=null;
 function forme(c,m){
-  F=c?{id:c.id,nom:c.nom,d:c.d,env:c.env||0,sais:[...(c.sais||[])]}:{nom:m[0],d:m[1],env:m[2]||0,sais:[...(m[3]||[])],q:'0'};
+  F=c?{id:c.id,nom:c.nom,d:c.d,env:c.env||0,sais:[...(c.sais||[])],g:c.g}:{nom:m[0],d:m[1],env:m[2]||0,sais:[...(m[3]||[])],q:'0',g:filtre!=='tout'&&groupe(filtre)?filtre:''};
   const laFois=`<p class="lab">La dernière fois</p><div class="puces">${[...JOURS,['Je ne sais plus','']].map(j=>`<button data-q="${j[1]}" aria-pressed="${String(j[1])===F.q}">${j[0]}</button>`).join('')}</div><label for="qd">Ou un jour précis</label><input class="ch" type="date" id="qd" max="${moins(0)}">`,
     choix=RYTHMES.some(x=>x[1]===F.env)?RYTHMES:[...RYTHMES,[duree(F.env),F.env]];
   const p=glisser('#p-forme',F.id?'Modifier':'Nouvelle chose',`<label for="nom">Son nom</label><input class="ch" type="text" id="nom" maxlength="32" autocomplete="off" placeholder="Changer la litière" value="${esc(F.nom)}">
+  ${S.g.length?`<p class="lab">Pour qui</p><div class="puces">${espaces().map(([k,n])=>`<button data-g="${esc(k)}" aria-pressed="${k===F.g}">${k?esc(n):'Moi'}</button>`).join('')}</div>${c?.g?'<p class="doux">Si tu changes, les autres membres ne la verront plus.</p>':''}`:''}
   <p class="lab">Son dessin</p><div class="dessins">${cles.map(k=>`<button data-d="${k}" aria-label="Dessin ${k}" aria-pressed="${k===F.d}"><span class="plaque">${svg(k)}</span></button>`).join('')}</div>
   ${F.id?'':laFois}
   <p class="lab">Environ tous les combien ?</p>${c&&appris(c)?`<p class="doux" style="margin:0">J'ai appris ton rythme : tous les ${duree(rythme(c))}.</p>`:`<div class="puces">${choix.map(x=>`<button data-e="${x[1]}" aria-pressed="${x[1]===F.env}">${x[0]}</button>`).join('')}</div><p class="doux">Juste pour commencer : après trois fois, l'appli suit tes vraies dates.</p>`}
   <p class="lab">En quelle saison</p><div class="puces"><button data-s="t" aria-pressed="${!F.sais.length}">Toute l'année</button>${SAIS.map((v,i)=>`<button data-s="${i}" aria-pressed="${F.sais.includes(i)}">${v}</button>`).join('')}</div>
-  ${F.id?'<button class="clair" id="suppr" style="margin-top:22px">Supprimer de la liste</button>':''}`,`<button class="gros" id="valider" ${F.nom.trim()?'':'disabled'}>${F.id?'Enregistrer':'Ajouter'}</button>`);
+  ${F.id?`<button class="clair" id="suppr" style="margin-top:22px">${c.g?'Supprimer pour tout le groupe':'Supprimer de la liste'}</button>`:''}`,`<button class="gros" id="valider" ${F.nom.trim()?'':'disabled'}>${F.id?'Enregistrer':'Ajouter'}</button>`);
   const un=(s,cl,f)=>$$(s,p).forEach(b=>b.onclick=()=>{$$(s,p).forEach(z=>z.setAttribute('aria-pressed',z===b));f(b.dataset[cl])});
-  un('[data-d]','d',v=>F.d=v);un('[data-e]','e',v=>F.env=+v);un('[data-q]','q',v=>{F.q=v;F.date='';$('#qd').value=''});
+  un('[data-d]','d',v=>F.d=v);un('[data-g]','g',v=>F.g=v);un('[data-e]','e',v=>F.env=+v);un('[data-q]','q',v=>{F.q=v;F.date='';$('#qd').value=''});
   $$('[data-s]',p).forEach(b=>b.onclick=()=>{const v=b.dataset.s;if(v==='t')F.sais=[];else{const i=+v;F.sais=F.sais.includes(i)?F.sais.filter(z=>z!==i):[...F.sais,i];if(F.sais.length===4)F.sais=[]}$$('[data-s]',p).forEach(z=>z.setAttribute('aria-pressed',z.dataset.s==='t'?!F.sais.length:F.sais.includes(+z.dataset.s)))});
   $('#nom').oninput=e=>{F.nom=e.target.value;$('#valider').disabled=!F.nom.trim()};
   if(!F.id)$('#qd').onchange=e=>{F.date=e.target.value;if(F.date)$$('[data-q]',p).forEach(z=>z.setAttribute('aria-pressed',false))};
-  else $('#suppr').onclick=()=>{const av=JSON.stringify(S),n=F.nom;S.c=S.c.filter(z=>z.id!==F.id);garder();retourTout();tout();message(`${n} : supprimé`,[['Annuler',()=>{S=JSON.parse(av);garder();tout()}]])};
+  else $('#suppr').onclick=()=>{const av=JSON.stringify(S),n=F.nom;S.c=S.c.filter(z=>z.id!==F.id);garder();retourTout();tout();message(`${n} : supprimé`,[['Annuler',annulable(av)]])};
   $('.dessins').scrollLeft=Math.max(0,p.querySelector('[data-d][aria-pressed=true]').offsetLeft-130);
-  $('#valider').onclick=()=>{const f=F,nom=f.nom.trim();if(!nom)return;if(f.id){Object.assign(trouve(f.id),{nom,d:f.d,env:f.env,sais:f.sais});garder();retour('#p-forme');tout();return}
-   const date=f.date&&f.date<=moins(0)?f.date:f.q===''||f.q==null?null:moins(+f.q);S.c.push({id:'c'+Date.now(),nom,d:f.d,env:f.env,sais:f.sais,f:date?[date]:[]});garder();garderAuChaud();retourTout();page('accueil');message(`${nom} : ajouté`)}}
+  $('#valider').onclick=()=>{const f=F,nom=f.nom.trim();if(!nom)return;const g=groupe(f.g)?f.g:'';if(f.id){const x=trouve(f.id);if(!x){retourTout();return message(`${nom} n'est plus dans la liste`)}if(!g)x.q={},x.m={};else if(!x.g)x.f.forEach(j=>x.q[j]=S.u);Object.assign(x,{nom,d:f.d,env:f.env,sais:f.sais,g});garder();retour('#p-forme');tout();return}
+   const date=f.date&&f.date<=moins(0)?f.date:f.q===''||f.q==null?null:moins(+f.q);S.c.push({id:crypto.randomUUID(),g,nom,d:f.d,env:f.env,sais:f.sais,f:date?[date]:[],q:g&&date?{[date]:S.u}:{},m:{}});if(filtre!=='tout')filtre=g;garder();garderAuChaud();retourTout();page('accueil');message(`${nom} : ajouté`)}}
 
 /* ---------- Journal ---------- */
 function journal(){const v=S.c,t=v.flatMap(c=>c.f.map(s=>({c,s}))).sort((a,b)=>a.s<b.s?1:-1).slice(0,40),m=v.flatMap(c=>c.f).filter(s=>age(s)<30).length;let av='';
-  $('#p-journal').innerHTML=`<div class="haut"><p class="avant" style="margin-top:8px">Ces 30 derniers jours</p><h2 class="trace" style="font-size:min(var(--t1),5.600vw,23px)">${TRACE}${coups(m)}</h2></div>`+t.map(({c,s})=>{const n=age(s),g=n<2?dit(n):n<7?'Cette semaine':fr(s,{month:'long',year:'numeric'}),h=g!==av?`<h3 class="jour">${g[0].toUpperCase()+g.slice(1)}</h3>`:'';av=g;return h+`<button class="passe" data-id="${esc(c.id)}"><span class="plaque">${svg(c.d)}</span><span><b>${esc(c.nom)}</b><small>${long(s)}</small></span></button>`}).join('')+(t.length?'':'<p class="doux">Tout ce que tu noteras apparaîtra ici.</p>');
+  $('#p-journal').innerHTML=`<div class="haut"><p class="avant" style="margin-top:8px">Ces 30 derniers jours</p><h2 class="trace" style="font-size:min(var(--t1),5.600vw,23px)">${TRACE}${coups(m)}</h2></div>`+t.map(({c,s})=>{const n=age(s),g=n<2?dit(n):n<7?'Cette semaine':fr(s,{month:'long',year:'numeric'}),h=g!==av?`<h3 class="jour">${g[0].toUpperCase()+g.slice(1)}</h3>`:'';av=g;return h+`<button class="passe" data-id="${esc(c.id)}"><span class="plaque">${svg(c.d)}</span><span><b>${esc(c.nom)}</b><small>${long(s)}${c.g?', '+esc(parQui(c.q[s])):''}</small></span></button>`}).join('')+(t.length?'':'<p class="doux">Tout ce que tu noteras apparaîtra ici.</p>');
   $$('.passe',$('#p-journal')).forEach(b=>b.onclick=()=>fiche(b.dataset.id))}
 function page(n){onglet=n;['accueil','bocal','journal'].forEach(k=>$('#p-'+k).hidden=k!==n);$$('.menu nav button').forEach(b=>b.dataset.p===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#toast').classList.remove('la');if(n==='journal')journal();else if(n==='bocal')bocal();else{trier();accueil()}}
 $$('.menu nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
@@ -361,7 +396,10 @@ function montrer(){const v=$('.vign');if(!v||S.vu)return;const ep=document.creat
 /* ---------- Départ ---------- */
 const params=new URLSearchParams(location.search),veutInstaller=params.has('installer');
 if(veutInstaller)history.replaceState(null,'',location.pathname);
+if(S.c.length||S.b.length)garder(false);// une liste de la 1.0 est réécrite au nouveau format
 teinte();page('accueil');pret=true;intro();lireCarnet();
+if(trouve(params.get('chose')))fiche(params.get('chose'));// ouverte depuis un rappel
+demarrerCompte();
 let largeur=innerWidth,jourVu=moins(0);
 addEventListener('resize',()=>{if(innerWidth!==largeur){largeur=innerWidth;if(!F)tout()}});
 /* Appli restée ouverte : les jours ont passé, la poussière aussi */
@@ -378,6 +416,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventLis
   const dire=()=>{if($('.maj'))return;const b=document.createElement('div');b.className='maj';b.setAttribute('role','status');b.innerHTML='<span>Nouvelle version prête</span><button>Mettre à jour</button>';b.querySelector('button').onclick=()=>reg.waiting?reg.waiting.postMessage('SKIP_WAITING'):location.reload();$('#tel').append(b)};
   if(reg.waiting&&navigator.serviceWorker.controller)dire();
   reg.addEventListener('updatefound',()=>{const w=reg.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)dire()})});
+  navigator.serviceWorker.addEventListener('message',e=>{const id=e.data?.fiche;if(id&&trouve(id)&&!F){page('accueil');fiche(id)}});
   let premiere=!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(premiere){premiere=false;return}location.reload()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}catch{}});
