@@ -654,31 +654,7 @@ ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]]
 {"slug":"coherence-cardiaque-5-minutes","appli":"respiration","lecture":"4 min",
  "titre":"La cohérence cardiaque en 5 minutes",
  "resume":"Cinq secondes pour inspirer, cinq secondes pour expirer : comment s’y prendre, à quel moment, et ce que l’on sait vraiment de ses effets.",
- "corps":"""
-<p>Derrière ce nom savant, il y a un geste très simple : ralentir sa respiration jusqu’à six souffles par minute, pendant cinq minutes. Le cœur accélère un peu quand on inspire et ralentit quand on expire. En respirant lentement et régulièrement, on accorde les deux rythmes.</p>
-<h2>Comment faire</h2>
-<ol>
-<li>Asseyez-vous, le dos droit, les pieds au sol. Desserrez la mâchoire et les épaules.</li>
-<li>Inspirez pendant 5 secondes, en laissant le ventre se gonfler.</li>
-<li>Expirez pendant 5 secondes, sans pousser, comme si l’air s’en allait seul.</li>
-<li>Recommencez pendant 5 minutes, soit une trentaine de souffles.</li>
-</ol>
-<p>Si vous perdez le fil, reprenez au souffle suivant. Il n’y a rien à rattraper.</p>
-<h2>Yeux ouverts ou yeux fermés ?</h2>
-<p>Les deux marchent. Les yeux ouverts, suivre un mouvement lent aide à tenir le rythme. Les yeux fermés, un son qui monte et qui descend évite de compter. Essayez les deux et gardez ce qui vous demande le moins d’effort.</p>
-<h2>À quel moment ?</h2>
-<p>On conseille souvent trois fois par jour : au lever, avant un repas et en fin d’après-midi. C’est un repère, pas une obligation. Une seule fois, au moment où vous en avez besoin, est déjà une bonne façon de commencer : avant un rendez-vous, en rentrant du travail, ou dans une voiture garée.</p>
-<h2>Ce que l’on sait, et ce que l’on ne sait pas</h2>
-<p>Des études suggèrent un effet favorable sur le stress et l’anxiété. Mais beaucoup portent sur peu de personnes ou n’ont pas de groupe de comparaison, et l’effet ressemble à celui d’autres exercices de respiration lente. Autrement dit : cela peut faire du bien et ne coûte que cinq minutes, mais ce n’est pas un traitement.</p>
-<h2>Les erreurs courantes</h2>
-<ul>
-<li><b>Prendre de trop grandes inspirations</b> : la tête tourne. Respirez lentement, pas énormément.</li>
-<li><b>Forcer sur les 5 secondes</b> : commencez à 4 si c’est long, le confort passe d’abord.</li>
-<li><b>Attendre un effet immédiat</b> : certains jours, il ne se passe rien de spécial.</li>
-</ul>
-<p class="petit">Arrêtez-vous en cas de vertige ou de gêne, et ne faites pas l’exercice en conduisant. Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de maladie du cœur ou des poumons.</p>
-<p class="petit">Sources : <a href="https://www.larevuedupraticien.fr/exercice/coherence-cardiaque-quels-benefices-prouves">La Revue du Praticien</a>, « Cohérence cardiaque : quels bénéfices prouvés ? » ; <a href="https://www.ulaval.ca/mon-equilibre-ul/mes-habitudes-de-vie/coherence-cardiaque">Université Laval</a>, « Cohérence cardiaque ».</p>
-""",
+ "format":"coherence-cardiaque-5-minutes.html","polices":"Young+Serif&family=Mulish:wght@400;700",
  "cta":"Choisissez la mer, la prairie ou le feu de bois : le lieu respire au rythme de 5 secondes, et vous le suivez les yeux ouverts ou fermés."},
 {"slug":"frequence-laver-draps","appli":"cetait-quand","date":"2026-12-28","lecture":"3 min",
  "titre":"Tous les combien laver ses draps, ses serviettes et sa couette ?",
@@ -693,55 +669,12 @@ ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]]
 {"slug":"nettoyer-filtre-hotte","appli":"cetait-quand","date":"2026-12-28","lecture":"3 min",
  "titre":"Tous les combien nettoyer le filtre de sa hotte ?",
  "resume":"Une fois par mois pour un filtre en métal, un remplacement pour le charbon : comment reconnaître le vôtre et le nettoyer sans y passer la matinée.",
- "corps":"""
-<p>Si vous cuisinez régulièrement, un filtre en métal se nettoie environ une fois par mois : c’est le rythme conseillé par le fabricant Bosch. Un filtre encrassé aspire moins bien, et la graisse finit sur les meubles.</p>
-<h2>Quel filtre avez-vous ?</h2>
-<table><thead><tr><th>Filtre</th><th>Que faire</th></tr></thead><tbody>
-<tr><td>Métal (graisses)</td><td>Le nettoyer tous les mois</td></tr>
-<tr><td>Charbon (odeurs)</td><td>Le remplacer, tous les 6 mois environ</td></tr>
-</tbody></table>
-<p>Le filtre à charbon n’existe que sur les hottes à recyclage, celles qui rejettent l’air dans la cuisine. Un modèle classique ne se lave pas. Certains durent plus longtemps : la notice de votre hotte a le dernier mot.</p>
-<h2>Nettoyer un filtre en métal</h2>
-<ol>
-<li>Éteignez la hotte et la plaque, attendez que tout soit froid, puis décrochez le filtre.</li>
-<li>Laissez agir un dégraissant 15 à 20 minutes.</li>
-<li>Passez-le au lave-vaisselle, sans la vaisselle, si la notice l’autorise. Sinon, brossez-le à l’eau chaude avec du liquide vaisselle.</li>
-<li>Rincez, laissez sécher complètement, puis remettez-le.</li>
-</ol>
-<h2>Le test de la feuille</h2>
-<p>Hotte en marche, approchez une feuille d’essuie-tout du filtre, plaque éteinte. Si elle reste collée, l’air passe bien. Si elle tombe, il est temps de nettoyer.</p>
-<p class="petit">Source : <a href="https://www.bosch-home.fr/nos-astuces/nos-conseils/hottes/entretien-filtres">Bosch</a>, « Entretien des filtres ». Les durées varient selon les marques et les modèles.</p>
-""",
+ "format":"nettoyer-filtre-hotte.html","polices":"Caprasimo&family=Hanken+Grotesk:wght@400;700&family=Gaegu:wght@700",
  "cta":"Le filtre de la hotte est typiquement la chose dont on ne sait plus quand on l’a faite. Notez-la une fois, l’appli s’en souvient."},
 {"slug":"papiers-importants-combien-de-temps","appli":"rangement","date":"2026-12-28","lecture":"4 min",
  "titre":"Papiers importants : combien de temps les garder, et où les ranger",
  "resume":"Factures, assurance, impôts, bulletins de salaire : les durées officielles dans un tableau, et un rangement en trois pochettes pour tout retrouver.",
- "corps":"""
-<p>On garde souvent trop de papiers, et pas toujours les bons. Trois durées couvrent l’essentiel : 2 ans, 5 ans et toujours.</p>
-<h2>Les durées à connaître</h2>
-<table><thead><tr><th>Papier</th><th>À garder</th></tr></thead><tbody>
-<tr><td>Contrat d’assurance habitation ou auto</td><td>2 ans après la fin du contrat</td></tr>
-<tr><td>Remboursements de santé</td><td>2 ans</td></tr>
-<tr><td>Factures d’énergie, d’eau, de téléphone</td><td>5 ans</td></tr>
-<tr><td>Relevés de compte</td><td>5 ans</td></tr>
-<tr><td>Bail et quittances de loyer</td><td>La location + 3 ans</td></tr>
-<tr><td>Gros travaux</td><td>10 ans</td></tr>
-<tr><td>Bulletins de salaire</td><td>Jusqu’à la retraite</td></tr>
-<tr><td>Livret de famille, actes d’état civil, carnet de santé</td><td>Toujours</td></tr>
-</tbody></table>
-<p>Pour l’impôt sur le revenu, gardez l’avis jusqu’au 31 décembre de la deuxième année qui suit sa mise en recouvrement. Ces durées sont des minimums : en cas de litige, gardez tout.</p>
-<h2>Trois pochettes suffisent</h2>
-<ol>
-<li><b>Toujours</b> : état civil, diplômes, carnets de santé, bulletins de salaire. À l’abri de l’eau, donc pas à la cave.</li>
-<li><b>En cours</b> : contrats, bail, factures de l’année. À portée de main.</li>
-<li><b>À jeter un jour</b> : le reste, rangé par année. Écrivez l’année de tri sur la pochette.</li>
-</ol>
-<h2>Le tri d’une fois par an</h2>
-<p>En janvier, ouvrez la troisième pochette, sortez ce qui a dépassé sa date et détruisez-le : un papier avec votre nom, votre adresse et un numéro de compte ne va pas entier à la poubelle.</p>
-<h2>Et les passeports ?</h2>
-<p>Le plus dur n’est pas de les garder, c’est de savoir où ils sont la veille du départ. Choisissez une seule place, dites-la à voix haute en les rangeant, et prévenez quelqu’un de la maison.</p>
-<p class="petit">Source : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F19134">Service-Public.gouv.fr</a>, « Durée de conservation des papiers », consulté le 27 décembre 2026. La liste complète et les cas particuliers y sont détaillés.</p>
-""",
+ "format":"papiers-importants-combien-de-temps.html","polices":"Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;600;700",
  "cta":"Rangez une fois, notez la pièce et l’endroit : le jour où vous cherchez le livret de famille ou les passeports, la bonne pièce s’allume."},
 {"slug":"retrouver-objet-perdu-maison","appli":"rangement","date":"2026-12-28","lecture":"4 min",
  "titre":"Retrouver un objet perdu à la maison : la méthode en 5 étapes",
@@ -751,85 +684,16 @@ ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]]
 {"slug":"numeroter-cartons-demenagement","appli":"rangement","date":"2026-12-28","lecture":"3 min",
  "titre":"Numéroter ses cartons de déménagement pour tout retrouver",
  "resume":"Un numéro sur le carton, une liste à côté, une pièce d’arrivée : la méthode qui évite d’ouvrir douze cartons pour trouver la cafetière.",
- "corps":"""
-<p>« Cuisine » écrit sur neuf cartons n’aide personne. Un numéro, si : il est court, unique, et il renvoie à une liste aussi détaillée que vous voulez.</p>
-<h2>La méthode</h2>
-<ol>
-<li>Écrivez un grand numéro sur <b>deux côtés</b> du carton et sur le dessus. Empilé, il en reste toujours un visible.</li>
-<li>À côté, écrivez la <b>pièce d’arrivée</b>, pas la pièce de départ.</li>
-<li>Dans la liste, notez le numéro et <b>trois à cinq objets</b> qui comptent. Pas besoin de tout écrire.</li>
-<li>Faites-le au moment de fermer le carton. Le lendemain, on ne sait déjà plus.</li>
-</ol>
-<h2>Un exemple</h2>
-<table><thead><tr><th>Carton</th><th>Pièce d’arrivée</th><th>Dedans</th></tr></thead><tbody>
-<tr><td>1</td><td>Cuisine</td><td>Cafetière, tasses, ouvre-boîte</td></tr>
-<tr><td>2</td><td>Chambre</td><td>Draps, couette, réveil</td></tr>
-<tr><td>3</td><td>Bureau</td><td>Box internet, chargeurs, multiprise</td></tr>
-</tbody></table>
-<h2>Le carton du premier soir</h2>
-<p>Gardez-le avec vous, pas dans le camion : draps, serviettes, papier toilette, savon, chargeurs, un tournevis, des ampoules, de quoi manger et le petit-déjeuner du lendemain.</p>
-<h2>Petits conseils</h2>
-<ul>
-<li>Les livres dans les petits cartons, le léger dans les grands.</li>
-<li>Papiers, bijoux et clés voyagent avec vous.</li>
-<li>Photographiez les branchements avant de débrancher.</li>
-<li>À l’arrivée, comptez les cartons : s’il manque le 14, vous le savez avant le départ du camion.</li>
-</ul>
-<p>Et pour ceux que l’on n’ouvre pas tout de suite, gardez la liste : dans un an, elle dira encore où sont les décorations de Noël.</p>
-""",
+ "format":"numeroter-cartons-demenagement.html","polices":"Permanent+Marker&family=Work+Sans:wght@400;600;700",
  "cta":"Le mode déménagement garde la liste de chaque carton et sa pièce d’arrivée. Cherchez « cafetière », l’appli vous dit lequel ouvrir."},
 {"slug":"habitude-21-jours","appli":"habitudes","lecture":"4 min",
  "titre":"21 jours pour prendre une habitude : mythe ou réalité ?",
  "resume":"D’où vient ce chiffre, ce qu’une étude a mesuré (66 jours en moyenne, de 18 à 254), et pourquoi manquer un jour n’est pas grave.",
- "corps":"""
-<p>C’est un mythe, mais une bonne nouvelle se cache derrière : il n’y a pas de date limite, et un jour manqué ne remet pas le compteur à zéro.</p>
-<h2>D’où viennent les 21 jours ?</h2>
-<p>D’un livre de 1960. Son auteur, le chirurgien esthétique Maxwell Maltz, avait remarqué que ses patients mettaient environ 21 jours à se faire à leur nouveau visage. C’était une observation, pas une expérience, et elle ne parlait pas de sport ni de lecture. Le chiffre est resté parce qu’il est court et encourageant.</p>
-<h2>Ce qu’une étude a mesuré</h2>
-<p>À Londres, l’équipe de Phillippa Lally a suivi 96 étudiants. Chacun avait choisi un geste quotidien : un fruit au déjeuner, un quart d’heure de course avant le dîner. Il a fallu en moyenne <b>66 jours</b> pour que le geste devienne presque automatique, avec d’énormes écarts : de 18 jours à une estimation de 254.</p>
-<!--dessin:jours-->
-<p>Les gestes simples s’installent plus vite : dans cette étude, le sport demandait environ une fois et demie plus de temps que boire ou manger quelque chose.</p>
-<h2>Et si on manque un jour ?</h2>
-<p>Presque rien ne change. Dans l’étude, un oubli isolé n’avait pas d’effet notable. Ce qui compte, c’est de reprendre : ce sont les oublis nombreux qui empêchent l’habitude de s’installer.</p>
-<h2>Petits conseils pour que ça tienne</h2>
-<ul>
-<li><b>Accrochez le geste à un moment précis</b> : « après le café du matin » marche mieux que « plus souvent ».</li>
-<li><b>Commencez très petit</b> : deux pages, cinq minutes, un verre d’eau.</li>
-<li><b>Une habitude à la fois</b>, jusqu’à ce qu’elle ne demande plus d’effort.</li>
-<li><b>Après une pause</b>, reprenez en plus petit au lieu de vouloir rattraper.</li>
-</ul>
-<p class="petit">Sources, en anglais : <a href="https://www.scientificamerican.com/article/how-long-does-it-really-take-to-form-a-habit/">Scientific American</a> ; <a href="https://bps.org.uk/research-digest/how-form-habit">British Psychological Society</a> et <a href="https://www.surrey.ac.uk/news/does-it-really-take-66-days-form-habit-we-asked-expert-dr-pippa-lally">Université du Surrey</a>, sur l’étude de Phillippa Lally et de ses collègues.</p>
-""",
+ "format":"habitude-21-jours.html","polices":"Baloo+2:wght@700;800&family=Figtree:wght@400;600;700",
  "cta":"Un geste pour noter la journée, sans reproche les jours où l’on oublie : l’appli montre le chemin parcouru, pas les trous."},
 {"slug":"noter-trois-choses-positives","appli":"gratitude","lecture":"4 min",
  "titre":"Pourquoi noter trois choses positives, et à quel rythme",
  "resume":"Ce que l’on sait des journaux de gratitude, pourquoi une ou deux fois par semaine peut suffire, et des idées pour les jours où rien ne vient.",
- "corps":"""
-<p>L’idée tient sur un ticket de caisse : écrire deux ou trois choses qui ont été bonnes, même minuscules. Le café bu au soleil. Le message d’une amie. Le bus qui attendait.</p>
-<h2>Est-ce que ça marche ?</h2>
-<p>Un peu, et c’est déjà bien. Dans une étude connue de Robert Emmons et Michael McCullough, les personnes qui notaient chaque semaine leurs raisons d’être reconnaissantes se disaient plus satisfaites de leur vie que celles qui notaient leurs tracas.</p>
-<p>D’autres chercheurs ont ensuite rassemblé 27 études et 3 675 personnes : l’effet sur les symptômes d’anxiété et de dépression existe, mais il est modeste. Un carnet peut éclairer une journée. Il ne remplace pas une aide quand on va mal.</p>
-<h2>Tous les jours ? Pas forcément</h2>
-<p>La chercheuse Sonja Lyubomirsky a comparé deux rythmes pendant six semaines. Les personnes qui écrivaient <b>une fois par semaine</b> se sentaient plus heureuses à la fin. Celles qui écrivaient trois fois par semaine, non. À trop répéter, on finit peut-être par remplir une case.</p>
-<p>Alors écrivez quand vous en avez envie, une ou deux fois par semaine, et ne comptez pas les jours manqués.</p>
-<h2>Mieux noter</h2>
-<ul>
-<li><b>Soyez précis</b> : « le fou rire avec Léo dans la voiture » plutôt que « ma famille ».</li>
-<li><b>Pensez aux personnes</b> avant les choses.</li>
-<li><b>Gardez les surprises</b> : ce que l’on n’attendait pas marque davantage.</li>
-<li><b>Une seule chose bien racontée</b> vaut mieux que trois vite faites.</li>
-</ul>
-<h2>Un exemple pour les jours sans idée</h2>
-<ul>
-<li>Qu’est-ce qui a été plus facile que prévu ?</li>
-<li>Qui vous a rendu service, même un peu ?</li>
-<li>Qu’avez-vous mangé, entendu ou vu de bon ?</li>
-<li>Qu’est-ce qui vous manquerait si cela disparaissait demain ?</li>
-</ul>
-<h2>Le plaisir de relire</h2>
-<p>Un mois plus tard, on a oublié presque tous ces petits moments. Les retrouver est souvent la meilleure partie.</p>
-<p class="petit">Si vous vous sentez triste ou anxieux depuis plusieurs semaines, parlez-en à un professionnel de santé.</p>
-<p class="petit">Sources, en anglais : <a href="https://emmons.faculty.ucdavis.edu/gratitude">Robert Emmons, université de Californie à Davis</a> ; <a href="https://greatergood.berkeley.edu/article/item/tips_for_keeping_a_gratitude_journal">Greater Good, université de Californie à Berkeley</a> ; <a href="https://link.springer.com/article/10.1007/s10902-020-00236-6">Journal of Happiness Studies</a>, synthèse de 27 études.</p>
-""",
+ "format":"noter-trois-choses-positives.html","polices":"Abril+Fatface&family=Caveat:wght@600&family=Figtree:wght@400;600;700",
  "cta":"Écrivez une à trois petites choses sur une carte postale, glissez-la dans la boîte : elle vous revient un mois plus tard."},
 ]]

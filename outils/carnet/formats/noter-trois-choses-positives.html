@@ -1,0 +1,69 @@
+<style>
+/* Le courrier à soi : on écrit une vraie carte, on colle les timbres, puis on lit la correspondance */
+.poste-scene{--ciel:#b5daee;--rouge:#c92a1e;--encre:#0f2a3d;--carte:#fffaf0;font:400 1.1rem/1.62 Figtree,system-ui,sans-serif;color:var(--encre);background:var(--ciel);overflow-x:clip}
+.poste-scene *{box-sizing:border-box;min-width:0}
+.poste-scene h1,.poste-scene h2,.poste-scene .ab{font-family:"Abril Fatface",Georgia,serif;font-weight:400;letter-spacing:-.01em;text-wrap:balance;margin:0;color:inherit}
+.poste-scene p{margin:13px 0 0}
+.main-e{font-family:Caveat,"Comic Sans MS",cursive;font-weight:600}
+.guichet{max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,60px) 16px clamp(40px,6vw,76px)}
+.guichet h1{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.02;max-width:12em}.guichet>p{font-size:1.18rem;max-width:34em}
+.avion{padding:14px;background:repeating-linear-gradient(120deg,#c92a1e 0 22px,#fffaf0 22px 44px,#2b5f9e 44px 66px,#fffaf0 66px 88px);margin-top:28px;transform:rotate(-.8deg)}
+.carte-p{background:var(--carte);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding:clamp(18px,3.5vw,38px)}
+.lignes{padding-right:clamp(18px,3.500vw,38px);border-right:2px solid #0f2a3d40}
+.lignes label{display:block;margin:0 0 10px;font-weight:600}
+.lignes input{display:block;width:100%;border:0;border-bottom:2px solid #6f9db8;border-radius:0;background:none;color:var(--encre);font:600 1.75rem/1.2 Caveat,cursive;min-height:52px;padding:4px 2px}
+.lignes input::placeholder{color:#5f7482;opacity:1}
+.lignes button,.rejouer{font:600 1.02rem Figtree,sans-serif;background:none;border:2px solid var(--encre);color:var(--encre);border-radius:99px;min-height:46px;padding:4px 18px;margin-top:10px;cursor:pointer}
+.adresse{padding-left:clamp(18px,3.500vw,38px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.timbres{display:flex;gap:10px;justify-content:flex-end;min-height:92px}
+.timbres svg{display:block;width:31%;max-width:84px;height:auto;opacity:.16;transition:opacity .2s}.timbres svg.colle-t{opacity:1;animation:colle .3s ease-out}@keyframes colle{from{transform:scale(1.7) rotate(9deg);opacity:0}}
+.adresse .main-e{font-size:1.9rem;line-height:1.35;margin:0}.adresse .main-e span{display:block;border-bottom:2px solid #0f2a3d40}
+.lettres{background:var(--carte);padding:clamp(48px,8vw,96px) 16px}
+.lettres>div{max-width:760px;margin:0 auto}.lettres h2,.rythmes h2,.idees-p h2{font-size:clamp(1.9rem,5vw,3.3rem);line-height:1.06}
+.bulle-l{font-size:clamp(1.700rem,3.600vw,2.300rem);line-height:1.2;color:var(--rouge);margin-top:32px!important}
+.rythmes{background:var(--encre);color:#fff;padding:clamp(48px,8vw,96px) 16px}.rythmes>div{max-width:1080px;margin:0 auto}
+.rythmes-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);margin:34px 0 10px}
+.rythmes-g svg{display:block;width:100%;height:auto;margin-bottom:12px}.rythmes-g .ab{font-size:1.600rem;line-height:1.15}
+.idees-p{padding:clamp(48px,8vw,96px) 16px}.idees-p>div{max-width:1080px;margin:0 auto}
+.avant{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,34px)}
+.avant li{margin:0;background:var(--carte);padding:22px 24px;line-height:1.45}.avant li:nth-child(odd){transform:rotate(-.9deg)}.avant li:nth-child(even){transform:rotate(.8deg)}
+.avant del{display:block;font:600 1.6rem/1.2 Caveat,cursive;color:#5f7482;text-decoration-color:var(--rouge);text-decoration-thickness:2.500px}.avant q{display:block;font:600 1.95rem/1.15 Caveat,cursive;quotes:none;margin:4px 0 10px}
+.retour-p{background:var(--rouge);color:#fff;padding:clamp(44px,7vw,84px) 16px}.retour-p>div{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(26px,6vw,80px);align-items:center}.retour-p svg{display:block;width:100%;height:auto}.retour-p h2{font-size:clamp(1.9rem,5vw,3.300rem);line-height:1.06}
+.pied-p{background:var(--carte);padding:28px 16px 12px}.pied-p>div{max-width:1080px;margin:0 auto}.poste-scene .petit{font-size:.98rem;color:#4a606e;margin:0 0 12px}
+@media(max-width:760px){.carte-p{grid-template-columns:minmax(0,1fr)}.lignes{border:0;padding:0}.adresse{padding:18px 0 0;border-top:2px solid #0f2a3d40;margin-top:20px;flex-direction:row-reverse;align-items:center;gap:14px}.adresse .main-e{font-size:1.500rem;flex:1}.timbres{flex:1.300;min-height:0}.rythmes-g,.avant{grid-template-columns:minmax(0,1fr)}.retour-p>div{grid-template-columns:minmax(0,1fr)}.retour-p svg{max-width:150px}}
+@media(prefers-reduced-motion:reduce){.timbres svg.colle-t{animation:none}}
+</style>
+<main class="poste-scene">
+<section class="guichet"><h1>Pourquoi noter trois choses positives, et à quel rythme</h1><p>Le café bu au soleil. Le message d’une amie. Le bus qui attendait. Essayez avant de lire : une petite chose suffit, et chacune gagne son timbre.</p>
+<div class="avion"><div class="carte-p"><div class="lignes" id="lignes"><label for="c1">Ce qui a été bon, même minuscule</label><input id="c1" autocomplete="off" maxlength="60" placeholder="Le café bu au soleil"><input id="c2" aria-label="Deuxième petite chose" autocomplete="off" maxlength="60"><input id="c3" aria-label="Troisième petite chose" autocomplete="off" maxlength="60"><button type="button" id="panne">Rien ne me vient</button></div>
+<div class="adresse"><div class="timbres" id="timbres" aria-hidden="true"><svg viewBox="0 0 84 100"><path d="M4 4h76v92H4z" fill="#fff" stroke="#0f2a3d" stroke-width="3" stroke-dasharray="5 4"/><path d="M12 12h60v76H12z" fill="#f2b632"/><circle cx="42" cy="46" r="17" fill="#fffaf0"/><path d="M12 68h60v20H12z" fill="#c92a1e"/></svg><svg viewBox="0 0 84 100"><path d="M4 4h76v92H4z" fill="#fff" stroke="#0f2a3d" stroke-width="3" stroke-dasharray="5 4"/><path d="M12 12h60v76H12z" fill="#2b5f9e"/><path d="M24 40h30v18q0 12-12 12h-6q-12 0-12-12z" fill="#fffaf0"/><path d="M54 45h5q7 0 7 7t-7 7h-5M33 33q-4-5 0-10M45 33q-4-5 0-10" fill="none" stroke="#fffaf0" stroke-width="4"/></svg><svg viewBox="0 0 84 100"><path d="M4 4h76v92H4z" fill="#fff" stroke="#0f2a3d" stroke-width="3" stroke-dasharray="5 4"/><path d="M12 12h60v76H12z" fill="#ee8ca4"/><path d="M42 72Q14 52 22 36q9-13 20 1 11-14 20-1 8 16-20 36z" fill="#c92a1e"/></svg></div><p class="main-e"><span>À moi</span><span>dans un mois</span></p></div></div></div>
+<p id="note-p" aria-live="polite" style="font-size:1.05rem">Votre carte reste dans cette page : rien n’est envoyé ni enregistré.</p></section>
+
+<section class="lettres"><div><h2>Est-ce que ça marche ?</h2><p class="main-e bulle-l">Un peu, et c’est déjà bien.</p>
+<p>Dans une étude connue de Robert Emmons et Michael McCullough, les personnes qui notaient chaque semaine leurs raisons d’être reconnaissantes se disaient plus satisfaites de leur vie que celles qui notaient leurs tracas.</p>
+<p>D’autres chercheurs ont ensuite rassemblé 27 études et 3 675 personnes. L’effet sur les symptômes d’anxiété et de dépression existe, mais il est modeste.</p>
+<p class="main-e bulle-l">Un carnet peut éclairer une journée. Il ne remplace pas une aide quand on va mal.</p></div></section>
+
+<section class="rythmes"><div><h2>Six semaines de courrier</h2><p style="max-width:38em">La chercheuse Sonja Lyubomirsky a comparé deux rythmes. Laquelle de ces deux boîtes rend plus heureux ?</p>
+<div class="rythmes-g"><div><svg viewBox="0 0 420 170" id="une" role="img" aria-label="Une enveloppe par semaine pendant six semaines."></svg><p class="ab" style="margin-top:0">Une fois par semaine : oui</p><p style="margin-top:6px">À la fin, ces personnes se sentaient plus heureuses.</p></div><div><svg viewBox="0 0 420 170" id="trois" role="img" aria-label="Trois enveloppes par semaine pendant six semaines."></svg><p class="ab" style="margin-top:0">Trois fois par semaine : non</p><p style="margin-top:6px">À trop répéter, on finit peut-être par remplir une case.</p></div></div>
+<p>Écrivez donc quand vous en avez envie, une ou deux fois par semaine, et ne comptez pas les jours manqués.</p></div></section>
+
+<section class="idees-p"><div><h2>Écrire une carte qu’on aura envie de relire</h2><ul class="avant">
+<li><del>Ma famille</del><q>Le fou rire avec Léo dans la voiture</q>Soyez précis.</li>
+<li><del>Le gâteau</del><q>Inès, qui a gardé la dernière part pour moi</q>Pensez aux personnes avant les choses.</li>
+<li><del>Une journée normale</del><q>De la neige, en sortant du cinéma</q>Gardez les surprises : l’inattendu marque davantage.</li>
+<li><del>Café, soleil, bus</del><q>Le chauffeur m’a vue courir. Il a attendu, et il a souri.</q>Une seule chose bien racontée vaut mieux que trois vite faites.</li></ul></div></section>
+<section class="retour-p"><div><svg viewBox="0 0 230 300" aria-hidden="true"><path d="M100 190h30v110h-30z" fill="#0f2a3d"/><path d="M20 90a60 60 0 0 1 60-60h90a45 45 0 0 1 45 45v125H20z" fill="#fffaf0"/><path d="M20 90a60 60 0 0 1 120 0v110H20z" fill="#b5daee"/><rect x="42" y="92" width="76" height="12" rx="6" fill="#0f2a3d"/><path d="M50 58h62v42H50z" fill="#fff" stroke="#0f2a3d" stroke-width="4"/><path d="M50 58l31 22 31-22" fill="none" stroke="#0f2a3d" stroke-width="4"/><path d="M176 120V52h34v24h-24v44z" fill="#f2b632"/></svg><div><h2>Un mois plus tard, vous avez du courrier</h2><p>On a oublié presque tous ces petits moments. Les retrouver est souvent la meilleure partie.</p></div></div></section>
+<div class="pied-p"><div><p class="petit">Si vous vous sentez triste ou anxieux depuis plusieurs semaines, parlez-en à un professionnel de santé.</p><p class="petit">Sources, en anglais : <a href="https://emmons.faculty.ucdavis.edu/gratitude">Robert Emmons, université de Californie à Davis</a> ; <a href="https://greatergood.berkeley.edu/article/item/tips_for_keeping_a_gratitude_journal">Greater Good, université de Californie à Berkeley</a> ; <a href="https://link.springer.com/article/10.1007/s10902-020-00236-6">Journal of Happiness Studies</a>, synthèse de 27 études.</p></div></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),I=[...document.querySelectorAll('#lignes input')],T=[...$('timbres').children],NB='\u00a0';
+const maj=()=>{I.forEach((e,i)=>T[i].classList.toggle('colle-t',!!e.value.trim()));const n=I.filter(e=>e.value.trim()).length;$('note-p').textContent=['Votre carte reste dans cette page : rien n’est envoyé ni enregistré.','Un timbre. Une seule chose, ça suffit largement.','Deux timbres. Votre carte peut partir.','Trois timbres : affranchie pour le bout du monde.'][n].replace(' :',NB+':')};
+I.forEach(e=>e.oninput=maj);
+const Q=['Plus facile que prévu ?','Qui vous a rendu service ?','Mangé, vu, entendu de bon ?','Et si cela disparaissait demain ?'],L=['Qu’est-ce qui a été plus facile que prévu ?','Qui vous a rendu service, même un peu ?','Qu’avez-vous mangé, entendu ou vu de bon ?','Qu’est-ce qui vous manquerait si cela disparaissait demain ?'];let q=0;
+$('panne').onclick=()=>{const e=I.find(e=>!e.value.trim())||I[2];I.forEach(x=>x.placeholder='');e.placeholder=Q[q%4].replace(' ?',NB+'?');$('note-p').textContent=L[q%4].replace(' ?',NB+'?');q++;$('panne').textContent='Une autre question'};
+const env=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 0h54v36H0z" fill="${c}"/><path d="M0 0l27 20L54 0" fill="none" stroke="#0f2a3d" stroke-width="3"/></g>`;
+for(const[id,n,c]of[['une',1,'#f2b632'],['trois',3,'#b5daee']])$(id).innerHTML=Array.from({length:6},(_,s)=>Array.from({length:n},(_,k)=>env(4+s*71,110-k*44,c)).join('')).join('')+'<path d="M0 158h420" stroke="#fff" stroke-width="4"/>';
+}
+</script>
