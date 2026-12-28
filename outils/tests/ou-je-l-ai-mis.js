@@ -35,6 +35,11 @@ const ESSAIS = {
     await p.reload(); await p.click('#bCherche'); await p.waitForSelector('#res img');
     assert.equal((await o.lu()).objets.length, 2);
   },
+  async menage(p, o) {
+    const cles = () => p.evaluate(() => new Promise(ok => { const q = indexedDB.open('ou-je-l-ai-mis'); q.onsuccess = () => { const k = q.result.transaction('photos').objectStore('photos').getAllKeys(); k.onsuccess = () => ok(k.result.length); }; }));
+    await o.ranger('Tente', () => p.setInputFiles('#f1', PHOTO)); await p.waitForTimeout(200); assert.equal(await cles(), 1); await p.click('[data-oter]'); await p.waitForTimeout(100); assert.equal(await cles(), 1);
+    await p.reload(); await p.waitForTimeout(300); assert.equal(await cles(), 0); // photo d'un objet supprimé : effacée au démarrage suivant
+  },
   async pret(p, o) {
     await o.ranger('Perceuse'); await p.click('[data-preter]'); await o.voir('pret'); await p.fill('#fQui', 'Karim'); await p.click('#bPret'); await o.message('Prêté à Karim');
     assert.match(await p.textContent('#sortis'), /Perceuse.*Karim/); await p.click('#sortis button'); await o.message('Remis à sa place'); assert.equal(await p.textContent('#sortis'), '');

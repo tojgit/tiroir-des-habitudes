@@ -296,13 +296,15 @@ async function ouvrirBase(){const q=indexedDB.open('ou-je-l-ai-mis',1);q.onupgra
 async function chargerPhotos(){
  try{await ouvrirBase();const m=base_.transaction('photos').objectStore('photos'),[c,v]=await Promise.all([demande(m.getAllKeys()),demande(m.getAll())]);c.forEach((k,i)=>enBase.set(k,v[i]))}catch(e){base_=null}
  for(const o of S.objets)for(const c of ['photo','facture'])if(o[c]===1){const v=enBase.get(o.id+'.'+c);if(v)o[c]=v;else if(base_)o[c]=null}}
-function ecrirePhotos(){const veut=new Map();for(const o of S.objets)for(const c of ['photo','facture'])if(o[c]&&o[c]!==1)veut.set(o.id+'.'+c,o[c]);
- const pose=[...veut].filter(([k,v])=>enBase.get(k)!==v),ote=[...enBase.keys()].filter(k=>!veut.has(k));if(!pose.length&&!ote.length)return Promise.resolve();
+/* les photos retirées ne sont effacées qu'au bout de 15 s : « Annuler » les retrouve, même si l'appli est fermée aussitôt */
+function ecrirePhotos(menage){const veut=new Map(),cites=new Set();for(const o of S.objets)for(const c of ['photo','facture'])if(o[c]){cites.add(o.id+'.'+c);if(o[c]!==1)veut.set(o.id+'.'+c,o[c])}
+ const pose=[...veut].filter(([k,v])=>enBase.get(k)!==v),ote=menage===true?[...enBase.keys()].filter(k=>!cites.has(k)):[];if(!pose.length&&!ote.length)return Promise.resolve();
  if(!base_)return pose.length?Promise.reject(new Error('photos')):Promise.resolve();
  return new Promise((ok,non)=>{const t=base_.transaction('photos','readwrite'),m=t.objectStore('photos');pose.forEach(([k,v])=>m.put(v,k));ote.forEach(k=>m.delete(k));
   t.oncomplete=()=>{pose.forEach(([k,v])=>enBase.set(k,v));ote.forEach(k=>enBase.delete(k));ok()};t.onerror=t.onabort=()=>non(t.error)})}
 let file=Promise.resolve();
-const garder=()=>{file=file.then(ecrirePhotos).catch(()=>mot('Une photo n\'a pas pu être enregistrée sur ce téléphone'));
+let balai;const menage=()=>{file=file.then(()=>ecrirePhotos(true)).catch(()=>{})};
+const garder=()=>{clearTimeout(balai);balai=setTimeout(menage,15e3);file=file.then(ecrirePhotos).catch(()=>mot('Une photo n\'a pas pu être enregistrée sur ce téléphone'));
  try{localStorage.setItem(CLE,JSON.stringify(S,(k,v)=>(k==='photo'||k==='facture')&&v?1:v));return true}catch(e){return false}};
 const img=o=>o.photo&&o.photo!==1?`<img src="${esc(o.photo)}" alt="">`:`<svg viewBox="0 0 80 80" aria-hidden="true">${ill(o.illu)}</svg>`;
 const cartonDe=o=>o.carton&&S.cartons.find(c=>c.id===o.carton);
@@ -649,7 +651,7 @@ $('tel').addEventListener('keydown',e=>{if(e.key==='Escape'){pile.length?reculer
 $('quoi').addEventListener('input',liste);$('quoi').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('quoi').value.trim())$('liste').querySelector('[data-modele],[data-manuel]').click()});$('q').addEventListener('input',()=>{chercher()});$('fNom').addEventListener('input',pret);
 /* ---- démarrage ---- */
 mode();
-chargerPhotos().then(()=>{dessiner();new ResizeObserver(()=>aller(true)).observe($('tel'));document.fonts&&document.fonts.ready.then(()=>aller(true));
+chargerPhotos().then(()=>{menage();dessiner();new ResizeObserver(()=>aller(true)).observe($('tel'));document.fonts&&document.fonts.ready.then(()=>aller(true));
  if(new URLSearchParams(location.search).has('installer')&&!installee()){history.replaceState(null,'',location.pathname);page('pInst');veille()}});
 /* une autre fenêtre de l'appli a changé quelque chose : on relit, sauf si une saisie est en cours */
 addEventListener('storage',e=>{if(e.key===CLE&&!pile.length&&!focus)location.reload()});
