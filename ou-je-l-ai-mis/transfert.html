@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Reprise des objets</title></head><body><script>
+// Chargée par « Où je l'ai mis ? » à sa nouvelle adresse : lui envoie les objets restés ici, puis efface cette copie une fois reçue.
+const NOUVELLE = 'https://ou-je-l-ai-mis.tiroirdeshabitudes.com', CLE = 'ouJeLaiMis.v1', BASE = 'ou-je-l-ai-mis';
+const base = () => new Promise(ok => { const q = indexedDB.open(BASE, 1); q.onupgradeneeded = () => q.result.createObjectStore('photos'); q.onsuccess = () => ok(q.result); q.onerror = q.onblocked = () => ok(null); });
+const fini = q => new Promise((ok, non) => { q.onsuccess = () => ok(q.result); q.onerror = () => non(q.error); });
+async function donner() {
+  const recu = localStorage.getItem(CLE); if (!recu) return;
+  const s = JSON.parse(recu), b = await base();
+  for (const o of Array.isArray(s.objets) ? s.objets : []) for (const c of ['photo', 'facture']) if (o && o[c] === 1) {
+    if (!b) return; // photos illisibles pour l'instant : on réessaiera, plutôt que de les perdre
+    o[c] = await fini(b.transaction('photos').objectStore('photos').get(o.id + '.' + c)) || null;
+  }
+  if (b) b.close();
+  parent.postMessage({ type: 'donnees', donnees: s, recu }, NOUVELLE);
+}
+addEventListener('message', e => {
+  if (e.origin !== NOUVELLE || e.source !== parent || !e.data) return;
+  if (e.data.type === 'donne') donner().catch(() => {});
+  // rien n'est effacé si quelque chose a changé ici entre-temps
+  if (e.data.type === 'recu' && localStorage.getItem(CLE) === e.data.recu) { localStorage.removeItem(CLE); localStorage.removeItem(CLE + '.voix'); indexedDB.deleteDatabase(BASE); }
+});
+if (parent !== window) parent.postMessage({ type: 'pret' }, NOUVELLE);
+</script></body></html>
