@@ -104,6 +104,35 @@ APPS=[
   ("Fonctionne-t-elle sans connexion ?","Oui, une fois ouverte une première fois ou installée sur l’écran d’accueil."),
  ],
  "captures":[("scores-1.jpg","L’accueil et ses deux portes : la ludothèque et la salle de jeux"),("scores-2.jpg","La ludothèque : choix du jeu parmi les cartes, les dés, le plateau et l’extérieur"),("scores-3.jpg","Partie de Tarot à quatre : la course des pions et le carnet des manches")]},
+{"id":"rangement","name":"Où je l'ai mis ?","status":"Disponible","cat":"Quotidien","color":"#17505e",
+ "logo":"ou-je-l-ai-mis",
+ "short":"Retrouver ce qu'on range rarement : on cherche, la lampe de la bonne pièce s'allume.",
+ "desc":"Notez où vous rangez passeports, clé de secours ou guirlandes. Le jour venu, cherchez : la maison s'éteint et la lampe de la bonne pièce s'allume.",
+ "detail":"Sans compte : tout reste sur votre téléphone. Fonctionne hors connexion.",
+ "url":"https://tiroirdeshabitudes.com/ou-je-l-ai-mis/",
+ "page":"ou-je-l-ai-mis","accent":"#17505e","categorie_schema":"LifestyleApplication",
+ "titre_page":"Où je l’ai mis ? L’appli gratuite pour retrouver les objets rangés chez soi",
+ "meta":"Appli gratuite pour noter où sont rangés passeports, clé de secours, guirlandes ou papiers, et les retrouver en deux secondes. Sans compte, sans publicité.",
+ "intro":"On range bien les choses qu’on utilise peu, puis on oublie où. Notez-le en quelques gestes au moment de ranger. Le jour où vous cherchez, une maison vue en coupe s’éteint et la lampe de la bonne pièce s’allume, avec l’endroit exact.",
+ "sections":[
+  ("Ranger en quelques gestes","""<p>Choisissez l’objet dans une liste de plus de cinquante idées (passeports, carte grise, rallonge, appareil à raclette, guirlandes de Noël…) ou écrivez son nom. Touchez la pièce, précisez l’endroit si vous voulez, et ajoutez une photo avec un repère là où il se trouve.</p>"""),
+  ("Retrouver sans chercher","""<p>Tapez quelques lettres, même avec une faute de frappe : l’appli ouvre la bonne pièce et montre l’objet. Sur les navigateurs qui le permettent, vous pouvez aussi le demander à la voix.</p>"""),
+  ("Une maison qui vit avec la journée","""<p>Vous choisissez vos pièces, et même des lieux ailleurs : la voiture, un box, chez les parents. Le ciel, le soleil et les lampes suivent l’heure et la saison, de l’aube à la nuit étoilée.</p>"""),
+  ("Prêts, inventaire, déménagement","""<ul>
+<li><b>Prêté à…</b> : l’appli garde le nom et la date, et vous le redit quand il est temps de réclamer.</li>
+<li><b>Objets discrets</b> : cachés à l’écran derrière un code à quatre chiffres.</li>
+<li><b>Inventaire</b> : la valeur et la photo de la facture, avec un tableau à télécharger pour l’assurance.</li>
+<li><b>Déménagement</b> : des cartons numérotés, leur contenu et leur pièce d’arrivée.</li>
+</ul>"""),
+ ],
+ "faq":[
+  ("L’appli est-elle gratuite ?","Oui, sans publicité et sans achat dans l’appli."),
+  ("Mes objets et mes photos sont-ils envoyés quelque part ?","Non. Il n’y a pas de compte : tout est enregistré dans le navigateur de votre appareil."),
+  ("Et si je change de téléphone ?","Dans l’appli, Sauvegarde crée un fichier avec vos objets et vos photos. Il suffit de le reprendre sur le nouveau téléphone. C’est aussi une bonne précaution, car effacer les données du navigateur efface vos objets."),
+  ("Peut-on partager la maison à plusieurs ?","Pas encore : chaque téléphone garde sa propre liste."),
+  ("Fonctionne-t-elle sans connexion ?","Oui, une fois ouverte une première fois ou installée sur l’écran d’accueil."),
+ ],
+ "captures":[("ou-je-l-ai-mis-1.jpg","La maison en coupe : une lampe allumée par pièce où un objet est rangé"),("ou-je-l-ai-mis-2.jpg","Passeports retrouvés : la lampe du bureau s’allume et montre l’endroit exact"),("ou-je-l-ai-mis-3.jpg","La nuit, le décor change avec l’heure")]},
 {"id":"cetait-quand","name":"C’était quand ?","status":"Disponible","cat":"Quotidien","color":"#c9962f",
  "logo":"cetait-quand",
  "short":"Draps, filtre de la hotte, coiffeur : la dernière fois que c’était fait, et votre rythme.",
