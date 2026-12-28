@@ -57,11 +57,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .fiche-media{width:100%;aspect-ratio:4 / 3;border-radius:18px;background:#f6f1e7;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:14px;font-weight:700}
 .fiche-texte{display:flex;flex-direction:column;gap:10px;padding-right:48px}
 .fiche-media.a-video{aspect-ratio:auto;padding:14px 0;overflow:hidden}
+.fiche{scroll-margin:14px}.fiche.sans-video{grid-template-columns:minmax(0,1fr)}
 .fiche-media video{display:block;height:440px;width:auto;max-width:100%;aspect-ratio:9 / 16;object-fit:cover;border-radius:14px;background:#efeadc}
 @media (max-width:640px){
 .fiche{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px;align-items:start}
 .fiche-media{aspect-ratio:16 / 9;max-height:170px;font-size:13px;border-radius:14px}
-.fiche-media.a-video{max-height:none;padding:10px 0}
+.fiche-media.a-video{max-height:none;padding:10px 0;order:2}
 .fiche-media video{height:min(400px,62vh)}
 .fiche-texte{padding-right:0;gap:8px}
 .fiche h3{font-size:20px!important}
@@ -124,24 +125,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <span style="font-size:13px;font-weight:700;color:#5b7083">Divertissement</span>
       <h3 class="titre-carte">Fléchettes</h3>
       <p class="court">Compter les points d&#x27;une partie de fléchettes, sans rien noter sur papier.</p>
-    </button><button class="lift reveal carte" data-open="respiration" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
-      <span aria-hidden="true" class="coin" style="background:#3d5a45"></span>
-      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#5e6372;border:2px solid #5e6372;border-radius:999px;padding:2px 10px">Bientôt</span>
-      <span style="font-size:13px;font-weight:700;color:#3d5a45">Bien-être</span>
-      <h3 class="titre-carte">Respiration guidée</h3>
-      <p class="court">Cohérence cardiaque et respiration carrée, avec un cercle qui guide le souffle.</p>
-    </button><button class="lift reveal carte" data-open="habitudes" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
-      <span aria-hidden="true" class="coin" style="background:#c9962f"></span>
-      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#5e6372;border:2px solid #5e6372;border-radius:999px;padding:2px 10px">Bientôt</span>
-      <span style="font-size:13px;font-weight:700;color:#c9962f">Quotidien</span>
-      <h3 class="titre-carte">Suivi d&#x27;habitudes</h3>
-      <p class="court">Une case par jour, une série qui se compte, sans compte ni notification.</p>
-    </button><button class="lift reveal carte" data-open="lecture" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
-      <span aria-hidden="true" class="coin" style="background:#1f2a44"></span>
-      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#5e6372;border:2px solid #5e6372;border-radius:999px;padding:2px 10px">Bientôt</span>
-      <span style="font-size:13px;font-weight:700;color:#1f2a44">Culture</span>
-      <h3 class="titre-carte">Lecture</h3>
-      <p class="court">Noter les pages lues, avec un objectif et une série de jours.</p>
     </button><button class="lift reveal carte" data-open="scores" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
       <img class="logo-appli" src="applis/logos/scores.png" alt="" width="192" height="192">
       <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#3d5a45;border:2px solid #3d5a45;border-radius:999px;padding:2px 10px">Disponible</span>
@@ -160,6 +143,24 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <span style="font-size:13px;font-weight:700;color:#c9962f">Quotidien</span>
       <h3 class="titre-carte">C’était quand ?</h3>
       <p class="court">Draps, filtre de la hotte, coiffeur : la dernière fois que c’était fait, et votre rythme.</p>
+    </button><button class="lift reveal carte" data-open="respiration" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:#3d5a45"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#5e6372;border:2px solid #5e6372;border-radius:999px;padding:2px 10px">Bientôt</span>
+      <span style="font-size:13px;font-weight:700;color:#3d5a45">Bien-être</span>
+      <h3 class="titre-carte">Respiration guidée</h3>
+      <p class="court">Cohérence cardiaque et respiration carrée, avec un cercle qui guide le souffle.</p>
+    </button><button class="lift reveal carte" data-open="habitudes" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:#c9962f"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#5e6372;border:2px solid #5e6372;border-radius:999px;padding:2px 10px">Bientôt</span>
+      <span style="font-size:13px;font-weight:700;color:#c9962f">Quotidien</span>
+      <h3 class="titre-carte">Suivi d&#x27;habitudes</h3>
+      <p class="court">Une case par jour, une série qui se compte, sans compte ni notification.</p>
+    </button><button class="lift reveal carte" data-open="lecture" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
+      <span aria-hidden="true" class="coin" style="background:#1f2a44"></span>
+      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#5e6372;border:2px solid #5e6372;border-radius:999px;padding:2px 10px">Bientôt</span>
+      <span style="font-size:13px;font-weight:700;color:#1f2a44">Culture</span>
+      <h3 class="titre-carte">Lecture</h3>
+      <p class="court">Noter les pages lues, avec un objectif et une série de jours.</p>
     </button><button class="lift reveal carte" data-open="gratitude" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
       <span aria-hidden="true" class="coin" style="background:#3d5a45"></span>
       <span style="align-self:flex-start;font-size:13px;font-weight:800;color:#5e6372;border:2px solid #5e6372;border-radius:999px;padding:2px 10px">Bientôt</span>
@@ -206,12 +207,12 @@ const COULEURS_CAT = {'Tous':'#1f2a44','Quotidien':'#c9962f','Bien-être':'#3d5a
 const APPS = [
   {"id": "seances", "name": "Séances poids du corps", "status": "Disponible", "cat": "Santé & sport", "color": "#3d5a45", "short": "Séances de musculation et de poids du corps, Pilates inclus, avec une carte à partager.", "desc": "Des séances guidées au poids du corps, avec des thèmes variés et une carte récapitulative à partager.", "detail": "Le Pilates et les étirements sont inclus. L'appli fonctionne hors connexion.", "url": "https://seances.tiroirdeshabitudes.com/", "page": "seances-poids-du-corps", "video": "seances", "logo": "seances"},
   {"id": "flechettes", "name": "Fléchettes", "status": "Disponible", "cat": "Divertissement", "color": "#5b7083", "short": "Compter les points d'une partie de fléchettes, sans rien noter sur papier.", "desc": "Un compteur de fléchettes pour suivre chaque volée et le score de chaque joueur.", "detail": "Compte, amis et classement optionnels. Fonctionne hors connexion.", "url": "https://flechettes.tiroirdeshabitudes.com/", "page": "flechettes", "video": "flechettes", "logo": "flechettes"},
-  {"id": "respiration", "name": "Respiration guidée", "status": "Bientôt", "cat": "Bien-être", "color": "#3d5a45", "short": "Cohérence cardiaque et respiration carrée, avec un cercle qui guide le souffle.", "desc": "Un cercle qui se dilate et se contracte pour guider votre inspiration et votre expiration.", "detail": "Plusieurs rythmes au choix, avec un minuteur simple.", "url": null, "page": null, "video": null, "logo": null},
-  {"id": "habitudes", "name": "Suivi d'habitudes", "status": "Bientôt", "cat": "Quotidien", "color": "#c9962f", "short": "Une case par jour, une série qui se compte, sans compte ni notification.", "desc": "Cochez vos habitudes chaque jour et suivez la série en cours.", "detail": "Tout reste sur le téléphone par défaut. Un compte optionnel pourra garder vos réglages.", "url": null, "page": null, "video": null, "logo": null},
-  {"id": "lecture", "name": "Lecture", "status": "Bientôt", "cat": "Culture", "color": "#1f2a44", "short": "Noter les pages lues, avec un objectif et une série de jours.", "desc": "Notez vos pages lues chaque jour et suivez votre objectif de lecture.", "detail": "Un tableau simple pour voir votre progression.", "url": null, "page": null, "video": null, "logo": null},
   {"id": "scores", "name": "Score de jeux", "status": "Disponible", "cat": "Divertissement", "color": "#5b7083", "short": "Les points du Tarot, de la Belote, du Skyjo, du Yams ou du Mölkky, sans papier.", "desc": "Choisissez le jeu, ajoutez les joueurs et notez les points : l’appli fait les totaux et annonce le gagnant.", "detail": "Historique des parties, compte et amis optionnels. Fonctionne hors connexion.", "url": "https://scores.tiroirdeshabitudes.com/", "page": "score-de-jeux", "video": null, "logo": "scores"},
   {"id": "rangement", "name": "Où je l'ai mis ?", "status": "Disponible", "cat": "Quotidien", "color": "#17505e", "short": "Retrouver ce qu'on range rarement : on cherche, la lampe de la bonne pièce s'allume.", "desc": "Notez où vous rangez passeports, clé de secours ou guirlandes. Le jour venu, cherchez : la maison s'éteint et la lampe de la bonne pièce s'allume.", "detail": "Sans compte : tout reste sur votre téléphone. Fonctionne hors connexion.", "url": "https://ou-je-l-ai-mis.tiroirdeshabitudes.com/", "page": "ou-je-l-ai-mis", "video": null, "logo": "ou-je-l-ai-mis"},
   {"id": "cetait-quand", "name": "C’était quand ?", "status": "Disponible", "cat": "Quotidien", "color": "#c9962f", "short": "Draps, filtre de la hotte, coiffeur : la dernière fois que c’était fait, et votre rythme.", "desc": "Notez d’un geste ce que vous venez de faire, et retrouvez à tout moment quand c’était la dernière fois.", "detail": "L’appli apprend votre rythme au lieu de vous imposer un calendrier. Rappels doux et listes partagées, si vous voulez.", "url": "https://cetait-quand.tiroirdeshabitudes.com/", "page": "cetait-quand", "video": null, "logo": "cetait-quand"},
+  {"id": "respiration", "name": "Respiration guidée", "status": "Bientôt", "cat": "Bien-être", "color": "#3d5a45", "short": "Cohérence cardiaque et respiration carrée, avec un cercle qui guide le souffle.", "desc": "Un cercle qui se dilate et se contracte pour guider votre inspiration et votre expiration.", "detail": "Plusieurs rythmes au choix, avec un minuteur simple.", "url": null, "page": null, "video": null, "logo": null},
+  {"id": "habitudes", "name": "Suivi d'habitudes", "status": "Bientôt", "cat": "Quotidien", "color": "#c9962f", "short": "Une case par jour, une série qui se compte, sans compte ni notification.", "desc": "Cochez vos habitudes chaque jour et suivez la série en cours.", "detail": "Tout reste sur le téléphone par défaut. Un compte optionnel pourra garder vos réglages.", "url": null, "page": null, "video": null, "logo": null},
+  {"id": "lecture", "name": "Lecture", "status": "Bientôt", "cat": "Culture", "color": "#1f2a44", "short": "Noter les pages lues, avec un objectif et une série de jours.", "desc": "Notez vos pages lues chaque jour et suivez votre objectif de lecture.", "detail": "Un tableau simple pour voir votre progression.", "url": null, "page": null, "video": null, "logo": null},
   {"id": "gratitude", "name": "Journal de gratitude", "status": "Bientôt", "cat": "Bien-être", "color": "#3d5a45", "short": "Trois petites phrases par jour, relues le mois suivant, sur votre téléphone.", "desc": "Notez chaque jour trois petites choses positives, puis relisez-les le mois suivant.", "detail": "Le journal reste sur votre téléphone par défaut. Un compte optionnel pourra garder vos réglages.", "url": null, "page": null, "video": null, "logo": null}
 ];
 // Articles du Carnet (même liste que carnet/articles.json)
@@ -235,20 +236,20 @@ function dessinerApplis(){
   const liste = APPS.filter(a=>catCourante==='Tous'||a.cat===catCourante);
   document.getElementById('grille').innerHTML = liste.map(a=>{
     if(a.id===ouverte){
-      const lien = a.url ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><a class="lift" href="${a.url}" style="padding:14px 26px;border-radius:999px;border:2px solid ${a.color};background:${a.color};color:#fffdf8;font-weight:800">Essayer</a><button class="lift" data-installer="${a.url}" data-nom="${echapper(a.name)}" style="padding:14px 22px;border-radius:999px;border:2px solid ${a.color};color:${a.color};font-weight:800;background:#fffdf8">Installer</button></div>`
+      const lien = a.url ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0"><a class="lift" href="${a.url}" style="padding:14px 26px;border-radius:999px;border:2px solid ${a.color};background:${a.color};color:#fffdf8;font-weight:800">Essayer</a><button class="lift" data-installer="${a.url}" data-nom="${echapper(a.name)}" style="padding:14px 22px;border-radius:999px;border:2px solid ${a.color};color:${a.color};font-weight:800;background:#fffdf8">Installer</button></div>`
                          : `<span style="align-self:flex-start;margin-top:8px;padding:14px 26px;border-radius:999px;border:2px dashed ${a.color};color:${a.color};font-weight:800">Bientôt disponible</span>`;
       const decor = origine ? `--fx:${origine.x}px;--fy:${origine.y}px;--fs:${origine.s};` : '';
-      return `<article aria-label="${echapper(a.name)}" class="grow fiche" style="border:1px solid ${a.color};${decor}">
+      return `<article aria-label="${echapper(a.name)}" class="grow fiche${a.video?'':' sans-video'}" style="border:1px solid ${a.color};${decor}">
         <button data-close aria-label="Fermer la présentation" style="position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:999px;border:2px solid #1f2a44;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;line-height:1;background:#fffdf8;z-index:1">×</button>
-        ${a.video?`<div class="fiche-media a-video" style="border:2px solid ${a.color}"><video src="applis/videos/${a.video}.mp4" poster="applis/videos/${a.video}.jpg" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-label="Vidéo de présentation de ${echapper(a.name)}"></video></div>`:`<div class="fiche-media" style="border:2px solid ${a.color}">Vidéo de présentation de ${echapper(a.name)}</div>`}
+        ${a.video?`<div class="fiche-media a-video" style="border:2px solid ${a.color}"><video src="applis/videos/${a.video}.mp4" poster="applis/videos/${a.video}.jpg" width="720" height="1280" autoplay muted loop playsinline preload="metadata" aria-label="Vidéo de présentation de ${echapper(a.name)}"></video></div>`:''}
         <div class="fiche-texte">
           <span style="align-self:flex-start;font-size:13px;font-weight:800;color:${a.color};border:2px solid ${a.color};border-radius:999px;padding:3px 12px">${echapper(a.cat)} · ${echapper(a.status)}</span>
           <div class="fiche-nom">${logoAppli(a)}<h3 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:28px;line-height:1.1">${echapper(a.name)}</h3></div>
           <p style="margin:0;font-size:16px;line-height:1.55;color:#2f3646">${echapper(a.desc)}</p>
+          ${lien}
           <p style="margin:0;font-size:15px;line-height:1.6;color:#5e6372">${echapper(a.detail)}</p>
           ${CARNET.some(c=>c.appli===a.id)?`<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">À lire dans le Carnet</b>${CARNET.filter(c=>c.appli===a.id).map(c=>`<a href="carnet/${c.slug}/" style="color:${a.color};font-weight:700">${echapper(c.titre)} ›</a>`).join('')}</div>`:''}
           ${a.page?`<a href="applis/${a.page}/" style="align-self:flex-start;font-weight:700;border-bottom:2px solid ${a.color}">Tout savoir sur l’appli ›</a>`:''}
-          ${lien}
         </div>
       </article>`;
     }
@@ -275,6 +276,8 @@ document.getElementById('grille').addEventListener('click',e=>{
   const r=b.getBoundingClientRect(), g=b.parentElement.getBoundingClientRect();
   origine={x:r.left-g.left,y:r.top-g.top,s:(r.width/g.width).toFixed(3)};
   ouverte=b.dataset.open; dessinerApplis();
+  // Une fois ouverte, la fiche entre en entier dans l'écran, bouton « Essayer » compris
+  setTimeout(()=>document.querySelector('.fiche')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),600);
 });
 
 // Léger effet de profondeur à la souris
