@@ -1,0 +1,19 @@
+{
+  "id": "/ou-je-l-ai-mis/",
+  "name": "Où je l'ai mis ?",
+  "short_name": "Où je l'ai mis",
+  "description": "Retrouver les objets qu'on range rarement : on cherche, la lampe de la bonne pièce s'allume.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#17505e",
+  "theme_color": "#17505e",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
