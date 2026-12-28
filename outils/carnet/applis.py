@@ -109,7 +109,7 @@ APPS=[
  "short":"Retrouver ce qu'on range rarement : on cherche, la lampe de la bonne pièce s'allume.",
  "desc":"Notez où vous rangez passeports, clé de secours ou guirlandes. Le jour venu, cherchez : la maison s'éteint et la lampe de la bonne pièce s'allume.",
  "detail":"Sans compte : tout reste sur votre téléphone. Fonctionne hors connexion.",
- "url":"https://tiroirdeshabitudes.com/ou-je-l-ai-mis/",
+ "url":"https://ou-je-l-ai-mis.tiroirdeshabitudes.com/",
  "page":"ou-je-l-ai-mis","accent":"#17505e","categorie_schema":"LifestyleApplication",
  "titre_page":"Où je l’ai mis ? L’appli gratuite pour retrouver les objets rangés chez soi",
  "meta":"Appli gratuite pour noter où sont rangés passeports, clé de secours, guirlandes ou papiers, et les retrouver en deux secondes. Sans compte, sans publicité.",
