@@ -680,7 +680,7 @@ ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]]
 <p class="petit">Sources : <a href="https://www.larevuedupraticien.fr/exercice/coherence-cardiaque-quels-benefices-prouves">La Revue du Praticien</a>, « Cohérence cardiaque : quels bénéfices prouvés ? » ; <a href="https://www.ulaval.ca/mon-equilibre-ul/mes-habitudes-de-vie/coherence-cardiaque">Université Laval</a>, « Cohérence cardiaque ».</p>
 """,
  "cta":"Choisissez la mer, la prairie ou le feu de bois : le lieu respire au rythme de 5 secondes, et vous le suivez les yeux ouverts ou fermés."},
-{"slug":"frequence-laver-draps","appli":"cetait-quand","lecture":"3 min",
+{"slug":"frequence-laver-draps","appli":"cetait-quand","date":"2026-12-28","lecture":"3 min",
  "titre":"Tous les combien laver ses draps, ses serviettes et sa couette ?",
  "resume":"Les repères d’un hygiéniste pour le linge de lit et de toilette, la bonne température, et comment trouver un rythme que l’on tient.",
  "corps":"""
@@ -711,7 +711,7 @@ ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]]
 <p class="petit">Source : <a href="https://www.allodocteurs.fr/se-soigner-hygiene-a-quelle-frequence-faut-il-changer-ses-draps-31288.html">Allo Docteurs</a>, « À quelle fréquence faut-il changer ses draps ? ».</p>
 """,
  "cta":"Notez d’un geste le jour où vous changez les draps : l’appli retient la date, apprend votre rythme et vous la redonne quand vous vous posez la question."},
-{"slug":"quand-changer-brosse-a-dents","appli":"cetait-quand","lecture":"2 min",
+{"slug":"quand-changer-brosse-a-dents","appli":"cetait-quand","date":"2026-12-28","lecture":"2 min",
  "titre":"Quand changer de brosse à dents ?",
  "resume":"Tous les trois mois, ou plus tôt si les poils s’écartent : les signes à regarder et la bonne façon de ranger sa brosse.",
  "corps":"""
@@ -734,8 +734,8 @@ ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]]
 <p>Changez-la au début de chaque saison : tout le monde à la maison en même temps, et une seule date à retenir.</p>
 <p class="petit">Source : <a href="https://www.allodocteurs.fr/a-quelle-frequence-faut-il-changer-sa-brosse-a-dents-36738.html">Allo Docteurs</a>, avec le Dr Christophe Lequart, porte-parole de l’Union française pour la santé bucco-dentaire.</p>
 """,
- "cta":"Notez le jour de la brosse neuve : l’appli compte les semaines à votre place et peut vous faire un rappel doux."},
-{"slug":"nettoyer-filtre-hotte","appli":"cetait-quand","lecture":"3 min",
+ "cta":"Notez le jour de la brosse neuve : la vignette prend la poussière avec le temps, et la fiche vous dit depuis combien de temps vous l’avez."},
+{"slug":"nettoyer-filtre-hotte","appli":"cetait-quand","date":"2026-12-28","lecture":"3 min",
  "titre":"Tous les combien nettoyer le filtre de sa hotte ?",
  "resume":"Une fois par mois pour un filtre en métal, un remplacement pour le charbon : comment reconnaître le vôtre et le nettoyer sans y passer la matinée.",
  "corps":"""

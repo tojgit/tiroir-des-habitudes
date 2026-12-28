@@ -1,5 +1,41 @@
 [
  {
+  "slug": "regles-jeux-flechettes",
+  "appli": "flechettes",
+  "titre": "Les règles des jeux de fléchettes : 7 façons de jouer",
+  "resume": "Le 501, le Cricket, le Killer, le Shanghai, le Baseball et deux jeux d’entraînement : les règles de chacun, et lequel choisir selon le nombre de joueurs.",
+  "lecture": "6 min",
+  "couleur": "#5b7083",
+  "app_nom": "Fléchettes"
+ },
+ {
+  "slug": "frequence-laver-draps",
+  "appli": "cetait-quand",
+  "titre": "Tous les combien laver ses draps, ses serviettes et sa couette ?",
+  "resume": "Les repères d’un hygiéniste pour le linge de lit et de toilette, la bonne température, et comment trouver un rythme que l’on tient.",
+  "lecture": "3 min",
+  "couleur": "#2c4fb3",
+  "app_nom": "C’était quand ?"
+ },
+ {
+  "slug": "quand-changer-brosse-a-dents",
+  "appli": "cetait-quand",
+  "titre": "Quand changer de brosse à dents ?",
+  "resume": "Tous les trois mois, ou plus tôt si les poils s’écartent : les signes à regarder et la bonne façon de ranger sa brosse.",
+  "lecture": "2 min",
+  "couleur": "#2c4fb3",
+  "app_nom": "C’était quand ?"
+ },
+ {
+  "slug": "nettoyer-filtre-hotte",
+  "appli": "cetait-quand",
+  "titre": "Tous les combien nettoyer le filtre de sa hotte ?",
+  "resume": "Une fois par mois pour un filtre en métal, un remplacement pour le charbon : comment reconnaître le vôtre et le nettoyer sans y passer la matinée.",
+  "lecture": "3 min",
+  "couleur": "#2c4fb3",
+  "app_nom": "C’était quand ?"
+ },
+ {
   "slug": "sport-pendant-les-fetes",
   "appli": "seances",
   "titre": "Sport à Noël : 3 séances courtes pour bouger pendant les fêtes",
