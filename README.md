@@ -8,3 +8,11 @@ Dossier `ou-je-l-ai-mis/`, en ligne sur https://tiroirdeshabitudes.com/ou-je-l-a
 - L'adresse est commune au site et aux autres applis de ce dépôt : clés `ouJeLaiMis.v1…` (localStorage), base `ou-je-l-ai-mis` (IndexedDB, photos), caches `ou-je-l-ai-mis-…`. Ne pas les renommer, les objets des utilisateurs y sont.
 - Les feuillets du Carnet n'apparaissent que si l'article est dans `carnet/articles.json`.
 - Essais : `python3 -m http.server 8140 &` puis `node outils/tests/ou-je-l-ai-mis.js`.
+
+## L'appli « C'était quand ? » (`cetait-quand/`)
+
+Elle vit dans ce dépôt, à l'adresse https://tiroirdeshabitudes.com/cetait-quand/. Pas de compte : tout est dans le `localStorage` du navigateur (clé `cetaitQuand.v1`).
+
+- `dessins.js` : les vignettes ; `appli.js` : tout le reste ; `style.css` : les styles.
+- À chaque nouvelle version, changer `VERSION` dans `appli.js` et le numéro de `CACHE` dans `sw.js`, sinon les téléphones gardent l'ancienne.
+- L'adresse est partagée avec le site et les autres applis en dossier : garder un préfixe propre pour les clés et les caches, et n'effacer que les siens.
