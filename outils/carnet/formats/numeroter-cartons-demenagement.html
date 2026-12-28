@@ -1,0 +1,66 @@
+<style>
+/* Le mur de cartons : d'abord douze étiquettes « Cuisine », puis des numéros */
+.cartons-scene{--kraft:#d3a468;--fonce:#a97a40;--feutre:#241c16;--scotch:#efdcb2;--rouge:#c8321f;font:400 1.1rem/1.6 "Work Sans",system-ui,sans-serif;color:var(--feutre);background:var(--kraft);overflow-x:clip}
+.cartons-scene *{box-sizing:border-box;min-width:0}
+.cartons-scene h1,.cartons-scene h2,.cartons-scene .m{font-family:"Permanent Marker","Comic Sans MS",cursive;font-weight:400;letter-spacing:0;text-wrap:balance;margin:0;color:inherit}
+.cartons-scene p{margin:12px 0 0}
+.camion-h{background:#f6ead2;padding:clamp(26px,4vw,50px) 16px 0}.cartons-scene .camion-h>*{max-width:1080px;margin-inline:auto}
+.camion-h h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.08}
+.camion-h .chapo{font-size:1.18rem;color:inherit;margin-top:14px}
+.dit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;margin-top:22px!important;min-height:92px}
+.dit p{margin:0;font-weight:600;line-height:1.4}.dit button{font:600 1.05rem "Work Sans",sans-serif;background:var(--rouge);color:#fff;border:0;min-height:52px;padding:8px 22px;border-radius:8px;cursor:pointer}
+.mur-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:20px!important;border-bottom:14px solid #6b4a2c}
+.ca{position:relative;border:0;aspect-ratio:1.28;background:var(--kraft);color:var(--feutre);font:400 clamp(.95rem,2.500vw,1.9rem)/1 "Permanent Marker",cursive;cursor:pointer;padding:12% 4px 0;overflow:hidden;box-shadow:inset 0 0 0 2px var(--fonce)}
+.ca:nth-child(3n){background:#c99859}.ca:nth-child(5n){background:#dcb078}
+.ca::before{content:"";position:absolute;left:41%;width:18%;top:0;height:28%;background:var(--scotch);opacity:.85}
+.ca strong{display:block;font-size:clamp(1.9rem,6vw,4.4rem);line-height:.95;font-weight:400}.ca em{font-style:normal;font-size:clamp(.88rem,1.900vw,1.25rem)}
+.ca.ouvert{background:#5a3d22;color:#fff6df;box-shadow:inset 0 0 0 2px #3f2a16;font:600 clamp(.9rem,1.700vw,1.15rem)/1.2 "Work Sans",sans-serif;padding:22% 6px 0}.ca.ouvert::before{left:-4%;width:108%;top:0;height:16%;background:linear-gradient(90deg,var(--kraft) 49.500%,#5a3d22 49.500% 50.500%,var(--kraft) 50.500%);opacity:1}
+.ca.gagne{background:#f4c343;color:var(--feutre)}
+.liste-c{background:#fffdf6;max-width:1080px;margin:0 auto;padding:20px 24px;display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 34px;list-style:none}
+.liste-c.la{display:grid}.liste-c li{margin:0;padding:7px 0;border-bottom:1.5px solid #bcd3e6;line-height:1.35}.liste-c mark{background:#f4c343;color:inherit;padding:0 3px}
+.faces{max-width:1080px;margin:0 auto;padding:clamp(46px,7vw,90px) 16px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,66px);align-items:center}
+.faces h2{font-size:clamp(1.8rem,4.6vw,3rem);line-height:1.08}.faces svg{display:block;width:100%;height:auto}
+.faces ol{list-style:none;margin:22px 0 0;padding:0}.faces ol li{margin:0;padding:12px 0;border-top:2px solid #241c1638;line-height:1.5}
+.soir{background:#1f3350;color:#fdf1d6;padding:clamp(46px,7vw,90px) 16px}.soir>div{max-width:1080px;margin:0 auto}.soir h2{font-size:clamp(1.8rem,4.6vw,3rem);line-height:1.08}
+.objets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px clamp(12px,2.500vw,30px);margin:32px 0 0;padding:0;list-style:none}.objets li{margin:0;text-align:center;line-height:1.3;font-weight:600}.objets svg{display:block;width:min(100%,130px);height:auto;margin:0 auto 8px}
+.route{background:#f6ead2;padding:clamp(46px,7vw,90px) 16px 30px}.route>div{max-width:1080px;margin:0 auto}.route h2{font-size:clamp(1.8rem,4.6vw,3rem);line-height:1.08}.route svg.cam{display:block;width:100%;height:auto;margin:20px 0}
+.trois-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,44px);list-style:none;margin:30px 0 0;padding:0}.trois-c li{margin:0;line-height:1.5}.trois-c .m{display:block;font-size:1.35rem;line-height:1.2;margin-bottom:6px;color:var(--rouge)}
+@media(max-width:760px){.dit{grid-template-columns:minmax(0,1fr);min-height:150px;align-content:start}.liste-c.la{grid-template-columns:minmax(0,1fr)}.faces{grid-template-columns:minmax(0,1fr)}.objets{grid-template-columns:repeat(2,minmax(0,1fr))}.trois-c{grid-template-columns:minmax(0,1fr)}.ca.ouvert{font-size:.86rem}.ca{aspect-ratio:1}}
+</style>
+<main class="cartons-scene">
+<section class="camion-h"><h1>Numéroter ses cartons de déménagement pour tout retrouver</h1><p class="chapo">Premier matin dans le nouvel appartement. Vous voulez un café. La cafetière est dans « Cuisine ».</p>
+<div class="dit"><p id="ditc" aria-live="polite">Ouvrez un carton.</p><button type="button" id="numeros">Essayer avec des numéros</button></div>
+<div class="mur-c" id="mur"></div></section>
+<ol class="liste-c" id="listec" aria-label="La liste des cartons"></ol>
+<section class="faces"><svg viewBox="0 0 520 430" role="img" aria-label="Un carton avec le numéro 7 et la pièce d’arrivée écrits sur deux côtés et sur le dessus."><path d="M40 130 250 60 480 120 270 200z" fill="#e6bd84"/><path d="M40 130 270 200v210L40 326z" fill="#dcb078"/><path d="M270 200 480 120v196L270 410z" fill="#a97a40"/><path d="M143 96 372 162v52l-17 6v-52L126 102z" fill="#efdcb2" opacity=".9"/><path d="M40 130 270 200v210L40 326zM270 200 480 120v196L270 410z" fill="none" stroke="#6b4a2c" stroke-width="4" stroke-linejoin="round"/><g font-family="Permanent Marker" fill="#241c16"><text transform="matrix(1 .3 0 1 66 266)" font-size="120">7</text><text transform="matrix(1 .3 0 1 136 276)" font-size="31">Bureau</text><text transform="matrix(1 -.4 0 1 292 362)" font-size="100">7</text><text transform="matrix(1 -.4 0 1 358 324)" font-size="31">Bureau</text><text transform="matrix(.96 .29 -.95 .32 156 153)" font-size="84">7</text></g></svg>
+<div><h2>Un numéro est court, unique, et il a de la mémoire</h2><ol><li><b>Sur deux côtés et sur le dessus.</b> Empilé, il en reste toujours un visible.</li><li><b>La pièce d’arrivée</b> à côté, pas celle de départ.</li><li><b>Trois à cinq objets</b> dans la liste, ceux qui comptent. Pas besoin de tout écrire.</li><li><b>Au moment de fermer.</b> Le lendemain, on ne sait déjà plus.</li></ol></div></section>
+<section class="soir"><div><h2>Le carton numéro zéro</h2><p style="max-width:36em">Celui du premier soir. Il voyage avec vous, pas dans le camion, et on l’ouvre avant tous les autres.</p><ul class="objets">
+<li><svg viewBox="0 0 100 80" aria-hidden="true"><rect x="12" y="46" width="76" height="22" rx="8" fill="#ee8ca4"/><rect x="16" y="24" width="68" height="20" rx="8" fill="#fdf1d6"/></svg>draps et serviettes</li>
+<li><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 14h30v52H50z" fill="#fff"/><ellipse cx="50" cy="40" rx="20" ry="26" fill="#fdf1d6"/><ellipse cx="50" cy="40" rx="7" ry="9" fill="#a97a40"/></svg>papier toilette</li>
+<li><svg viewBox="0 0 100 80" aria-hidden="true"><rect x="18" y="32" width="64" height="34" rx="15" fill="#8cc4b0"/><circle cx="66" cy="22" r="8" fill="#fdf1d6"/><circle cx="80" cy="12" r="5" fill="#fdf1d6"/></svg>savon</li>
+<li><svg viewBox="0 0 100 80" aria-hidden="true"><rect x="14" y="28" width="34" height="34" rx="7" fill="#fdf1d6"/><path d="M22 28V16M40 28V16" stroke="#fdf1d6" stroke-width="6"/><path d="M48 46c24 0 8 24 34 20" fill="none" stroke="#fdf1d6" stroke-width="5"/></svg>chargeurs</li>
+<li><svg viewBox="0 0 100 80" aria-hidden="true"><g transform="rotate(-35 50 40)"><rect x="8" y="30" width="38" height="20" rx="9" fill="#c8321f"/><path d="M46 36h42v8H46z" fill="#cfd6da"/></g></svg>un tournevis</li>
+<li><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M50 6a24 24 0 0 1 14 43v9H36v-9A24 24 0 0 1 50 6z" fill="#f4c343"/><path d="M38 62h24v10H38z" fill="#cfd6da"/></svg>des ampoules</li>
+<li><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 58a36 36 0 0 1 72 0z" fill="#dcb078"/><path d="M12 58h76v10H12z" fill="#fdf1d6"/><path d="M40 34l6 10M56 34l6 10" stroke="#a97a40" stroke-width="4"/></svg>de quoi manger</li>
+<li><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M22 28h46v30q0 12-12 12H34q-12 0-12-12z" fill="#fff"/><path d="M68 36h8q8 0 8 9t-8 9h-8" fill="none" stroke="#fff" stroke-width="6"/><path d="M36 20q-5-6 0-12M52 20q-5-6 0-12" fill="none" stroke="#fdf1d6" stroke-width="4"/></svg>le petit-déjeuner</li></ul></div></section>
+<section class="route"><div><h2>À l’arrivée, comptez</h2><p>S’il manque le 14, vous le savez avant le départ du camion.</p>
+<svg class="cam" viewBox="0 0 1000 250" role="img" aria-label="Un camion et des cartons numérotés 11, 12, 13 et 15 sur le trottoir. Le 14 est resté dans le camion."><path d="M0 226h1000" stroke="#6b4a2c" stroke-width="8"/><path d="M40 40h270v160H40z" fill="#c8321f"/><path d="M310 84h66l44 60v56H310z" fill="#e35a3f"/><path d="M328 100h40l28 42h-68z" fill="#cfe6ee"/><path d="M40 60h84v140H40z" fill="#5a1a10"/><g transform="translate(52 142)"><path d="M0 0h58v56H0z" fill="#d3a468"/><path d="M23 0h12v14H23z" fill="#efdcb2"/><text x="29" y="45" text-anchor="middle" font-family="Permanent Marker" font-size="30" fill="#241c16">14</text></g><g fill="#241c16"><circle cx="112" cy="206" r="28"/><circle cx="352" cy="206" r="28"/></g><g fill="#efdcb2"><circle cx="112" cy="206" r="11"/><circle cx="352" cy="206" r="11"/></g><g font-family="Permanent Marker" font-size="46" text-anchor="middle" fill="#241c16"><path d="M500 122h104v100H500zM612 122h104v100H612z" fill="#d3a468"/><path d="M724 122h104v100H724z" fill="#dcb078"/><path d="M890 122h104v100H890z" fill="#c99859"/><path d="M541 122h22v24h-22zM653 122h22v24h-22zM765 122h22v24h-22zM931 122h22v24h-22z" fill="#efdcb2"/><text x="552" y="200">11</text><text x="664" y="200">12</text><text x="776" y="200">13</text><text x="942" y="200">15</text><text x="859" y="196" fill="#c8321f" font-size="60">?</text></g></svg>
+<ul class="trois-c"><li><span class="m">Le poids</span>Les livres dans les petits cartons, le léger dans les grands.</li><li><span class="m">Le précieux</span>Papiers, bijoux et clés voyagent avec vous.</li><li><span class="m">Les fils</span>Photographiez les branchements avant de débrancher.</li></ul>
+<p style="margin-top:28px">Et gardez la liste. Dans un an, elle dira encore où sont les décorations de Noël.</p></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const C=[['Cuisine','cafetière, tasses, ouvre-boîte'],['Chambre','draps, couette, réveil'],['Bureau','box internet, chargeurs, multiprise'],['Cuisine','casseroles, couvercles'],['Salon','livres'],['Cuisine','épices, huile, sel'],['Cuisine','assiettes, saladier'],['Chambre','pulls, manteaux'],['Cuisine','moule à gaufres'],['Salon','lampe, coussins'],['Cuisine','torchons, tabliers'],['Cuisine','verres']];
+const faux=['Des passoires. Trois.','Un moule à gaufres','Des livres. Pourquoi ?','Des couvercles, sans casseroles','Les verres à pied','Encore des passoires','Un tablier','Le sel','Un câble inconnu','Des torchons','Des bocaux vides'];
+let num=false,n=0;
+function mur(){n=0;$('mur').innerHTML=C.map(([p],i)=>`<button type="button" class="ca">${num?`<strong>${i+1}</strong><em>${p}</em>`:'Cuisine'}</button>`).join('');
+ $('listec').classList.toggle('la',num);$('numeros').textContent=num?'Revenir à « Cuisine »':'Essayer avec des numéros';$('ditc').textContent=num?'Vous cherchez « cafetière » dans la liste : carton 1. Ouvrez-le.':'Ouvrez un carton.';
+ [...$('mur').children].forEach((b,i)=>b.onclick=()=>{if(b.classList.contains('ouvert'))return;n++;b.classList.add('ouvert');
+  if(num){b.textContent=C[i][1];if(!i){b.classList.add('gagne');$('ditc').textContent=n>1?'La voilà. Le café est servi.':'Un seul carton ouvert. Le café est servi.'}else $('ditc').textContent='Celui-là, c’est le '+(i+1)+'. La liste dit : carton 1.';return}
+  if(n===12){b.textContent='La cafetière !';b.classList.add('gagne');$('ditc').textContent='Douze cartons. Il est midi, autant déjeuner.'}
+  else{b.textContent=faux[n-1];$('ditc').textContent=n===1?'Un carton ouvert, pas de café.':n+' cartons ouverts, toujours pas de café.'}})}
+$('listec').innerHTML=C.map(([p,c],i)=>`<li><b>${i+1}. ${p}</b> : ${c.replace('cafetière','<mark>cafetière</mark>')}</li>`).join('');
+$('numeros').onclick=()=>{num=!num;mur()};mur();
+}
+</script>

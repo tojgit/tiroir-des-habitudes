@@ -2,19 +2,24 @@
 # Il crée les pages carnet/<slug>/, la liste carnet/, le plan du site (sitemap.xml) et met à jour la page d'accueil.
 import os,html,json,sys
 sys.path.insert(0,os.path.dirname(__file__))
-from articles import ARTICLES as TOUS_LES_ARTICLES
+from articles import ARTICLES as TOUS_LES_ARTICLES,NOUVELLES
+from applis import APPS as APPLIS
 # Publication planifiée : un article n'apparaît sur le site qu'à partir de sa date (heure de Paris).
 # Une GitHub Action relance ce script chaque matin (.github/workflows/publication-carnet.yml).
 import datetime,shutil
 from zoneinfo import ZoneInfo
 AUJOURDHUI=os.environ.get("CARNET_DATE") or datetime.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
-ARTICLES=sorted([a for a in TOUS_LES_ARTICLES if a["date"]<=AUJOURDHUI],key=lambda a:a["date"],reverse=True)
-A_VENIR=[a for a in TOUS_LES_ARTICLES if a["date"]>AUJOURDHUI]
-from applis import APPS as APPLIS
+# Un article sans date, ou dont l'appli n'a pas encore d'adresse dans applis.py, reste caché : il attend la sortie de l'appli.
+ADRESSES={x["id"]:x["url"] for x in APPLIS if x.get("url")}
+for a in TOUS_LES_ARTICLES:
+    if a["appli"] in ADRESSES: a.setdefault("app_url",ADRESSES[a["appli"]])
+en_ligne=lambda a:bool(a.get("date")) and a["date"]<=AUJOURDHUI and a["appli"] in ADRESSES
+ARTICLES=sorted([a for a in TOUS_LES_ARTICLES if en_ligne(a)],key=lambda a:a["date"],reverse=True)
+A_VENIR=[a for a in TOUS_LES_ARTICLES if not en_ligne(a)]
 BASE=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))
 SITE="https://tiroirdeshabitudes.com/"
 LOGO='<span class="logo" aria-hidden="true"><i style="background:#1f2a44"></i><i style="background:#3d5a45"></i><i style="background:#c9962f"></i><i style="background:#b8863a"></i></span>'
-APPS={"seances":("Séances poids du corps","#3d5a45"),"scores":("Score de jeux","#e63946"),"flechettes":("Fléchettes","#5b7083")}
+APPS={"seances":("Séances poids du corps","#3d5a45"),"scores":("Score de jeux","#e63946"),"flechettes":("Fléchettes","#5b7083"),**NOUVELLES}
 def mois(d):
     y,m,j=d.split('-');M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
     return f"{'1er' if j=='01' else int(j)} {M[int(m)-1]} {y}"
@@ -81,9 +86,9 @@ def article(a):
         h=h.replace("</head>",f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={a["polices"]}&display=swap">\n</head>',1)+mise_en_scene(a)+'\n<div class="art suite">'
     else: h+=article_illustre(a)
     h+=f"""
-<aside class="cta" style="--c:{a['couleur']}"><b class="nom-appli petit-logo">{logo_appli(next(x for x in APPLIS if x["id"]==a["appli"]),"../../")}Essayez avec l’appli {html.escape(a['app_nom'])}</b><p>{html.escape(a['cta'])}</p>
+<aside class="cta" style="--c:{a['couleur']}"><b class="nom-appli petit-logo">{logo_appli(next(x for x in APPLIS if x["id"]==a["appli"]),"../../")}Essayez avec l’appli {html.escape(insecables(a['app_nom']))}</b><p>{html.escape(a['cta'])}</p>
 <div class="cta-btns"><a class="b plein" href="{a['app_url']}">Ouvrir l’appli</a><a class="b" href="{a['app_url']}?installer">Installer</a></div>{page_lien(a['appli'],'../../')}</aside>
-{('<nav class="autres"><h2>À lire aussi</h2>'+''.join(f'<a href="../{b["slug"]}/"><span class="etiquette" style="--c:{b["couleur"]}">{html.escape(b["app_nom"])}</span><b>{html.escape(b["titre"])}</b></a>' for b in autres)+'</nav>') if autres else ''}
+{('<nav class="autres"><h2>À lire aussi</h2>'+''.join(f'<a href="../{b["slug"]}/"><span class="etiquette" style="--c:{b["couleur"]}">{html.escape(b["app_nom"])}</span><b>{html.escape(insecables(b["titre"]))}</b></a>' for b in autres)+'</nav>') if autres else ''}
 {'</div>' if a.get('format') else '</div></main>'}
 <footer class="pied"><a href="../../">Tiroir des Habitudes</a> · Des petites applis simples, sans publicité</footer>
 <script type="application/ld+json">{json.dumps(j,ensure_ascii=False)}</script>
@@ -319,4 +324,4 @@ seo=f"""
 t=entre(t,"seo",seo)
 t,n=re.subn(r"<title>.*?</title>",lambda m:"<title>"+e(titre_site)+"</title>",t,count=1);assert n==1
 open(idx,"w",encoding="utf-8").write(t)
-print("ok",len(ARTICLES),"publiés,",len(A_VENIR),"à venir :",", ".join(a["date"]+" "+a["slug"] for a in sorted(A_VENIR,key=lambda a:a["date"])))
+print("ok",len(ARTICLES),"publiés,",len(A_VENIR),"à venir :",", ".join(a.get("date","sans date")+" "+a["slug"] for a in sorted(A_VENIR,key=lambda a:a.get("date","sans date"))))

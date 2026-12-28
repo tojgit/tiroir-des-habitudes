@@ -137,3 +137,68 @@ BLOCS={
 "semaines":sem([({0,3},(),"2 par semaine :","deux séances complètes (full body)."),({0,2,4},(),"3 par semaine :","full body, ou haut, bas et abdos."),({0,2,4},(1,5),"4 et plus :","des séances intenses, et des douces en pointillés (étirements, Pilates).")]),
 "marques":marques(),
 }
+
+# ---------- Dessins des articles des applis à venir ----------
+CREME,PALE="#efe7d6","#cfc6b2"
+def boite(x,y,l,h,r=12,f="#fff",e=2.5): return f'<rect x="{x}" y="{y}" width="{l}" height="{h}" rx="{r}" fill="{f}" stroke="{ENCRE}" stroke-width="{e}"/>'
+def souffle():
+    # Une vague de 10 s : 5 s de montée, 5 s de descente ; le point avance au même rythme
+    v="M20 210C70 210 80 80 130 80S190 210 240 210 300 80 350 80 410 210 460 210"
+    return f'<path d="{v}V290H20Z" fill="var(--c)" opacity=".14"/><path d="{v}" fill="none" stroke="var(--c)" stroke-width="7" stroke-linecap="round"/><path d="M20 290H460" stroke="{PALE}" stroke-width="3"/>'+"".join(f'<path d="M{x} 282v16" stroke="{ENCRE}" stroke-width="3" stroke-linecap="round"/>' for x in(20,130,240,350,460))+"".join(txt(x,272,"5 s",20) for x in(75,185,295,405))+txt(130,56,"J’inspire",22)+txt(350,56,"J’expire",22)+f'<circle r="14" fill="{OR}" stroke="{ENCRE}" stroke-width="3"><animateMotion dur="20s" repeatCount="indefinite" path="{v}" calcMode="linear"/></circle>'
+def lit():
+    return f'<path d="M40 292V120a14 14 0 0 1 28 0v172M412 292V190a14 14 0 0 1 28 0v102" fill="#c99a55" stroke="{ENCRE}" stroke-width="2.5"/>'+boite(66,226,350,42,8,CREME)+f'<rect x="84" y="176" width="104" height="52" rx="24" fill="#fff" stroke="{ENCRE}" stroke-width="2.5" transform="rotate(-6 136 202)"/><path d="M176 228c4-34 24-46 56-46h150c24 0 34 16 34 40v34c-20 14-38-4-60 6s-44 4-66-4-50 10-74 2-42 0-42-14z" fill="var(--c)" stroke="{ENCRE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M178 226c6-30 24-44 56-44h28c-26 8-36 24-38 46z" fill="#fff" stroke="{ENCRE}" stroke-width="2.5" stroke-linejoin="round"/>'+boite(278,34,132,112,14)+f'<path d="M278 66V48a14 14 0 0 1 14-14h104a14 14 0 0 1 14 14v18z" fill="{ROUGE}" stroke="{ENCRE}" stroke-width="2.5"/><path d="M310 24v20M378 24v20" stroke="{ENCRE}" stroke-width="6" stroke-linecap="round"/>'+txt(344,108,"7 à 14",31)+txt(344,132,"jours",18,"#5e6372")
+def brosse(x,y,k=1,use=False,rot=0):
+    import random
+    a=random.Random(4);p=""
+    for i in range(10):
+        d=(i-4.5)*3.4+a.uniform(-7,7) if use else 0;h=30-abs(d)*.45 if use else 34
+        p+=f'<path d="M{12+i*7.4:.1f} 0Q{12+i*7.4:.1f} {-h*.6:.1f} {12+i*7.4+d:.1f} {-h:.1f}" stroke="{["var(--c)","#8cc3e0"][i%2] if not use else ["#8c93a3","#b9bec9"][i%2]}" stroke-width="6" stroke-linecap="round" fill="none"/>'
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({k})">{p}<path d="M10 0H84c14 0 20 5 40 5H290a11 11 0 0 1 0 22H120C100 27 98 18 84 18H10A9 9 0 0 1 10 0Z" fill="{"#e6dfcf" if use else OR}" stroke="{ENCRE}" stroke-width="2.5"/></g>'
+def hotte():
+    m="".join(f'<path d="M{x} 176l24 44M{x+24} 176l-24 44" stroke="#8c93a3" stroke-width="2.5"/>' for x in range(120,360,24))
+    return boite(196,8,88,74,4,"#d5d9e2")+f'<path d="M196 82h88l96 90H100z" fill="#e7eaf0" stroke="{ENCRE}" stroke-width="2.5" stroke-linejoin="round"/>'+boite(92,172,296,52,8,"#fffdf8")+m+f'<rect x="92" y="172" width="296" height="52" rx="8" fill="none" stroke="var(--c)" stroke-width="5"/>'+"".join(f'<path d="M{x} 306c-14-14 14-24 0-40" fill="none" stroke="{PALE}" stroke-width="6" stroke-linecap="round"/>' for x in(170,240,310))+"".join(f'<path d="M{x} {y}c8 11 10 15 10 20a10 10 0 0 1-20 0c0-5 2-9 10-20z" fill="{OR}" stroke="{ENCRE}" stroke-width="2.5"/>' for x,y in((134,226),(348,232)))
+def pochettes():
+    s=""
+    for i,(t,f,c) in enumerate((("Toujours","var(--c)","#fff"),("5 ans",OR,ENCRE),("2 ans","#fff",ENCRE))):
+        x,y=50+i*60,34+i*88
+        s+=f'<path d="M{x+14} {y+22}l4-20h190l6 20z" fill="#fff" stroke="{ENCRE}" stroke-width="2.5" stroke-linejoin="round"/><path d="M{x+100} {y+4}h90" stroke="{PALE}" stroke-width="3"/><path d="M{x} {y+20}q0-10 10-10h70l14 14h146q12 0 12 12v62q0 10-10 10H{x+10}q-10 0-10-10z" fill="{f}" stroke="{ENCRE}" stroke-width="2.5" stroke-linejoin="round"/>'+txt(x+18,y+62,t,26,c,"start")
+    return s
+def cherche():
+    s=""
+    for r in range(3):
+        for c in range(4):
+            vu=r*4+c<6;x,y=40+c*100,16+r*98
+            s+=f'<rect x="{x}" y="{y}" width="92" height="90" rx="12" fill="{CREME if vu else "#fff"}" stroke="{PALE}" stroke-width="2.5"/>'+(f'<path d="M{x+30} {y+46}l12 12 22-26" fill="none" stroke="{PALE}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' if vu else "")
+    cle=f'<g transform="translate(272 150) rotate(28)" fill="none" stroke="{OR}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle r="12"/><path d="M12 0h42M40 0v12M53 0v12"/></g>'
+    return s+f'<circle cx="290" cy="160" r="66" fill="#fffdf8" stroke="var(--c)" stroke-width="12"/>{cle}<path d="M338 208l58 58" stroke="{ENCRE}" stroke-width="20" stroke-linecap="round"/>'
+def cartons():
+    def c(x,y,n,p,l=132,h=92,f="#e8c88f"): return boite(x,y,l,h,5,f)+f'<path d="M{x+l/2-11} {y}h22v26h-22z" fill="#c99a55"/>'+txt(x+16,y+h-18,n,42,a="start")+txt(x+l-12,y+h-20,p,16,"#5b4320","end",800)
+    return c(36,200,"1","Cuisine")+c(174,200,"2","Chambre")+c(312,200,"3","Bureau")+c(104,102,"4","Salon")+c(242,102,"5","Cuisine",f=OR)+f'<g transform="translate(300 8) rotate(5)">{boite(0,0,146,84,8)}<path d="M0 26h146" stroke="var(--c)" stroke-width="3"/>{txt(12,20,"Carton 5",16,"var(--c)","start")}{txt(12,48,"Cafetière",16,ENCRE,"start",700)}{txt(12,70,"Tasses",16,ENCRE,"start",700)}</g>'
+def soixante_six():
+    s=""
+    for i in range(66):
+        x,y=38+i%11*37,48+i//11*37;d=i<21
+        s+=f'<rect x="{x}" y="{y}" width="30" height="30" rx="8" fill="{"var(--c)" if d else "#fff"}" stroke="{"var(--c)" if d else PALE}" stroke-width="2.5"/>'
+    return s+f'<circle cx="423" cy="248" r="24" fill="{OR}" stroke="{ENCRE}" stroke-width="2.5"/>'+txt(423,256,"66",22)+txt(38,34,"21 jours, et ce n’est pas fini",20,"var(--c)","start")+txt(38,300,"La moyenne mesurée : 66 jours",20,a="start")
+def carte_postale():
+    timbre=lambda x,f,d:f'<g transform="translate({x} 62)"><rect width="50" height="60" rx="3" fill="#fff" stroke="{ENCRE}" stroke-width="2.5" stroke-dasharray="5 3"/><rect x="7" y="7" width="36" height="46" fill="{f}"/>{d}</g>'
+    return '<g transform="rotate(-4 240 160)">'+f'<rect x="38" y="40" width="410" height="250" rx="10" fill="#1f2a4426"/>'+boite(34,34,410,250,10)+f'<path d="M238 58v202" stroke="{PALE}" stroke-width="2.5"/>'+"".join(f'<circle cx="62" cy="{y-7}" r="6" fill="var(--c)"/>'+txt(78,y,t,17,ENCRE,"start",700) for y,t in((104,"Le café au soleil"),(152,"Le fou rire"),(200,"Le bus à l’heure")))+"".join(f'<path d="M{58} {y}h162" stroke="{PALE}" stroke-width="2"/>' for y in(116,164,212))+timbre(258,"#f0b64a",'<circle cx="25" cy="30" r="11" fill="#fff"/>')+timbre(318,"#8cc3e0",'<path d="M14 26h18v14a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6zM32 29q8 0 8 6t-8 6" fill="none" stroke="#fff" stroke-width="4"/>')+timbre(378,"var(--c)",f'<path transform="translate(15 20)" d="{COEUR}" fill="#fff"/>')+f'<g fill="none" stroke="{ENCRE}" stroke-width="2.5" opacity=".55"><circle cx="318" cy="176" r="30"/><circle cx="318" cy="176" r="22"/><path d="M352 166q10-8 20 0t20 0 20 0M352 178q10-8 20 0t20 0 20 0M352 190q10-8 20 0t20 0 20 0"/></g>'+txt(258,248,"À moi, dans un mois",16,"var(--c)","start")+"</g>"
+HEROS.update({
+"coherence-cardiaque-5-minutes":(souffle(),"Le point monte : inspirez. Il redescend : expirez.",[("5 s","pour inspirer, 5 s pour expirer"),("6","souffles par minute"),("5 min","par séance")]),
+"frequence-laver-draps":(lit(),"Une semaine, c’est l’idéal ; deux, le maximum.",[("1 à 2","semaines pour les draps"),("3 à 4","usages pour une serviette"),("60 °C","si l’étiquette le permet")]),
+"quand-changer-brosse-a-dents":(brosse(70,110,1.15,False,-4)+txt(74,56,"Neuve",22,"var(--c)","start")+brosse(70,250,1.15,True,3)+txt(74,196,"À changer",22,"#5e6372","start"),"Des poils pliés ou écartés : trois mois ou pas, on change.",[("3 mois","au maximum"),("4","brosses par an"),("Debout","pour bien sécher")]),
+"nettoyer-filtre-hotte":(hotte(),"Le filtre en métal retient la graisse, tant qu’il n’est pas plein.",[("1 mois","entre deux nettoyages"),("20 min","de dégraissant"),("6 mois","pour changer le charbon")]),
+"papiers-importants-combien-de-temps":(pochettes(),"Trois durées couvrent presque tous les papiers.",[("2 ans","l’assurance, après le contrat"),("5 ans","factures et relevés"),("Toujours","l’état civil")]),
+"retrouver-objet-perdu-maison":(cherche(),"Une case après l’autre : ce qui est vu n’est plus à revoir.",[("5","étapes"),("1 case","à la fois"),("1 place","par objet, pour la suite")]),
+"numeroter-cartons-demenagement":(cartons(),"Le numéro sur le carton, le détail dans la liste.",[("3","numéros par carton"),("3 à 5","objets notés"),("1","carton pour le premier soir")]),
+"habitude-21-jours":(soixante_six(),"En couleur, les 21 jours du mythe ; au bout, la moyenne mesurée.",[("66","jours en moyenne"),("18 à 254","selon les personnes"),("1 oubli","ne casse rien")]),
+"noter-trois-choses-positives":(carte_postale(),"Trois petites choses, à relire plus tard.",[("1 à 2","fois par semaine"),("3","choses, ou une seule"),("27","études comparées")]),
+})
+def jours():
+    # Échelle de 0 à 260 jours
+    X=lambda j:20+j*1.65
+    return f'<svg viewBox="0 0 480 130" aria-hidden="true" style="display:block;width:100%;margin:18px 0"><path d="M{X(0)} 70H{X(260)}" stroke="{PALE}" stroke-width="10" stroke-linecap="round"/><path d="M{X(18)} 70H{X(254)}" stroke="var(--c)" stroke-width="10" stroke-linecap="round" opacity=".45"/><path d="M{X(21)} 52v36" stroke="{ENCRE}" stroke-width="3"/><circle cx="{X(66)}" cy="70" r="13" fill="{OR}" stroke="{ENCRE}" stroke-width="3"/>'+txt(X(21),40,"21 : le mythe",16)+txt(X(66)+8,112,"66 : la moyenne",18,"var(--c)")+txt(X(254),112,"254",18)+"</svg>"
+BLOCS.update({
+"brosses":'<div class="fiches" style="--n:2">'+"".join(f'<figure><svg class="figurine" viewBox="0 0 110 70" aria-hidden="true">{brosse(6,46,1,u)}</svg><figcaption><b>{n}</b>{t}</figcaption></figure>' for u,n,t in((False,"On garde","poils droits, moins de 3 mois"),(True,"On change","poils pliés ou écartés")))+"</div>",
+"jours":jours(),
+})

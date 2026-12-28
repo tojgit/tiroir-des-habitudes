@@ -643,3 +643,57 @@ ARTICLES=[
  "format":"jeux-noel-en-famille.html","polices":"Shrikhand&family=Patrick+Hand",
  "cta":"Score de jeux compte les points de tous les jeux de cet article : choisissez le jeu, ajoutez les joueurs, l’appli fait les totaux et annonce le gagnant."},
 ]
+
+# ---------- Articles des applis à venir ----------
+# Ils n'ont pas de « date » : ils restent cachés. À la sortie d'une appli, donnez une date à ses articles.
+# Même datés, ils attendent que l'appli ait son adresse (« url ») dans applis.py : pas d'article avant l'appli.
+# Avant de dater : relire le « cta », écrit d'après la maquette, et vérifier que l'appli fait bien ce qu'il annonce.
+# Clé = id de l'appli dans applis.py ; valeur = nom affiché, couleur des articles.
+NOUVELLES={"respiration":("Respiration guidée","#34697a"),"cetait-quand":("C’était quand ?","#2c4fb3"),"rangement":("Où je l’ai mis ?","#17505e"),"habitudes":("Suivi d’habitudes","#a3315f"),"gratitude":("Journal de gratitude","#a81f3f")}
+ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]][1]) for a in [
+{"slug":"coherence-cardiaque-5-minutes","appli":"respiration","lecture":"4 min",
+ "titre":"La cohérence cardiaque en 5 minutes",
+ "resume":"Cinq secondes pour inspirer, cinq secondes pour expirer : comment s’y prendre, à quel moment, et ce que l’on sait vraiment de ses effets.",
+ "format":"coherence-cardiaque-5-minutes.html","polices":"Young+Serif&family=Mulish:wght@400;700",
+ "cta":"Choisissez la mer, la prairie ou le feu de bois : le lieu respire au rythme de 5 secondes, et vous le suivez les yeux ouverts ou fermés."},
+{"slug":"frequence-laver-draps","appli":"cetait-quand","date":"2027-01-06","lecture":"3 min",
+ "titre":"Tous les combien laver ses draps, ses serviettes et sa couette ?",
+ "resume":"Les repères d’un hygiéniste pour le linge de lit et de toilette, la bonne température, et comment trouver un rythme que l’on tient.",
+ "format":"frequence-laver-draps.html","polices":"Archivo:wdth,wght@125,850&family=Figtree:wght@400;600;700;800",
+ "cta":"Notez d’un geste le jour où vous changez les draps : l’appli retient la date, apprend votre rythme et vous la redonne quand vous vous posez la question."},
+{"slug":"quand-changer-brosse-a-dents","appli":"cetait-quand","date":"2027-01-20","lecture":"2 min",
+ "titre":"Quand changer de brosse à dents ?",
+ "resume":"Tous les trois mois, ou plus tôt si les poils s’écartent : les signes à regarder et la bonne façon de ranger sa brosse.",
+ "format":"quand-changer-brosse-a-dents.html","polices":"Shantell+Sans:wght@500;700;800",
+ "cta":"Notez le jour de la brosse neuve : la vignette prend la poussière avec le temps, et la fiche vous dit depuis combien de temps vous l’avez."},
+{"slug":"nettoyer-filtre-hotte","appli":"cetait-quand","date":"2027-02-03","lecture":"3 min",
+ "titre":"Tous les combien nettoyer le filtre de sa hotte ?",
+ "resume":"Une fois par mois pour un filtre en métal, un remplacement pour le charbon : comment reconnaître le vôtre et le nettoyer sans y passer la matinée.",
+ "format":"nettoyer-filtre-hotte.html","polices":"Caprasimo&family=Hanken+Grotesk:wght@400;700&family=Gaegu:wght@700",
+ "cta":"Le filtre de la hotte est typiquement la chose dont on ne sait plus quand on l’a faite. Notez-la une fois, l’appli s’en souvient."},
+{"slug":"papiers-importants-combien-de-temps","appli":"rangement","date":"2027-01-13","lecture":"4 min",
+ "titre":"Papiers importants : combien de temps les garder, et où les ranger",
+ "resume":"Factures, assurance, impôts, bulletins de salaire : les durées officielles dans un tableau, et un rangement en trois pochettes pour tout retrouver.",
+ "format":"papiers-importants-combien-de-temps.html","polices":"Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;600;700",
+ "cta":"Rangez une fois, notez la pièce et l’endroit : le jour où vous cherchez le livret de famille ou les passeports, la bonne pièce s’allume."},
+{"slug":"retrouver-objet-perdu-maison","appli":"rangement","date":"2027-01-27","lecture":"4 min",
+ "titre":"Retrouver un objet perdu à la maison : la méthode en 5 étapes",
+ "resume":"Pourquoi on oublie où l’on pose ses affaires, comment chercher sans retourner toute la maison, et le petit geste qui évite de recommencer.",
+ "format":"retrouver-objet-perdu-maison.html","polices":"Gabarito:wght@700;800&family=Figtree:wght@400;600;700",
+ "cta":"Notez la place d’un objet au moment où vous le rangez, avec une photo si vous voulez. Le jour venu, tapez son nom : la bonne pièce s’allume."},
+{"slug":"numeroter-cartons-demenagement","appli":"rangement","date":"2027-02-10","lecture":"3 min",
+ "titre":"Numéroter ses cartons de déménagement pour tout retrouver",
+ "resume":"Un numéro sur le carton, une liste à côté, une pièce d’arrivée : la méthode qui évite d’ouvrir douze cartons pour trouver la cafetière.",
+ "format":"numeroter-cartons-demenagement.html","polices":"Permanent+Marker&family=Work+Sans:wght@400;600;700",
+ "cta":"Le mode déménagement garde la liste de chaque carton et sa pièce d’arrivée. Cherchez « cafetière », l’appli vous dit lequel ouvrir."},
+{"slug":"habitude-21-jours","appli":"habitudes","lecture":"4 min",
+ "titre":"21 jours pour prendre une habitude : mythe ou réalité ?",
+ "resume":"D’où vient ce chiffre, ce qu’une étude a mesuré (66 jours en moyenne, de 18 à 254), et pourquoi manquer un jour n’est pas grave.",
+ "format":"habitude-21-jours.html","polices":"Baloo+2:wght@700;800&family=Figtree:wght@400;600;700",
+ "cta":"Un geste pour noter la journée, sans reproche les jours où l’on oublie : l’appli montre le chemin parcouru, pas les trous."},
+{"slug":"noter-trois-choses-positives","appli":"gratitude","lecture":"4 min",
+ "titre":"Pourquoi noter trois choses positives, et à quel rythme",
+ "resume":"Ce que l’on sait des journaux de gratitude, pourquoi une ou deux fois par semaine peut suffire, et des idées pour les jours où rien ne vient.",
+ "format":"noter-trois-choses-positives.html","polices":"Abril+Fatface&family=Caveat:wght@600&family=Figtree:wght@400;600;700",
+ "cta":"Écrivez une à trois petites choses sur une carte postale, glissez-la dans la boîte : elle vous revient un mois plus tard."},
+]]

@@ -1,0 +1,57 @@
+<style>
+/* L'écharpe : elle se tricote pendant la lecture, un rang par jour, 66 rangs */
+.laine-scene{--framb:#a3315f;--rose:#f3c6d3;--gris:#b9b4b6;--encre:#33222b;--ecru:#fbf3ec;font:400 1.12rem/1.65 Figtree,system-ui,sans-serif;color:var(--encre);background:var(--ecru);overflow-x:clip}
+.laine-scene *{box-sizing:border-box;min-width:0}
+.laine-scene h1,.laine-scene h2,.laine-scene .b2{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;letter-spacing:-.015em;text-wrap:balance;margin:0;color:inherit}
+.laine-scene p{margin:14px 0 0}
+.debut-l{background:var(--framb);color:#fff;padding:clamp(30px,5vw,64px) 20px clamp(34px,5vw,60px)}.debut-l>div{max-width:1040px;margin:0 auto}
+.debut-l h1{font-size:clamp(2.5rem,7vw,5.2rem);line-height:.98;max-width:10em}.debut-l p{font-size:1.18rem;max-width:33em}
+.ouvrage{max-width:1040px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:clamp(74px,17vw,190px) minmax(0,1fr);gap:clamp(22px,6vw,84px)}
+.colonne{position:relative}
+.colonne>svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.aiguille{position:absolute;left:-14px;right:-14px;top:0;height:0;z-index:2}
+.aiguille::before{content:"";position:absolute;left:0;right:0;top:-5px;height:10px;border-radius:9px;background:#c98a3a}
+.aiguille::after{content:"";position:absolute;right:-7px;top:-10px;width:20px;height:20px;border-radius:50%;background:#7a4d18}
+.aiguille b{position:absolute;left:50%;top:12px;transform:translateX(-50%);white-space:nowrap;background:var(--encre);color:#fff;border-radius:99px;padding:3px 13px;font:700 1rem/1.5 "Baloo 2",sans-serif}
+.recit>section{padding:clamp(44px,7vw,92px) 0 clamp(20px,3vw,40px)}
+.recit h2{font-size:clamp(1.65rem,4.3vw,2.9rem);line-height:1.06}
+.enorme{font:800 clamp(5rem,19vw,12rem)/.82 "Baloo 2",sans-serif;color:var(--framb);display:block;margin:10px 0 0;letter-spacing:-.05em}
+.maltz{background:#fff;padding:20px 22px;margin-top:22px;border-radius:16px;display:grid;grid-template-columns:90px 1fr;gap:18px;align-items:center;line-height:1.45}.maltz svg{display:block;width:100%;height:auto}
+.accrocs{list-style:none;padding:0;margin:22px 0 0}.accrocs li{margin:0;padding:15px 0;border-top:3px dotted var(--gris)}.accrocs b{display:block;font:800 1.35rem/1.2 "Baloo 2",sans-serif;color:var(--framb)}
+.tailles{background:#3f2b36;color:#fff;padding:clamp(46px,7vw,88px) 0;margin-top:clamp(30px,5vw,60px);overflow:hidden}.tailles>div{max-width:1040px;margin:0 auto;padding:0 20px}.tailles h2{font-size:clamp(1.7rem,4.6vw,3.1rem);line-height:1.06}
+.tricots{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:26px}.tricots li{margin:0}.tricots svg{display:block;height:auto;margin-top:8px}.tricots .b2{font-size:1.300rem;line-height:1.2}
+.bas-l{max-width:1040px;margin:0 auto;padding:clamp(44px,7vw,84px) 20px 10px}.bas-l h2{font-size:clamp(1.7rem,4.600vw,3.1rem);line-height:1.06}
+.laine-scene .petit{font-size:.98rem;color:#6a5660;margin-top:28px}.laine-scene .petit a{color:inherit}
+@media(max-width:600px){.ouvrage{padding-left:18px}.aiguille{left:-8px;right:-8px}.aiguille b{font-size:.95rem;padding:2px 10px}.maltz{grid-template-columns:minmax(0,1fr)}.maltz svg{width:90px}}
+</style>
+<main class="laine-scene">
+<header class="debut-l"><div><h1>21 jours pour prendre une habitude : mythe ou réalité ?</h1><p>Un mythe. Mais une bonne nouvelle se cache derrière. Pour la trouver, on va tricoter une écharpe : un jour, un rang. Descendez, elle avance toute seule.</p></div></header>
+<div class="ouvrage"><div class="colonne" id="colonne"><svg id="echarpe" aria-hidden="true"></svg><div class="aiguille" id="aiguille" aria-hidden="true"><b id="rang">jour 1</b></div></div>
+<div class="recit">
+<section><h2>Un chirurgien, un livre, un malentendu</h2><p>Tout part d’un livre de 1960. Son auteur, le chirurgien esthétique Maxwell Maltz, avait remarqué que ses patients mettaient environ 21 jours à se faire à leur nouveau visage.</p><div class="maltz"><svg viewBox="0 0 90 100" aria-hidden="true"><ellipse cx="45" cy="44" rx="37" ry="42" fill="#c98a3a"/><ellipse cx="45" cy="44" rx="29" ry="34" fill="#cfe4ea"/><path d="M33 40v6M56 40v6M34 58q11 9 22 0" stroke="#33222b" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M40 84h10v16H40z" fill="#7a4d18"/></svg><span>Une observation, pas une expérience. Et elle parlait de miroirs, pas de sport ni de lecture. Le chiffre est resté parce qu’il est court et encourageant.</span></div></section>
+<section><h2>Ce qu’une étude a mesuré</h2><span class="enorme">66</span><p><b>jours en moyenne</b>, pour qu’un geste devienne presque automatique. À Londres, l’équipe de Phillippa Lally a suivi 96 étudiants. Chacun avait choisi un geste quotidien : un fruit au déjeuner, un quart d’heure de course avant le dîner.</p><p>Les gestes simples s’installent plus vite. Dans cette étude, le sport demandait environ une fois et demie plus de temps que boire ou manger quelque chose.</p></section>
+<section><h2>Vous avez vu le rang gris ?</h2><p>C’est un jour oublié. L’écharpe tient quand même.</p><p>Dans l’étude, un oubli isolé n’avait pas d’effet notable. Le compteur ne repart pas à zéro. Ce qui compte, c’est de reprendre : ce sont les oublis nombreux qui empêchent l’habitude de s’installer.</p></section>
+<section><h2>Pour que les mailles tiennent</h2><ul class="accrocs"><li><b>Accrochez le geste à un moment</b>« Après le café du matin » marche mieux que « plus souvent ».</li><li><b>Commencez très petit</b>Deux pages, cinq minutes, un verre d’eau.</li><li><b>Une seule pelote à la fois</b>Une habitude, jusqu’à ce qu’elle ne demande plus d’effort.</li><li><b>Après une pause, reprenez en plus petit</b>Inutile de vouloir rattraper les rangs manqués.</li></ul></section>
+</div></div>
+<section class="tailles"><div><h2>Personne ne tricote à la même vitesse</h2><p>Voici, à la même échelle, les écarts mesurés par l’étude.</p><ul class="tricots" id="tricots"></ul></div></section>
+<section class="bas-l"><h2>Et la bonne nouvelle ?</h2><p style="max-width:36em">Il n’y a pas de date limite. Au vingt-deuxième jour, si c’est encore difficile, rien n’est raté : l’écharpe est simplement en cours.</p>
+<p class="petit">Sources, en anglais : <a href="https://www.scientificamerican.com/article/how-long-does-it-really-take-to-form-a-habit/">Scientific American</a> ; <a href="https://bps.org.uk/research-digest/how-form-habit">British Psychological Society</a> et <a href="https://www.surrey.ac.uk/news/does-it-really-take-66-days-form-habit-we-asked-expert-dr-pippa-lally">Université du Surrey</a>, sur l’étude de Phillippa Lally et de ses collègues.</p></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),N=66,OUBLI=40;
+const maille=(x,y,w,h,c)=>`<path d="M${x} ${y}l${w/2} ${h*.55} ${w/2}-${h*.55}v${h*.72}l-${w/2} ${h*.55}-${w/2}-${h*.55}z" fill="${c}"/>`;
+const teinte=i=>i===OUBLI?'#8d878a':i===21?'#e0a03a':i===N?'#e0a03a':i%11<2?'#f3c6d3':i%11<4?'#c4567f':'#a3315f';
+let H=0,R=[];
+function tricote(){const c=$('colonne'),w=c.clientWidth;H=c.clientHeight;const s=$('echarpe'),k=w>120?12:8,m=w/k,h=(H-70)/N;s.setAttribute('viewBox',`0 0 ${w} ${H}`);
+ s.innerHTML=Array.from({length:N},(_,i)=>{const n=i+1;let o='';const l=Math.max(1,Math.round(h/(m*.95))),hh=h/l;for(let r=0;r<l;r++)for(let j=0;j<k;j++)o+=maille(j*m,i*h+r*hh,m*.96,hh,teinte(n));
+  if(n===21||n===N)o+=`<g transform="translate(${w/2} ${i*h+h/2+2})"><rect x="${-w*.36}" y="-17" width="${w*.72}" height="34" rx="6" fill="#fff"/><text y="7" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="20" fill="#33222b">${n===21?'21':'66'}</text></g>`;
+  return`<g>${o}</g>`}).join('');R=[...s.children];avance()}
+function avance(){const y=$('colonne').getBoundingClientRect().top,v=Math.max(1,Math.min(N,Math.ceil((innerHeight*.62-y)/((H-70)/N))));R.forEach((g,i)=>g.style.display=i<v?'':'none');$('aiguille').style.top=v*(H-70)/N+6+'px';$('rang').textContent=v===OUBLI?'oublié':v===N?'jour 66 !':'jour '+v}
+let att=0;addEventListener('scroll',()=>{att=att||requestAnimationFrame(()=>{att=0;if(H)avance()})},{passive:true});
+new ResizeObserver(()=>{if($('colonne').clientHeight&&$('colonne').clientHeight!==H)tricote()}).observe($('colonne'));
+// Trois ouvrages à la même échelle : 254 jours font toute la largeur
+const e=n=>{const p=5;let o='';for(let i=0;i<n;i+=2)for(let r=0;r<9;r++)o+=`<path d="M${i*p} ${r*12+1}l5.500 5 5.500-5v-0l-1.500 7-4 4-4-4z" transform="translate(0 0)" fill="${i%22<6?'#f3c6d3':'#d9628e'}"/>`;return`<svg style="width:${n/2.54}%" viewBox="0 0 ${n*p} 110" aria-hidden="true">${o}</svg>`};
+$('tricots').innerHTML=[[18,'18 jours, le plus rapide'],[66,'66 jours, la moyenne'],[254,'254 jours, le plus lent, estimé par calcul']].map(([n,t])=>`<li><span class="b2">${t}</span>${e(n)}</li>`).join('');
+}
+</script>
