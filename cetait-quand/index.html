@@ -2,44 +2,22 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>C’était quand ? La dernière fois que c’était fait</title>
-<meta name="description" content="La dernière fois que vous avez changé les draps, détartré la bouilloire ou vu le dentiste ? Notez-le d’un geste, l’appli apprend votre rythme. Gratuite, sans compte ni publicité.">
-<link rel="canonical" href="https://tiroirdeshabitudes.com/cetait-quand/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Tiroir des Habitudes"><meta property="og:title" content="C’était quand ?"><meta property="og:description" content="La dernière fois que vous avez changé les draps, détartré la bouilloire ou vu le dentiste ? Notez-le d’un geste, l’appli apprend votre rythme. Gratuite, sans compte ni publicité."><meta property="og:url" content="https://tiroirdeshabitudes.com/cetait-quand/"><meta property="og:image" content="https://tiroirdeshabitudes.com/applis/og/cetait-quand.png"><meta property="og:locale" content="fr_FR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" id="couleur" content="#f8f6f0">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="C’était quand ?">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C’était quand ? a changé d’adresse</title>
+<link rel="canonical" href="https://cetait-quand.tiroirdeshabitudes.com/">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px;box-sizing:border-box;font:17px/1.5 system-ui,sans-serif;background:#f8f6f0;color:#14161c}a{color:#2c4fb3;font-weight:700}</style>
 </head>
 <body>
-<div class="tel" id="tel">
-  <main class="page" id="p-accueil"></main>
-  <main class="page" id="p-bocal" hidden></main>
-  <main class="page" id="p-journal" hidden></main>
-  <div class="menu"><nav>
-    <button data-p="accueil"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Accueil</button>
-    <button data-p="bocal" id="nav-bocal"><svg viewBox="0 0 24 24"><path d="M7 3h10M8 3v3C5.500 7 5 9 5 11v7a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-7c0-2-.5-4-3-5V3"/><circle cx="10" cy="17" r="1.500"/><circle cx="14.500" cy="15" r="1.500"/></svg>Bocal</button>
-    <button data-p="journal"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.600-5.900L4 8.500M4 4v4.500h4.500M12 8v4.500l3 1.800"/></svg>Journal</button></nav>
-    <button class="plus" id="plus" aria-label="Ajouter une chose"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
-  <section class="sur" id="p-compte" style="z-index:4;position:absolute;inset:0"></section>
-  <section class="sur" id="p-cherche" style="z-index:4;position:absolute;inset:0"></section>
-  <section class="sur" id="p-idees" style="z-index:4;position:absolute;inset:0"></section>
-  <section class="sur" id="p-fiche" style="z-index:5;position:absolute;inset:0"></section>
-  <section class="sur" id="p-forme" style="z-index:7;position:absolute;inset:0"></section>
-  <div class="toast" id="toast" role="status"></div>
-  <div class="voile" id="voile"><div class="feuille" id="feuille" role="dialog" aria-modal="true"></div></div>
-  <div class="fete" id="fete" role="dialog" aria-modal="true"></div>
-  <canvas id="intro" aria-hidden="true"></canvas>
-</div>
-<noscript>C’était quand ? a besoin de JavaScript pour fonctionner.</noscript>
-<script src="dessins.js"></script>
-<script src="appli.js"></script>
+<p>C’était quand ? a changé d’adresse.<br><a id="aller" href="https://cetait-quand.tiroirdeshabitudes.com/">Ouvrir l’appli avec ta liste</a></p>
+<script>
+// La liste de cet appareil part dans le fragment (#), qui n'est envoyé à aucun serveur ; appli.js la reprend à l'arrivée.
+// Les paramètres (?installer, ?groupe=) suivent aussi.
+const a=document.getElementById('aller');let liste='';
+try{liste=localStorage.getItem('cetaitQuand.v1')||''}catch{}
+a.href+=location.search+(liste?'#reprise='+encodeURIComponent(liste):'');
+// L'ancienne version installée sur l'appareil s'efface (sw.js), puis on part
+const partir=()=>location.replace(a.href);
+if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(l=>Promise.all(l.filter(r=>r.scope.endsWith('/cetait-quand/')).map(r=>r.unregister()))).then(partir,partir);else partir();
+</script>
 </body>
 </html>
