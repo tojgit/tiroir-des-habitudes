@@ -649,7 +649,7 @@ ARTICLES=[
 # Même datés, ils attendent que l'appli ait son adresse (« url ») dans applis.py : pas d'article avant l'appli.
 # Avant de dater : relire le « cta », écrit d'après la maquette, et vérifier que l'appli fait bien ce qu'il annonce.
 # Clé = id de l'appli dans applis.py ; valeur = nom affiché, couleur des articles.
-NOUVELLES={"respiration":("Respiration guidée","#34697a"),"cetait-quand":("C’était quand ?","#2c4fb3"),"ou-je-l-ai-mis":("Où je l’ai mis ?","#17505e"),"habitudes":("Suivi d’habitudes","#a3315f"),"gratitude":("Journal de gratitude","#a81f3f")}
+NOUVELLES={"respiration":("Respiration guidée","#34697a"),"cetait-quand":("C’était quand ?","#2c4fb3"),"rangement":("Où je l’ai mis ?","#17505e"),"habitudes":("Suivi d’habitudes","#a3315f"),"gratitude":("Journal de gratitude","#a81f3f")}
 ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]][1]) for a in [
 {"slug":"coherence-cardiaque-5-minutes","appli":"respiration","lecture":"4 min",
  "titre":"La cohérence cardiaque en 5 minutes",
@@ -758,7 +758,7 @@ ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]]
 <p class="petit">Source : <a href="https://www.bosch-home.fr/nos-astuces/nos-conseils/hottes/entretien-filtres">Bosch</a>, « Entretien des filtres ». Les durées varient selon les marques et les modèles.</p>
 """,
  "cta":"Le filtre de la hotte est typiquement la chose dont on ne sait plus quand on l’a faite. Notez-la une fois, l’appli s’en souvient."},
-{"slug":"papiers-importants-combien-de-temps","appli":"ou-je-l-ai-mis","lecture":"4 min",
+{"slug":"papiers-importants-combien-de-temps","appli":"rangement","date":"2026-12-28","lecture":"4 min",
  "titre":"Papiers importants : combien de temps les garder, et où les ranger",
  "resume":"Factures, assurance, impôts, bulletins de salaire : les durées officielles dans un tableau, et un rangement en trois pochettes pour tout retrouver.",
  "corps":"""
@@ -788,7 +788,7 @@ ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]]
 <p class="petit">Source : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F19134">Service-Public.gouv.fr</a>, « Durée de conservation des papiers », consulté le 27 décembre 2026. La liste complète et les cas particuliers y sont détaillés.</p>
 """,
  "cta":"Rangez une fois, notez la pièce et l’endroit : le jour où vous cherchez le livret de famille ou les passeports, la bonne pièce s’allume."},
-{"slug":"retrouver-objet-perdu-maison","appli":"ou-je-l-ai-mis","lecture":"4 min",
+{"slug":"retrouver-objet-perdu-maison","appli":"rangement","date":"2026-12-28","lecture":"4 min",
  "titre":"Retrouver un objet perdu à la maison : la méthode en 5 étapes",
  "resume":"Pourquoi on oublie où l’on pose ses affaires, comment chercher sans retourner toute la maison, et le petit geste qui évite de recommencer.",
  "corps":"""
@@ -813,7 +813,7 @@ ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]]
 <p class="petit">Sources : <a href="https://www.npr.org/2024/10/31/nx-s1-5050813/expert-techniques-to-find-missing-objects">NPR</a>, techniques de recherche expliquées par des spécialistes (en anglais) ; <a href="https://fr.euronews.com/2026/01/31/ou-ai-je-mis-mes-cles-astuces-pour-se-souvenir-ou-lon-pose-ses-affaires">Euronews</a>, « Où ai-je mis mes clés ? ».</p>
 """,
  "cta":"Notez la place d’un objet au moment où vous le rangez, avec une photo si vous voulez. Le jour venu, tapez son nom : la bonne pièce s’allume."},
-{"slug":"numeroter-cartons-demenagement","appli":"ou-je-l-ai-mis","lecture":"3 min",
+{"slug":"numeroter-cartons-demenagement","appli":"rangement","date":"2026-12-28","lecture":"3 min",
  "titre":"Numéroter ses cartons de déménagement pour tout retrouver",
  "resume":"Un numéro sur le carton, une liste à côté, une pièce d’arrivée : la méthode qui évite d’ouvrir douze cartons pour trouver la cafetière.",
  "corps":"""
