@@ -138,7 +138,7 @@ APPS=[
  "short":"Draps, filtre de la hotte, coiffeur : la dernière fois que c’était fait, et votre rythme.",
  "desc":"Notez d’un geste ce que vous venez de faire, et retrouvez à tout moment quand c’était la dernière fois.",
  "detail":"L’appli apprend votre rythme au lieu de vous imposer un calendrier. Rappels doux et listes partagées, si vous voulez.",
- "url":"https://tiroirdeshabitudes.com/cetait-quand/",
+ "url":"https://cetait-quand.tiroirdeshabitudes.com/",
  "page":"cetait-quand","accent":"#2c4fb3","categorie_schema":"LifestyleApplication",
  "titre_page":"C’était quand ? L’appli gratuite qui retient la dernière fois que c’était fait",
  "meta":"Draps, détartrage, dentiste, plantes : notez d’un geste la dernière fois que c’était fait. L’appli apprend votre rythme. Rappels doux et partage en famille. Gratuite, sans publicité.",
