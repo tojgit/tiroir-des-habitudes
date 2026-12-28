@@ -9,60 +9,6 @@
   "app_nom": "Fléchettes"
  },
  {
-  "slug": "frequence-laver-draps",
-  "appli": "cetait-quand",
-  "titre": "Tous les combien laver ses draps, ses serviettes et sa couette ?",
-  "resume": "Les repères d’un hygiéniste pour le linge de lit et de toilette, la bonne température, et comment trouver un rythme que l’on tient.",
-  "lecture": "3 min",
-  "couleur": "#2c4fb3",
-  "app_nom": "C’était quand ?"
- },
- {
-  "slug": "quand-changer-brosse-a-dents",
-  "appli": "cetait-quand",
-  "titre": "Quand changer de brosse à dents ?",
-  "resume": "Tous les trois mois, ou plus tôt si les poils s’écartent : les signes à regarder et la bonne façon de ranger sa brosse.",
-  "lecture": "2 min",
-  "couleur": "#2c4fb3",
-  "app_nom": "C’était quand ?"
- },
- {
-  "slug": "nettoyer-filtre-hotte",
-  "appli": "cetait-quand",
-  "titre": "Tous les combien nettoyer le filtre de sa hotte ?",
-  "resume": "Une fois par mois pour un filtre en métal, un remplacement pour le charbon : comment reconnaître le vôtre et le nettoyer sans y passer la matinée.",
-  "lecture": "3 min",
-  "couleur": "#2c4fb3",
-  "app_nom": "C’était quand ?"
- },
- {
-  "slug": "papiers-importants-combien-de-temps",
-  "appli": "rangement",
-  "titre": "Papiers importants : combien de temps les garder, et où les ranger",
-  "resume": "Factures, assurance, impôts, bulletins de salaire : les durées officielles dans un tableau, et un rangement en trois pochettes pour tout retrouver.",
-  "lecture": "4 min",
-  "couleur": "#17505e",
-  "app_nom": "Où je l’ai mis ?"
- },
- {
-  "slug": "retrouver-objet-perdu-maison",
-  "appli": "rangement",
-  "titre": "Retrouver un objet perdu à la maison : la méthode en 5 étapes",
-  "resume": "Pourquoi on oublie où l’on pose ses affaires, comment chercher sans retourner toute la maison, et le petit geste qui évite de recommencer.",
-  "lecture": "4 min",
-  "couleur": "#17505e",
-  "app_nom": "Où je l’ai mis ?"
- },
- {
-  "slug": "numeroter-cartons-demenagement",
-  "appli": "rangement",
-  "titre": "Numéroter ses cartons de déménagement pour tout retrouver",
-  "resume": "Un numéro sur le carton, une liste à côté, une pièce d’arrivée : la méthode qui évite d’ouvrir douze cartons pour trouver la cafetière.",
-  "lecture": "3 min",
-  "couleur": "#17505e",
-  "app_nom": "Où je l’ai mis ?"
- },
- {
   "slug": "sport-pendant-les-fetes",
   "appli": "seances",
   "titre": "Sport à Noël : 3 séances courtes pour bouger pendant les fêtes",
