@@ -683,57 +683,12 @@ ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]]
 {"slug":"frequence-laver-draps","appli":"cetait-quand","date":"2026-12-28","lecture":"3 min",
  "titre":"Tous les combien laver ses draps, ses serviettes et sa couette ?",
  "resume":"Les repères d’un hygiéniste pour le linge de lit et de toilette, la bonne température, et comment trouver un rythme que l’on tient.",
- "corps":"""
-<p>Pour les draps, la réponse courte est : toutes les semaines, et deux semaines au maximum. C’est le conseil du Dr Stéphane Gayet, hygiéniste au CHU de Strasbourg.</p>
-<h2>Les repères, pièce par pièce</h2>
-<table><thead><tr><th>Quoi</th><th>Tous les combien</th></tr></thead><tbody>
-<tr><td>Draps</td><td>1 à 2 semaines</td></tr>
-<tr><td>Pyjama</td><td>1 semaine</td></tr>
-<tr><td>Serviettes de toilette</td><td>3 à 4 utilisations</td></tr>
-<tr><td>Couette et oreillers</td><td>2 fois par an</td></tr>
-<tr><td>Matelas</td><td>à retourner 2 fois par an</td></tr>
-</tbody></table>
-<h2>Pourquoi si souvent ?</h2>
-<p>La nuit, le corps perd de l’eau, du sébum et des peaux mortes. Les bactéries s’en nourrissent, d’où les odeurs. Les acariens aussi, et ils peuvent aggraver un asthme, une rhinite ou un eczéma.</p>
-<p>Rapprochez les lavages s’il fait chaud, si vous dormez avec un animal ou si vous êtes allergique. Si vous dormez seul et prenez votre douche le soir, deux semaines suffisent plus facilement.</p>
-<h2>Bien laver</h2>
-<ul>
-<li>60 °C avec un cycle long pour les draps et les serviettes, si l’étiquette le permet.</li>
-<li>Pas trop de lessive : l’excès de mousse lave moins bien.</li>
-<li>Entre deux lavages, ouvrez la fenêtre un quart d’heure par jour et laissez le lit ouvert.</li>
-</ul>
-<h2>Petits conseils pour tenir le rythme</h2>
-<ul>
-<li>Choisissez un jour fixe, par exemple le samedi matin.</li>
-<li>Gardez deux parures : l’une au lit, l’autre propre et pliée. On change sans attendre le séchage.</li>
-<li>Notez la date du dernier lavage. On croit souvent que c’était « la semaine dernière ».</li>
-</ul>
-<p class="petit">Source : <a href="https://www.allodocteurs.fr/se-soigner-hygiene-a-quelle-frequence-faut-il-changer-ses-draps-31288.html">Allo Docteurs</a>, « À quelle fréquence faut-il changer ses draps ? ».</p>
-""",
+ "format":"frequence-laver-draps.html","polices":"Archivo:wdth,wght@125,850&family=Figtree:wght@400;600;700;800",
  "cta":"Notez d’un geste le jour où vous changez les draps : l’appli retient la date, apprend votre rythme et vous la redonne quand vous vous posez la question."},
 {"slug":"quand-changer-brosse-a-dents","appli":"cetait-quand","date":"2026-12-28","lecture":"2 min",
  "titre":"Quand changer de brosse à dents ?",
  "resume":"Tous les trois mois, ou plus tôt si les poils s’écartent : les signes à regarder et la bonne façon de ranger sa brosse.",
- "corps":"""
-<p>Une brosse à dents se change tous les trois mois, soit quatre fois par an. En France, on en change en moyenne deux fois par an : une brosse sert donc souvent deux fois trop longtemps.</p>
-<h2>Les signes qu’il faut la changer plus tôt</h2>
-<ul>
-<li>Les poils sont pliés ou écartés, même avant trois mois.</li>
-<li>Vous sortez d’une grippe, d’un Covid ou d’une gastro : les microbes restent sur les poils.</li>
-</ul>
-<!--dessin:brosses-->
-<h2>Pourquoi c’est utile</h2>
-<p>Des poils ébouriffés peuvent blesser la gencive et user l’émail. Si votre brosse s’abîme en quelques semaines, vous appuyez peut-être trop fort : parlez-en à votre dentiste.</p>
-<h2>Bien la ranger</h2>
-<ul>
-<li>Rincez-la à l’eau après chaque brossage.</li>
-<li>Laissez-la sécher debout, tête en haut, jamais à plat.</li>
-<li>Évitez que les brosses de la famille se touchent dans le même verre.</li>
-</ul>
-<h2>Une astuce pour s’en souvenir</h2>
-<p>Changez-la au début de chaque saison : tout le monde à la maison en même temps, et une seule date à retenir.</p>
-<p class="petit">Source : <a href="https://www.allodocteurs.fr/a-quelle-frequence-faut-il-changer-sa-brosse-a-dents-36738.html">Allo Docteurs</a>, avec le Dr Christophe Lequart, porte-parole de l’Union française pour la santé bucco-dentaire.</p>
-""",
+ "format":"quand-changer-brosse-a-dents.html","polices":"Shantell+Sans:wght@500;700;800",
  "cta":"Notez le jour de la brosse neuve : la vignette prend la poussière avec le temps, et la fiche vous dit depuis combien de temps vous l’avez."},
 {"slug":"nettoyer-filtre-hotte","appli":"cetait-quand","date":"2026-12-28","lecture":"3 min",
  "titre":"Tous les combien nettoyer le filtre de sa hotte ?",
@@ -791,27 +746,7 @@ ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]]
 {"slug":"retrouver-objet-perdu-maison","appli":"rangement","date":"2026-12-28","lecture":"4 min",
  "titre":"Retrouver un objet perdu à la maison : la méthode en 5 étapes",
  "resume":"Pourquoi on oublie où l’on pose ses affaires, comment chercher sans retourner toute la maison, et le petit geste qui évite de recommencer.",
- "corps":"""
-<p>On ouvre trois fois le même tiroir, puis on accuse le reste de la famille. Chercher au hasard fatigue et fait passer à côté. Une méthode simple marche mieux.</p>
-<h2>Pourquoi on oublie</h2>
-<p>Le plus souvent, la mémoire n’a rien perdu : elle n’a rien enregistré. On pose ses clés en pensant à autre chose, et l’endroit n’est jamais noté. Le psychologue Daniel Schacter, de Harvard, parle d’une défaillance entre la mémoire et l’attention.</p>
-<h2>La méthode</h2>
-<ol>
-<li><b>Refaites le film.</b> Quand l’avez-vous eu en main pour la dernière fois ? Que faisiez-vous juste après ?</li>
-<li><b>Commencez par ses places habituelles</b>, puis par les endroits où vous l’avez déjà perdu.</li>
-<li><b>Cherchez une couleur ou une matière</b>, pas « les clés » : un éclat de métal, un cordon rouge. L’œil trie plus vite.</li>
-<li><b>Découpez la pièce en cases</b> et finissez une case avant de passer à la suivante. Un papier collé marque ce qui est vu.</li>
-<li><b>Changez de point de vue</b> : accroupi, puis en regardant en hauteur. Terminez par les endroits absurdes, comme le frigo ou la poche d’un manteau.</li>
-</ol>
-<h2>Ne plus le perdre</h2>
-<ul>
-<li><b>Ce qui sert tous les jours</b> : une seule place, toujours la même. Un bol dans l’entrée suffit.</li>
-<li><b>Ce qui sert une fois par an</b> : dites à voix haute où vous le rangez, et pourquoi là. « Les passeports dans le bureau, avec les papiers du voyage. »</li>
-<li><b>Ce que toute la maison utilise</b> : notez-le quelque part où les autres peuvent le lire.</li>
-</ul>
-<p class="petit">Si vous égarez nettement plus d’objets qu’avant, et que d’autres oublis gênent le quotidien, parlez-en à votre médecin.</p>
-<p class="petit">Sources : <a href="https://www.npr.org/2024/10/31/nx-s1-5050813/expert-techniques-to-find-missing-objects">NPR</a>, techniques de recherche expliquées par des spécialistes (en anglais) ; <a href="https://fr.euronews.com/2026/01/31/ou-ai-je-mis-mes-cles-astuces-pour-se-souvenir-ou-lon-pose-ses-affaires">Euronews</a>, « Où ai-je mis mes clés ? ».</p>
-""",
+ "format":"retrouver-objet-perdu-maison.html","polices":"Gabarito:wght@700;800&family=Figtree:wght@400;600;700",
  "cta":"Notez la place d’un objet au moment où vous le rangez, avec une photo si vous voulez. Le jour venu, tapez son nom : la bonne pièce s’allume."},
 {"slug":"numeroter-cartons-demenagement","appli":"rangement","date":"2026-12-28","lecture":"3 min",
  "titre":"Numéroter ses cartons de déménagement pour tout retrouver",
