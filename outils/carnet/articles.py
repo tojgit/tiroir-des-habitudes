@@ -240,7 +240,11 @@ ARTICLES=[
  "titre":"Les règles de la Belote et le comptage des points","date":"2027-01-11","lecture":"7 min",
  "resume":"La distribution, le choix de l’atout, les cartes qu’on a le droit de jouer, puis le comptage des points : toute la Belote classique, avec un exemple de donne.",
  "corps":"""
-<p>À la Belote, on joue en deux équipes de deux, avec 32 cartes. Les partenaires sont assis face à face. Une équipe choisit l’atout et s’engage à faire plus de points que l’autre. Voici le déroulement d’une donne, puis le compte à la fin.</p>
+<p>À la Belote, on joue en deux équipes de deux, avec 32 cartes. Les partenaires sont assis face à face. Une équipe choisit l’atout et s’engage à faire plus de points que l’autre. Le plus simple pour comprendre, c’est de jouer une donne.</p>
+<h2>Jouez une donne, étape par étape</h2>
+<p>Avancez à votre rythme : chaque règle est expliquée au moment où elle sert.</p>
+<!--partie:belote-->
+<p>Voici maintenant les mêmes règles par écrit, à garder sous la main pendant une vraie partie.</p>
 <h2>Distribuer les cartes</h2>
 <p>Le donneur donne <b>5 cartes à chacun</b>, par paquets de 3 puis 2 (ou 2 puis 3). Il retourne ensuite la carte suivante, face visible, au milieu de la table. Elle propose une couleur d’atout.</p>
 <h2>Choisir l’atout</h2>
