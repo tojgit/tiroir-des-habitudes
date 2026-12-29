@@ -818,7 +818,7 @@ ARTICLES+=[dict(a,app_nom=NOUVELLES[a["appli"]][0],couleur=NOUVELLES[a["appli"]]
  "titre":"Retrouver un objet perdu à la maison : la méthode en 5 étapes",
  "resume":"Pourquoi on oublie où l’on pose ses affaires, comment chercher sans retourner toute la maison, et le petit geste qui évite de recommencer.",
  "format":"retrouver-objet-perdu-maison.html","polices":"Gabarito:wght@700;800&family=Figtree:wght@400;600;700",
- "cta":"Notez la place d’un objet au moment où vous le rangez, avec une photo si vous voulez. Le jour venu, tapez son nom : la bonne pièce s’allume."},
+ "cta":"Un objet perdu ? L’enquête allume les pièces les plus probables, un endroit à la fois. Et si vous notez vos rangements, la bonne pièce s’allume dès que vous tapez le nom."},
 {"slug":"numeroter-cartons-demenagement","appli":"rangement","date":"2027-02-10","lecture":"3 min",
  "titre":"Numéroter ses cartons de déménagement pour tout retrouver",
  "resume":"Un numéro sur le carton, une liste à côté, une pièce d’arrivée : la méthode qui évite d’ouvrir douze cartons pour trouver la cafetière.",
