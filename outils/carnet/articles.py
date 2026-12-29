@@ -112,7 +112,7 @@ ARTICLES=[
 </tbody></table>
 <p>Un conseil : essayez de garder un nombre pair qui se divise souvent par deux, comme 32 (double 16). Si vous ratez d’un cran, il reste 16 (double 8), puis 8 (double 4).</p>
 <h2>Installer sa cible</h2>
-<p>Le centre de la cible se place à 1,73 m du sol, et la ligne de lancer à 2,37 m de la face de la cible.</p>
+<p>Le centre de la cible se place à 1,73 m du sol, et la ligne de lancer à 2,37 m de la face de la cible. Pour l’installer pas à pas : <a href="../distance-hauteur-cible-flechettes/">la distance et la hauteur de la cible</a>.</p>
 """,
  "cta":"L’appli Fléchettes compte le 501 pour vous, signale les busts et propose le finish à viser."},
 {"slug":"bien-faire-une-pompe","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
@@ -392,10 +392,54 @@ ARTICLES=[
 <h2>Le count-up</h2>
 <p>Le plus simple de tous : on additionne ses points sur un nombre de tours fixé, souvent huit. Le total le plus haut gagne.</p>
 <h2>À quelle distance se placer ?</h2>
-<p>Le centre de la cible se place à 1,73 m du sol, et on lance à 2,37 m de la face de la cible. Avec des enfants, rien n’empêche de se rapprocher.</p>
+<p>Le centre de la cible se place à 1,73 m du sol, et on lance à 2,37 m de la face de la cible. Avec des enfants, rien n’empêche de se rapprocher. Le détail est dans <a href="../distance-hauteur-cible-flechettes/">bien installer sa cible</a>.</p>
 <p class="petit">Le Killer, le Shanghai et le Baseball ont beaucoup de variantes : nombre de vies, de tours, zones qui comptent. Mettez-vous d’accord avant de commencer.</p>
 """,
  "cta":"L’appli Fléchettes compte tous ces jeux : vous touchez la case atteinte, elle applique les règles et tient le score."},
+{"slug":"distance-hauteur-cible-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
+ "titre":"Fléchettes : à quelle distance et à quelle hauteur ?","date":"2026-12-29","lecture":"4 min",
+ "resume":"Le centre de la cible à 1,73 m du sol, la ligne de lancer à 2,37 m, ou 2,44 m pour une cible électronique : les mesures, et comment les prendre sans se tromper.",
+ "corps":"""
+<p>Le centre de la cible se place à <b>1,73 m du sol</b>. On lance à <b>2,37 m</b> avec des pointes en acier, et à <b>2,44 m</b> sur une cible électronique. La distance se mesure depuis la face de la cible, pas depuis le mur.</p>
+<h2>Les mesures selon la cible</h2>
+<table><thead><tr><th>Cible</th><th>Hauteur</th><th>Distance</th><th>Diagonale</th></tr></thead><tbody>
+<tr><td>Classique, acier</td><td>1,73 m</td><td>2,37 m</td><td>2,93 m</td></tr>
+<tr><td>Électronique</td><td>1,73 m</td><td>2,44 m</td><td>2,99 m</td></tr>
+<tr><td>En fauteuil, acier</td><td>1,37 m</td><td>2,37 m</td><td>2,74 m</td></tr>
+</tbody></table>
+<p>La <b>diagonale</b> va du centre de la cible jusqu’à la ligne, au sol. Si elle tombe juste, la hauteur et la distance sont très probablement bonnes toutes les deux.</p>
+<p>Certaines cibles électroniques indiquent une autre distance dans leur notice. À la maison, suivez la notice. En club ou en tournoi, suivez le règlement affiché.</p>
+<h2>Installer sa cible en 5 étapes</h2>
+<p>Il faut un mètre, un crayon, du ruban adhésif, et un fil avec un petit poids au bout.</p>
+<ol>
+<li><b>Marquez la hauteur.</b> Tracez un repère à 1,73 m du sol. C’est la place du <b>centre</b> de la cible, pas celle du crochet ni du bord du haut.</li>
+<li><b>Accrochez la cible,</b> le 20 bien en haut et au milieu. Elle doit être à plat, sans pencher vers l’avant.</li>
+<li><b>Trouvez le point de départ au sol.</b> Laissez pendre le fil devant la cible, contre sa face. L’endroit où le poids touche le sol est votre zéro.</li>
+<li><b>Mesurez 2,37 m</b> (ou 2,44 m) depuis ce point, bien droit, et collez le ruban. Le <b>bord le plus proche de la cible</b> marque la limite à ne pas dépasser.</li>
+<li><b>Vérifiez la diagonale :</b> 2,93 m (ou 2,99 m) du centre de la cible jusqu’à ce bord du ruban.</li>
+</ol>
+<h2>Les erreurs courantes</h2>
+<ul>
+<li><b>Mesurer depuis le mur.</b> La cible a une épaisseur, et parfois un support ou un meuble derrière elle. Vous seriez trop près d’autant.</li>
+<li><b>Mettre le haut de la cible à 1,73 m.</b> Le centre se retrouve alors plus de 20 cm trop bas.</li>
+<li><b>Oublier le tapis.</b> S’il est posé sous vos pieds, la hauteur se mesure depuis le dessus du tapis.</li>
+</ul>
+<h2>Où placer ses pieds ?</h2>
+<p>Les deux pieds restent <b>derrière la ligne</b>. On peut se pencher au-dessus et se décaler sur le côté, tant qu’on reste derrière son prolongement. En compétition, la ligne est souvent une petite barre en relief, de 38 mm de haut : on la sent du bout du pied.</p>
+<h2>Quelle place prévoir ?</h2>
+<ul>
+<li><b>En profondeur,</b> comptez environ 3,50 m : la distance de lancer, plus la place du joueur.</li>
+<li><b>Sur les côtés,</b> gardez au moins 60 cm libres de part et d’autre de la cible.</li>
+<li><b>Pour les autres joueurs :</b> ils attendent derrière celui qui lance, à 60 cm au moins.</li>
+<li><b>Autour de la cible,</b> un panneau ou un anneau en mousse protège le mur. Évitez la proximité d’une porte ou d’un passage.</li>
+<li><b>Côté lumière,</b> éclairez la cible de face, sans éblouir le joueur ni faire d’ombre sur les numéros.</li>
+</ul>
+<h2>Et avec des enfants ?</h2>
+<p>Entre soi, rien n’oblige à garder les mesures officielles. Rapprochez la ligne et baissez la cible jusqu’à ce que les fléchettes arrivent sans forcer, puis reculez petit à petit. Préférez les pointes en plastique ou une cible magnétique, avec un adulte à côté.</p>
+<p>Tout est en place ? Choisissez votre partie dans <a href="../regles-jeux-flechettes/">les règles des jeux de fléchettes</a>, ou commencez par <a href="../regles-501-flechettes/">le 501</a>.</p>
+<p class="petit">Sources : <a href="https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf">règlement de la World Darts Federation</a> pour la hauteur, la distance, la diagonale et la ligne ; Darts501 pour <a href="https://darts501.com/Setup.html">les cibles électroniques et la place sur les côtés</a> et pour <a href="https://darts501.com/Disability_Darts.html">le jeu en fauteuil</a>.</p>
+""",
+ "cta":"La cible est installée ? L’appli Fléchettes compte les points du 501, du Cricket, du Killer et des autres jeux, et propose les finishs."},
 {"slug":"regles-skyjo","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
  "titre":"Les règles du Skyjo et le comptage des points","date":"2027-01-18","lecture":"4 min",
  "resume":"La mise en place, le tour de jeu, les colonnes de trois cartes identiques, et le doublement des points de celui qui termine la manche.",

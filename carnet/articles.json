@@ -1,5 +1,14 @@
 [
  {
+  "slug": "distance-hauteur-cible-flechettes",
+  "appli": "flechettes",
+  "titre": "Fléchettes : à quelle distance et à quelle hauteur ?",
+  "resume": "Le centre de la cible à 1,73 m du sol, la ligne de lancer à 2,37 m, ou 2,44 m pour une cible électronique : les mesures, et comment les prendre sans se tromper.",
+  "lecture": "4 min",
+  "couleur": "#5b7083",
+  "app_nom": "Fléchettes"
+ },
+ {
   "slug": "regles-jeux-flechettes",
   "appli": "flechettes",
   "titre": "Les règles des jeux de fléchettes : 7 façons de jouer",

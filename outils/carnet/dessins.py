@@ -102,8 +102,22 @@ def uno():
         q="".join(f'<path d="M0 0V-26A26 26 0 0 1 26 0Z" transform="translate(0 0) rotate({i*90})" fill="{c}"/>' for i,c in enumerate((ROUGE,BLEU,OR,VERT))) if v=="+4" else ""
         s+=f'<g transform="translate({x} {y}) rotate({r})"><rect x="-54" y="-82" width="116" height="172" rx="14" fill="#1f2a4426"/><rect x="-58" y="-86" width="116" height="172" rx="14" fill="#fff" stroke="{ENCRE}" stroke-width="2.5"/><rect x="-47" y="-75" width="94" height="150" rx="9" fill="{f}"/>'+(f'<g transform="translate(0 -20)">{q}</g>'+txt(0,56,v,38,"#fff") if q else inv if v is None else txt(0,20,v,58,"#fff"))+"</g>"
     return s
+def pas_de_tir():
+    """La cible de profil et le joueur derrière la ligne, à l'échelle : 1 m = 122 unités."""
+    sol,face,bull=284,62,73;ligne=face+289
+    fl=lambda x1,y1,x2,y2:f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{ENCRE}" stroke-width="2.5" marker-start="url(#pt)" marker-end="url(#pt)"/>'
+    s='<defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1f2a44"/></marker></defs>'
+    s+=f'<rect x="26" y="14" width="22" height="{sol-14}" fill="#d9cfba"/><path d="M26 {sol}H466" stroke="{ENCRE}" stroke-width="4" stroke-linecap="round"/>'
+    s+=f'<rect x="48" y="{bull-27}" width="14" height="54" rx="3" fill="{ENCRE}"/><rect x="58" y="{bull-5}" width="6" height="10" rx="2" fill="{ROUGE}"/>'
+    s+=f'<path d="M{face+3} {bull}L{ligne} {sol-2}" stroke="var(--c)" stroke-width="3" stroke-dasharray="7 7"/>'
+    s+=fl(88,bull+3,88,sol-5)+txt(98,216,"1,73 m",24,a="start")+fl(face,304,ligne,304)
+    s+=f'<rect x="162" y="290" width="92" height="28" rx="8" fill="#fffdf8"/>'+txt(208,312,"2,37 m",24)
+    s+=txt(226,152,"2,93 m",22,"var(--c)","start")+f'<rect x="{ligne}" y="{sol-7}" width="9" height="7" fill="{OR}"/>'
+    s+=f'<g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M410 188 432 236 440 277" stroke="#8c93a3"/><path d="M402 108 410 188 386 234 378 277H368" stroke="{ENCRE}"/><path d="M402 110 372 126 368 90" stroke="{ENCRE}"/></g><circle cx="398" cy="78" r="19" fill="var(--c)"/>'
+    return s+f'<path d="M346 84H372" stroke="{OR}" stroke-width="5" stroke-linecap="round"/><path d="M336 84H347" stroke="{ENCRE}" stroke-width="2.5"/><path d="M370 84l12-7v14z" fill="{ROUGE}"/>'
 A=ENCRE
 HEROS={
+"distance-hauteur-cible-flechettes":(pas_de_tir(),"La distance part de la face de la cible, jamais du mur.",[("1,73 m","du sol au centre de la cible"),("2,37 m","de la cible à la ligne"),("2,44 m","pour une cible électronique")]),
 "respiration-pilates":('<g fill="none" stroke="var(--c)" stroke-width="3">'+"".join(f'<circle cx="240" cy="150" r="{r}" opacity="{o}"><animate attributeName="r" values="{r};{r+24};{r}" dur="10s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.45;1" keySplines=".4 0 .6 1;.4 0 .6 1"/></circle>' for r,o in((70,.5),(94,.3),(118,.16)))+"</g>"+figurine("respLaterale",70,50,340,230),
  "Le cercle s’ouvre : inspirez. Il se referme : expirez.",[("Nez","pour inspirer, côtes ouvertes"),("Bouche","pour expirer, ventre rentré"),("2 min","pour essayer avant la séance")]),
 "regles-tarot":(tarot(),"Les trois bouts : le Petit, l’Excuse et le 21.",[("3 à 5","joueurs"),("78","cartes, dont 21 atouts"),("91","points dans le jeu")]),
