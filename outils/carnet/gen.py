@@ -6,7 +6,7 @@ from articles import ARTICLES as TOUS_LES_ARTICLES,NOUVELLES
 from applis import APPS as APPLIS
 # Publication planifiée : un article n'apparaît sur le site qu'à partir de sa date (heure de Paris).
 # Une GitHub Action relance ce script chaque matin (.github/workflows/publication-carnet.yml).
-import datetime,shutil
+import datetime,hashlib,shutil
 from zoneinfo import ZoneInfo
 AUJOURDHUI=os.environ.get("CARNET_DATE") or datetime.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
 # Un article sans date, ou dont l'appli n'a pas encore d'adresse dans applis.py, reste caché : il attend la sortie de l'appli.
@@ -51,9 +51,18 @@ def mise_en_scene(a):
     t=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"formats",a["format"]),encoding="utf-8").read().replace("<!--CARTES-->",CARTES)
     return "".join(m if m.startswith(("<style","<script")) else insecables(m) for m in re.split(r"(<style>.*?</style>|<script>.*?</script>)",t,flags=re.S))
 # Article illustré : bandeau à la couleur de l'appli, dessin, trois repères, sommaire, encadrés (dessins.py)
-from dessins import HEROS,BLOCS
+from dessins import HEROS,BLOCS,FIG
 def fonce(c,part=.74):
     return "#"+"".join(f"{round(int(c[i:i+2],16)*part+int('#1f2a44'[i:i+2],16)*(1-part)):02x}" for i in (1,3,5))
+# Les figurines des mises en scène viennent de dessins.py
+PARTIE=os.path.join(BASE,"carnet","partie")
+open(os.path.join(PARTIE,"figurines.js"),"w",encoding="utf-8").write("// Engendré par outils/carnet/gen.py depuis dessins.py : ne pas modifier ici\nwindow.FIGURINES="+json.dumps(FIG,separators=(",",":"))+";\n")
+def partie(nom):
+    # « ?v= » suit le contenu : un téléphone ne garde jamais un ancien moteur avec un nouveau scénario
+    lien=lambda f:f"../partie/{f}?v="+hashlib.md5(open(os.path.join(PARTIE,f),"rb").read()).hexdigest()[:8]
+    source=open(os.path.join(PARTIE,nom+".js"),encoding="utf-8").read()
+    scripts=(["figurines.js"] if '"fig"' in source else [])+["etapes.js"]+(["partie.js"] if nom=="belote" else [])+[nom+".js"]
+    return f'<link rel="stylesheet" href="{lien("partie.css")}"><div class="partie" data-partie="{nom}"></div>'+"".join(f'<script src="{lien(f)}" defer></script>' for f in scripts)
 def article_illustre(a):
     corps=insecables(a["corps"]);titres=[]
     def h2(m):
@@ -62,8 +71,8 @@ def article_illustre(a):
     # « Un exemple », conseils et erreurs : dans un encadré, jusqu'au titre suivant
     corps=re.sub(r'(<h2 id="s\d+">(?:Un exemple|Petits conseils|Un peu de stratégie|Les erreurs courantes|Les signes que)[^<]*</h2>.*?)(?=<h2|<p class="petit"|<!--dessin|\Z)',r'<section class="encadre">\1</section>\n',corps,flags=re.S)
     corps=re.sub(r"<!--dessin:(\w+)-->",lambda m:insecables(BLOCS[m[1]]),corps)
-    # Partie animée « <!--partie:belote--> » : moteur et scénario dans carnet/partie/ (écrits à la main, pas générés)
-    corps=re.sub(r"<!--partie:(\w+)-->",lambda m:f'<link rel="stylesheet" href="../partie/partie.css"><div class="partie" data-partie="{m[1]}"></div><script src="../partie/partie.js" defer></script><script src="../partie/{m[1]}.js" defer></script>',corps)
+    # Mise en scène étape par étape « <!--partie:belote--> » : moteur et scénarios dans carnet/partie/ (écrits à la main)
+    corps=re.sub(r"<!--partie:([\w-]+)-->",lambda m:partie(m[1]),corps)
     corps=corps.replace("<table>",'<div class="tableau"><table>').replace("</table>","</table></div>")
     svg,legende,bref=HEROS[a["slug"]]
     sommaire='<nav class="sommaire" aria-label="Dans cet article">'+"".join(f'<a href="#s{i}">{x}</a>' for i,x in enumerate(titres,1))+"</nav>" if len(titres)>4 else ""

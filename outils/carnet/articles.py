@@ -8,6 +8,10 @@ ARTICLES=[
  "resume":"La respiration latérale, quand inspirer, quand expirer, et les erreurs à éviter pour bien démarrer le Pilates.",
  "corps":"""
 <p>En Pilates, la respiration n’est pas un détail : c’est elle qui donne le rythme du mouvement et qui aide à garder le centre du corps actif. Bien respirer rend les exercices plus fluides, plus précis, et souvent moins fatigants.</p>
+<h2>Respirez avec nous, étape par étape</h2>
+<p>Suivez le mouvement des côtes, puis placez votre souffle sur trois exercices.</p>
+<!--partie:respiration-pilates-->
+<p>Voici maintenant les mêmes conseils par écrit.</p>
 <h2>La respiration latérale</h2>
 <p>C’est la respiration propre au Pilates. On inspire par le nez en ouvrant les côtes sur les côtés et dans le dos, sans gonfler le ventre. On expire par la bouche en refermant les côtes et en rentrant doucement le nombril vers la colonne.</p>
 <ol>
@@ -45,6 +49,10 @@ ARTICLES=[
  "resume":"Distribution, contrats, déroulé des plis et calcul des points : tout pour jouer et compter une partie de Tarot à 3, 4 ou 5.",
  "corps":"""
 <p>Le Tarot se joue le plus souvent à quatre, mais aussi à trois ou à cinq. À chaque donne, un joueur, le preneur, joue seul contre les autres. Il doit ramasser assez de points dans ses plis pour gagner.</p>
+<h2>Jouez une donne, étape par étape</h2>
+<p>Vous êtes le preneur : chaque règle est expliquée au moment où elle sert.</p>
+<!--partie:tarot-->
+<p>Voici maintenant les mêmes règles par écrit, à garder sous la main pendant une vraie partie.</p>
 <h2>Le matériel</h2>
 <p>Un jeu de 78 cartes : quatre couleurs de 14 cartes (du 1 au 10, puis valet, cavalier, dame et roi), 21 atouts numérotés et l’Excuse. Trois cartes sont précieuses, les <b>bouts</b> : le 1 d’atout (le Petit), le 21 d’atout et l’Excuse.</p>
 <h2>La distribution et le chien</h2>
@@ -87,6 +95,10 @@ ARTICLES=[
  "resume":"Comment se joue le 501, pourquoi il faut finir sur un double, ce qu’est un bust, et les finishs à connaître.",
  "corps":"""
 <p>Le 501 est le jeu de fléchettes le plus joué en compétition. Le principe tient en une phrase : chaque joueur part de 501 et doit arriver à 0 avant les autres.</p>
+<h2>Jouez une manche, étape par étape</h2>
+<p>Suivez une manche contre Lucas, et choisissez vous-même quelques lancers.</p>
+<!--partie:501-->
+<p>Voici maintenant les mêmes règles par écrit, à garder sous la main pendant une vraie partie.</p>
 <h2>Compter les points</h2>
 <p>À chaque tour, on lance trois fléchettes et on retire leur total de son score. Sur la cible :</p>
 <ul>
@@ -120,6 +132,10 @@ ARTICLES=[
  "resume":"La bonne position, les erreurs qui font mal aux poignets ou au dos, et cinq variantes pour progresser du mur jusqu’aux pompes pieds surélevés.",
  "corps":"""
 <p>La pompe est l’exercice au poids du corps le plus connu, et pourtant l’un des plus mal faits. Bien exécutée, elle travaille les pectoraux, les triceps, l’avant des épaules et tout le gainage. Mal exécutée, elle fatigue surtout les poignets et le bas du dos.</p>
+<h2>Trouvez la bonne position, étape par étape</h2>
+<p>Regardez le mouvement, et repérez vous-même les erreurs.</p>
+<!--partie:pompe-->
+<p>Voici maintenant les mêmes conseils par écrit.</p>
 <h2>La position de départ</h2>
 <ol>
 <li>Mains au sol, un peu plus écartées que les épaules, doigts vers l’avant.</li>
@@ -157,6 +173,10 @@ ARTICLES=[
  "resume":"Pourquoi s’échauffer, même pour une séance courte, et un enchaînement de cinq minutes sans matériel à faire avant chaque séance.",
  "corps":"""
 <p>Quand on a trente minutes, on a envie d’attaquer tout de suite. Pourtant, cinq minutes d’échauffement rendent la séance plus agréable et plus efficace : le cœur accélère progressivement, les muscles et les articulations se préparent, et les premiers exercices semblent moins durs.</p>
+<h2>Échauffez-vous, étape par étape</h2>
+<p>Huit mouvements animés, à faire en même temps si vous voulez.</p>
+<!--partie:echauffement-->
+<p>Voici maintenant le même échauffement par écrit.</p>
 <h2>Les trois objectifs</h2>
 <ul>
 <li><b>Monter doucement en température</b> : faire passer le souffle de « repos » à « un peu essoufflé ».</li>
@@ -177,6 +197,10 @@ ARTICLES=[
  "resume":"Planche, gainage latéral, dead bug : la bonne position du bassin, les signes d’un gainage mal fait, et une progression douce.",
  "corps":"""
 <p>Le gainage renforce les muscles profonds qui tiennent la colonne : abdominaux, obliques, muscles du dos et fessiers. Bien fait, il protège le dos. Mal fait, il peut au contraire le tirer. La différence tient souvent à la position du bassin.</p>
+<h2>Placez-vous bien, étape par étape</h2>
+<p>Regardez chaque position, et repérez celle qui tire sur le dos.</p>
+<!--partie:gainage-->
+<p>Voici maintenant les mêmes conseils par écrit.</p>
 <h2>La planche, pas à pas</h2>
 <ol>
 <li>Avant-bras au sol, coudes sous les épaules.</li>
@@ -213,6 +237,10 @@ ARTICLES=[
  "resume":"Ce que recommandent les autorités de santé, comment répartir deux ou trois séances dans la semaine, et comment tenir sur la durée.",
  "corps":"""
 <p>C’est la question de tous les débuts : faut-il s’entraîner tous les jours ? La réponse courte : deux à trois séances de renforcement par semaine suffisent pour progresser nettement, à condition de les tenir dans la durée.</p>
+<h2>Remplissez votre semaine</h2>
+<p>Placez vos séances jour après jour, avec les imprévus qui vont avec.</p>
+<!--partie:seances-semaine-->
+<p>Voici maintenant les explications en détail.</p>
 <h2>Ce que disent les recommandations</h2>
 <p>L’Organisation mondiale de la santé recommande aux adultes :</p>
 <ul>
@@ -296,6 +324,10 @@ ARTICLES=[
  "resume":"Le placement des quilles, comment marquer, l’objectif de 50 points pile et l’élimination après trois lancers ratés.",
  "corps":"""
 <p>Le Mölkky est un jeu de quilles finlandais qui se joue dehors, sur l’herbe, le sable ou la terre. Les règles s’apprennent en deux minutes, ce qui en fait un jeu parfait pour les pique-niques et les vacances.</p>
+<h2>Jouez une partie, étape par étape</h2>
+<p>Avancez à votre rythme : chaque règle est expliquée au moment où elle sert.</p>
+<!--partie:molkky-->
+<p>Voici maintenant les mêmes règles par écrit, à garder sous la main pendant une vraie partie.</p>
 <h2>Le matériel</h2>
 <p>Douze quilles en bois numérotées de 1 à 12, et un bâton de lancer, le « mölkky ».</p>
 <h2>La mise en place</h2>
@@ -331,6 +363,10 @@ ARTICLES=[
  "resume":"Fermer les numéros 15 à 20 et le bull, marquer des points sur les secteurs ouverts, et la variante cut-throat pour jouer à trois ou plus.",
  "corps":"""
 <p>Après le 501, le Cricket est le jeu de fléchettes le plus joué dans les bars. Il ajoute de la stratégie : il faut à la fois fermer des numéros et marquer des points là où l’adversaire n’a pas encore fermé.</p>
+<h2>Jouez une manche, étape par étape</h2>
+<p>Fermer, marquer, bloquer : chaque règle est expliquée au moment où elle sert.</p>
+<!--partie:cricket-->
+<p>Voici maintenant les mêmes règles par écrit, à garder sous la main pendant une vraie partie.</p>
 <h2>Les numéros en jeu</h2>
 <p>Seuls comptent les numéros <b>15, 16, 17, 18, 19, 20</b> et le <b>bull</b>. Toutes les autres zones de la cible ne rapportent rien.</p>
 <h2>Fermer un numéro</h2>
@@ -358,6 +394,10 @@ ARTICLES=[
  "resume":"Tour du cadran, count-up, finishs, Bob’s 27 : cinq exercices pour progresser seul, avec un score à battre à chaque fois.",
  "corps":"""
 <p>Pas besoin d’adversaire pour progresser. Les joueurs de bon niveau passent la plupart de leur temps à s’entraîner seuls, avec des exercices courts qui donnent un score à battre. En voici cinq, du plus simple au plus exigeant.</p>
+<h2>Essayez les exercices, étape par étape</h2>
+<p>Quelques fléchettes de chaque exercice, pour voir comment on compte.</p>
+<!--partie:flechettes-seul-->
+<p>Voici maintenant les cinq exercices par écrit, avec les scores à battre.</p>
 <h2>1. Le tour du cadran</h2>
 <p>Touchez chaque numéro dans l’ordre, de 1 à 20, puis le bull. On passe au numéro suivant seulement quand le précédent est touché. Notez le nombre de fléchettes utilisées : c’est votre score à faire baisser. Pour corser : doubles seulement.</p>
 <h2>2. Le count-up</h2>
@@ -383,6 +423,10 @@ ARTICLES=[
  "resume":"Le 501, le Cricket, le Killer, le Shanghai, le Baseball et deux jeux d’entraînement : les règles de chacun, et lequel choisir selon le nombre de joueurs.",
  "corps":"""
 <p>Une cible, trois fléchettes par tour, et beaucoup de jeux possibles. Voici les plus connus, avec l’essentiel de leurs règles.</p>
+<h2>Découvrez chaque jeu en une minute</h2>
+<p>Une même cible, plusieurs façons de jouer : avancez à votre rythme, et visez quand on vous le demande.</p>
+<!--partie:jeux-flechettes-->
+<p>Voici maintenant l’essentiel de chaque jeu par écrit.</p>
 <h2>Lire la cible</h2>
 <ul>
 <li>Chaque secteur rapporte son numéro, de 1 à 20.</li>
@@ -423,6 +467,10 @@ ARTICLES=[
  "resume":"Le centre de la cible à 1,73 m du sol, la ligne de lancer à 2,37 m, ou 2,44 m pour une cible électronique : les mesures, et comment les prendre sans se tromper.",
  "corps":"""
 <p>Le centre de la cible se place à <b>1,73 m du sol</b>. On lance à <b>2,37 m</b> avec des pointes en acier, et à <b>2,44 m</b> sur une cible électronique. La distance se mesure depuis la face de la cible, pas depuis le mur.</p>
+<h2>Installez la cible, étape par étape</h2>
+<p>Vue de profil, avec les bonnes mesures à chaque étape.</p>
+<!--partie:distance-->
+<p>Voici maintenant toutes les mesures et les étapes par écrit, à garder sous la main pendant l’installation.</p>
 <h2>Les mesures selon la cible</h2>
 <table><thead><tr><th>Cible</th><th>Hauteur</th><th>Distance</th><th>Diagonale</th></tr></thead><tbody>
 <tr><td>Classique, acier</td><td>1,73 m</td><td>2,37 m</td><td>2,93 m</td></tr>
@@ -467,6 +515,10 @@ ARTICLES=[
  "resume":"La mise en place, le tour de jeu, les colonnes de trois cartes identiques, et le doublement des points de celui qui termine la manche.",
  "corps":"""
 <p>Le Skyjo se joue de 2 à 8 joueurs. Le but est d’avoir <b>le moins de points possible</b>. Les règles s’apprennent en une manche.</p>
+<h2>Jouez une manche, étape par étape</h2>
+<p>Avancez à votre rythme : chaque règle est expliquée au moment où elle sert.</p>
+<!--partie:skyjo-->
+<p>Voici maintenant les mêmes règles par écrit, à garder sous la main pendant une vraie partie.</p>
 <h2>Les cartes</h2>
 <p>Le jeu compte 150 cartes, de −2 à 12.</p>
 <table><thead><tr><th>Valeur</th><th>Nombre de cartes</th></tr></thead><tbody>
@@ -506,6 +558,10 @@ ARTICLES=[
  "resume":"Les trois lancers, toutes les cases de la grille avec leurs points, le bonus de 35 et quelques conseils pour bien remplir sa feuille.",
  "corps":"""
 <p>Le Yams, aussi appelé Yahtzee, se joue avec cinq dés et une feuille de score. On peut y jouer seul ou à plusieurs. Le but : remplir toute sa grille avec le plus de points possible.</p>
+<h2>Jouez un tour, étape par étape</h2>
+<p>Les dés sont lancés : à vous de choisir ceux que vous gardez.</p>
+<!--partie:yams-->
+<p>Voici maintenant les mêmes règles par écrit, à garder sous la main pendant une vraie partie.</p>
 <h2>Le tour de jeu</h2>
 <p>À son tour, on lance les cinq dés. On peut ensuite en garder certains et relancer les autres, <b>deux fois au maximum</b>, soit trois lancers en tout. Un dé gardé peut être relancé au lancer suivant.</p>
 <p>On inscrit ensuite son résultat dans une case libre. Si rien ne convient, il faut quand même remplir une case, avec un <b>zéro</b>.</p>
@@ -541,6 +597,10 @@ ARTICLES=[
  "resume":"Les annonces de 80 au capot, le rôle du coinché et du surcoinché, et le calcul des points quand le contrat est réussi ou chuté.",
  "corps":"""
 <p>La Coinche, ou Belote contrée, se joue comme la Belote : à quatre, en deux équipes de deux, avec 32 cartes. La grande différence tient aux enchères. On ne prend pas une carte retournée, on annonce <b>combien de points on pense faire</b>.</p>
+<h2>Suivez une enchère, étape par étape</h2>
+<p>Annoncer, surenchérir, coincher : vous êtes à la table, cartes en main.</p>
+<!--partie:coinche-->
+<p>Voici maintenant les mêmes règles par écrit, à garder sous la main pendant une vraie partie.</p>
 <h2>La distribution</h2>
 <p>Toutes les cartes sont distribuées d’un coup : chacun en a huit avant de parler.</p>
 <h2>Les enchères</h2>
@@ -590,6 +650,10 @@ ARTICLES=[
  "resume":"Ce qu’on a le droit de poser, l’effet de chaque carte spéciale, la règle du +4 et la valeur des cartes en fin de manche.",
  "corps":"""
 <p>Tout le monde connaît le Uno, mais chaque famille a ses habitudes. Voici les règles de la notice, avec le comptage des points que l’on oublie souvent.</p>
+<h2>Jouez une manche, étape par étape</h2>
+<p>Vous jouez contre Sam et Mia : chaque carte est expliquée au moment où elle tombe.</p>
+<!--partie:uno-->
+<p>Voici maintenant les mêmes règles par écrit, à garder sous la main pendant une vraie partie.</p>
 <h2>La mise en place</h2>
 <p>Chacun reçoit <b>7 cartes</b>. Le reste forme la pioche, et on retourne la première carte pour commencer.</p>
 <h2>À son tour</h2>
@@ -626,6 +690,10 @@ ARTICLES=[
  "resume":"Les combinaisons, la première pose à 51 points, l’échange du joker et les pénalités des cartes restées en main.",
  "corps":"""
 <p>Le Rami se joue de 2 à 5 joueurs avec deux jeux de 52 cartes et des jokers. Le but est de poser toutes ses cartes en formant des combinaisons.</p>
+<h2>Jouez une manche, étape par étape</h2>
+<p>Avancez à votre rythme : chaque règle est expliquée au moment où elle sert.</p>
+<!--partie:rami-->
+<p>Voici maintenant les mêmes règles par écrit, à garder sous la main pendant une vraie partie.</p>
 <h2>La mise en place</h2>
 <p>On distribue <b>13 cartes</b> à chacun. Le reste forme la pioche, et on retourne une carte pour commencer la défausse.</p>
 <h2>Les combinaisons</h2>
@@ -664,6 +732,10 @@ ARTICLES=[
  "resume":"Où placer sa carte, ce qui se passe à la sixième, combien valent les têtes de bœuf et quand la partie s’arrête.",
  "corps":"""
 <p>Le 6 qui prend ! se joue de 2 à 10 joueurs avec 104 cartes, numérotées de 1 à 104. Chaque carte porte des têtes de bœuf : ce sont des points de pénalité, et il faut en ramasser <b>le moins possible</b>.</p>
+<h2>Jouez trois tours, étape par étape</h2>
+<p>Vous jouez contre Léo et Ana, et vous allez voir où se cache le piège.</p>
+<!--partie:6-qui-prend-->
+<p>Voici maintenant les mêmes règles par écrit, à garder sous la main pendant une vraie partie.</p>
 <h2>La mise en place</h2>
 <p>Chacun reçoit <b>10 cartes</b>. On en pose quatre autres au milieu de la table, les unes sous les autres : elles commencent les <b>quatre rangées</b>.</p>
 <h2>Le tour de jeu</h2>

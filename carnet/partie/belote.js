@@ -68,7 +68,7 @@ etape("Chaque équipe compte ses cartes",["Votre équipe a 91 points. L’autre 
 s.points[0]+=20;vue();
 etape("Contrat rempli",["Avec les 20 points de belote-rebelote, vous passez à 111. C’est plus que 71 : <b>vous avez réussi</b>, et chaque équipe marque ses points."]);
 vue();etape("Et si vous aviez fait moins qu’eux ?",["Vous seriez <b>dedans</b> : 162 points pour eux, et seulement les 20 de la belote pour vous.","On redistribue ensuite, et la première équipe à 1000 points gagne la partie."]);
-const B={joueurs:["Vous","Karim","Josiane","Gérard"],donneur:1,cartes,valeur,trier,etapes,plis,force};
+const B={passer:"Jouer pour moi",joueurs:["Vous","Karim","Josiane","Gérard"],donneur:1,cartes,valeur,trier,etapes,plis,force};
 if(typeof module!=="undefined")module.exports=B;
 else document.querySelectorAll('[data-partie="belote"]').forEach(e=>e.partie=Partie(e,B));
 })();

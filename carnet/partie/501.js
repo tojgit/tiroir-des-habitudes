@@ -1,0 +1,26 @@
+// Une manche de 501, du premier tour au double final. Les scores sont calculés à partir des zones touchées.
+(function(){const P=Plateau({fond:"bois",nom:"La cible de fléchettes"});let v=501,a=501;
+const tete=(c="")=>P.tete=[["Vous",v],c,["Lucas",a]];
+P.cible(180,170,158);for(const z of["S20","T20","D20","B","D16"])P.zone("z"+z,z);
+P.add("dit","txt",0,{x:180,y:170,o:0,c:"bulle",z:900});const dit=t=>P.m("dit",t?{t,o:1}:{o:0});
+P.chap="La cible";tete();P.etape("Chacun part de 501",["À chaque tour, on lance trois fléchettes et on <b>retire</b> leurs points de son score.","Le premier qui arrive à 0 pile gagne la manche. Vous jouez contre Lucas."]);
+P.montre(["zS20","zT20","zD20"]);P.add("n1","txt",0,{x:268,y:75,t:"simple : 20",c:"pastille",z:901});P.add("n2","txt",0,{x:266,y:104,t:"triple : 60",c:"pastille",z:901});P.add("n3","txt",0,{x:270,y:46,t:"double : 40",c:"pastille",z:901});
+P.etape("Un secteur, trois valeurs",["Le secteur rapporte son numéro. L’anneau du bord le <b>double</b>, l’anneau du milieu le <b>triple</b>.","Le petit cercle autour du centre vaut 25, et le centre, le bull, vaut 50."]);
+P.cache(["n1","n2","n3","zS20"]);P.montre("zB");
+P.etape("Où marque-t-on le plus ?",["<b>Touchez la zone qui rapporte le plus de points.</b>"],{choix:["zT20","zD20","zB"],bon:"zT20",non:{zD20:"Le double 20 vaut 40 points. Il y a mieux !",zB:"Le centre ne vaut que 50 points. Il y a mieux !"}});
+P.cache(["zD20","zB"]);P.vue(500);P.cache("zT20");
+P.chap="Le score";let t=P.tir(["T20","S20","S5"],(z)=>{tete(z)});v-=t;tete("−"+t);dit(`501 − ${t} = ${v}`);
+P.etape("Votre premier tour",["Le triple 20, avec 60 points, est la meilleure zone de la cible. Vous le touchez, puis un 20 et un 5 : <b>85 points</b>.","Trois triples 20 feraient 180, le meilleur tour possible."]);
+dit();t=P.tir(["S20","S1","T19"]);a-=t;tete("−"+t);dit(`501 − ${t} = ${a}`);
+P.etape("Au tour de Lucas",["Il touche un 20, glisse dans le 1 juste à côté, puis vise le triple 19 : 57 points d’un coup.","Il retire 78 points. Chacun joue ainsi à son tour."]);
+P.chap="La fin";dit();P.retirer();v=40;a=52;tete("Vers la fin");dit("Quelques tours plus tard…");P.vue(1300);dit();
+P.montre("zD20");P.etape("Finir sur un double",["Il vous reste 40. Pour gagner, la <b>dernière fléchette doit être un double</b>, ou le bull.","Le double 20 vaut justement 40 : c’est la zone à viser."]);
+P.cache("zD20");let r=40;P.tir(["S20","S10","S12"],z=>{r-=Mise.points(z);tete(r<0?"Bust !":"Reste "+r)});dit("Bust : retour à 40");
+P.etape("Trop loin : c’est un bust",["Un 20, reste 20. Un 10, reste 10. Puis un 12 : vous passez <b>sous 0</b>.","Le tour ne compte pas, et vous revenez à 40. C’est pareil s’il reste 1, ou si on arrive à 0 sans double."]);
+dit();t=P.tir(["S12","S5","S3"]);a-=t;tete("−"+t);P.vue();P.retirer();P.montre(["zS20","zT20","zD20"]);tete("À vous");
+P.etape("Il vous reste 40",["Lucas est descendu à 32, il peut gagner au prochain tour.","<b>Quelle zone visez-vous ?</b>"],{choix:["zS20","zT20","zD20"],bon:"zD20",non:{zS20:"Un simple 20 laisse 20 points : ce n’est pas encore fini. Une seule fléchette peut suffire.",zT20:"60 points pour un reste de 40 : ce serait un bust."}});
+P.cache(["zS20","zT20","zD20"]);P.tir(["D20"]);v=0;tete("Gagné !");dit("0 : manche gagnée !");
+P.etape("Double 20, et c’est gagné",["40 − 40 = 0, sur un double. Vous remportez la manche, appelée aussi « leg ».","On joue souvent au meilleur des 3 ou des 5 manches."]);
+dit();v=32;tete("Astuce");P.retirer();P.montre("zD16");
+P.etape("Gardez 32 pour la fin",["32 se finit au double 16. Si vous touchez le simple, il reste 16 : double 8. Encore raté ? Il reste 8 : double 4.","À chaque simple, il reste donc un double à viser."]);
+Jouer("501",P)})();

@@ -1,0 +1,21 @@
+// Les cinq minutes d'échauffement, mouvement par mouvement
+(function(){const P=Plateau({fond:"clair",nom:"L’échauffement"});let t=0;
+P.add("jf","brut",'<svg width="280" height="16" style="position:absolute;left:-140px;top:-8px"><rect width="280" height="16" rx="8" fill="#e8dfcd"/></svg>',{x:180,y:318});
+const S=[45,30,30,30,45,30,30,60];let c=0;S.forEach((s,i)=>{const l=s/300*280;P.add("t"+i,"brut",`<svg width="${l}" height="16" style="position:absolute;left:0;top:-8px"><rect width="${l-2}" height="16" rx="5" fill="${["#e0a52e","#e0a52e","#dd8f35","#dd8f35","#d9713a","#d4573c","#cf443e","#c8323f"][i]}"/></svg>`,{x:40+c,y:318,o:0});c+=l});
+P.add("e","txt",0,{y:276,o:0,c:"bulle",z:900});const mm=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;const tete=c=>P.tete=[["Temps",mm(t)],c,["Sur","5:00"]];let avant=null;
+const fais=(i,k,titre,txt,nom,opt)=>{if(avant)P.cache(avant);avant="f"+i;P.add(avant,"fig",{k,l:350},{y:138},nom);t+=S[i];P.montre("t"+i);P.m("e",{t:S[i]+" secondes",o:1});tete(["Le souffle","Les bras","Le buste","Les hanches","Squats","Fentes","Le dos","Le final"][i]);P.etape(titre,txt,opt)};
+P.chap="Réveiller";tete("L’échauffement");[["g0","jacks"],["g1","talons"],["g2","fentesArriere"]].forEach(([id,k],i)=>P.add(id,"fig",{k,l:125},{x:[62,180,298][i],y:150},["Les jumping jacks","La marche sur place","Les fentes"][i]));["Sauts","Marche","Fentes"].forEach((n,i)=>P.add("n"+i,"txt",0,{x:[62,180,298][i],y:220,t:n,c:"nom"}));
+P.etape("Par quoi commencer ?",["Le corps est au repos, et le cœur doit accélérer <b>progressivement</b>.","<b>Touchez le premier mouvement.</b>"],{choix:["g0","g1","g2"],bon:"g1",non:{g0:"Ils seront parfaits pour finir. À froid, c’est un peu brusque.",g2:"Pas tout de suite : hanches et genoux ne sont pas encore prêts."}});
+P.cache(["g0","g1","g2","n0","n1","n2"]);
+fais(0,"talons","Marche, puis petites foulées",["Marchez sur place en montant les genoux, puis trottinez doucement. Le souffle passe de « repos » à « un peu essoufflé »."],"Une personne trottine sur place");
+P.chap="Mobiliser";fais(1,"bras","Cercles de bras",["De grands cercles tranquilles, d’abord vers l’avant, puis vers l’arrière. Les <b>épaules</b> se délient."],"Une personne fait des cercles de bras");
+fais(2,"rotationBuste","Rotations du buste",["Pieds à plat, laissez les bras suivre, bien relâchés. Tournez sans à-coups."],"Une personne tourne le buste");
+fais(3,"hanches","Cercles de hanches",["Mains sur les hanches, dessinez des cercles. Continuez avec les <b>genoux</b>, puis les <b>chevilles</b>."],"Une personne fait des cercles de hanches");
+P.chap="Répéter";fais(4,"squatLent","Squats lents",["Restez à mi-hauteur au début, puis descendez un peu plus. C’est la séance qui se prépare, en <b>version légère</b>."],"Une personne descend lentement en squat");
+fais(5,"fentesArriere","Fentes arrière alternées",["Un pas en arrière, on descend, on revient. Changez de jambe à chaque fois."],"Une personne fait des fentes arrière");
+fais(6,"chatVache","Chat-vache",["À quatre pattes, arrondissez le dos, puis creusez-le doucement. Vous pouvez faire des pompes contre un mur à la place."],"Une personne à quatre pattes arrondit et creuse le dos");
+P.chap="Accélérer";fais(7,"jacks","Jumping jacks",["On termine à un rythme qui fait <b>légèrement souffler</b>. Trop de sauts pour vous ? Faites des pas chassés."],"Une personne fait des jumping jacks");
+P.cache(avant);P.m("e",{o:0});tete("Prêt !");[["h0","bras"],["h1","hanches"]].forEach(([id,k],i)=>P.add(id,"fig",{k,l:170},{x:[95,265][i],y:140},["Les épaules","Les hanches"][i]));["Les épaules","Les hanches"].forEach((n,i)=>P.add("m"+i,"txt",0,{x:[95,265][i],y:235,t:n,c:"nom"}));
+P.etape("Adapter à votre séance",["Aujourd’hui, vous travaillez le <b>haut du corps</b>.","<b>Sur quoi insistez-vous ?</b>"],{choix:["h0","h1"],bon:"h0",non:{h1:"Plutôt pour une séance de jambes, avec les genoux et les chevilles."}});
+P.montre(["h0","h1"]);P.etape("Et les étirements ?",["Avant l’effort, gardez ces mouvements dynamiques. Les étirements longs et tenus vont mieux au <b>retour au calme</b>.","Le matin, ajoutez une minute : le corps est plus raide."]);
+Jouer("echauffement",P)})();
