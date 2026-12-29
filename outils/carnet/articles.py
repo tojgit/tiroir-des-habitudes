@@ -116,7 +116,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Fléchettes compte le 501 pour vous, signale les busts et propose le finish à viser."},
 {"slug":"bien-faire-une-pompe","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
- "titre":"Bien faire une pompe (et ses variantes plus faciles)","date":"2027-02-01","lecture":"5 min",
+ "titre":"Bien faire une pompe (et ses variantes plus faciles)","date":"2027-03-15","lecture":"5 min",
  "resume":"La bonne position, les erreurs qui font mal aux poignets ou au dos, et cinq variantes pour progresser du mur jusqu’aux pompes pieds surélevés.",
  "corps":"""
 <p>La pompe est l’exercice au poids du corps le plus connu, et pourtant l’un des plus mal faits. Bien exécutée, elle travaille les pectoraux, les triceps, l’avant des épaules et tout le gainage. Mal exécutée, elle fatigue surtout les poignets et le bas du dos.</p>
@@ -236,13 +236,31 @@ ARTICLES=[
 <p class="petit">Source : Organisation mondiale de la santé, « Lignes directrices sur l’activité physique et la sédentarité » (2020).</p>
 """,
  "cta":"L’appli Séances garde l’historique de vos séances et affiche vos semaines avec un objectif réglable, pour voir si le rythme tient."},
-{"slug":"compter-points-belote","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
- "titre":"Comment compter les points à la Belote","date":"2027-01-11","lecture":"5 min",
- "resume":"La valeur des cartes à l’atout et hors atout, le dix de der, la belote-rebelote, le dedans et le capot, avec un exemple de donne.",
+{"slug":"regles-belote","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
+ "titre":"Les règles de la Belote et le comptage des points","date":"2027-01-11","lecture":"7 min",
+ "resume":"La distribution, le choix de l’atout, les cartes qu’on a le droit de jouer, puis le comptage des points : toute la Belote classique, avec un exemple de donne.",
  "corps":"""
-<p>À la Belote, on joue en deux équipes de deux, avec 32 cartes. Le jeu de la carte est assez simple. Ce qui fait hésiter, c’est le compte en fin de donne. Voici tout ce qu’il faut savoir.</p>
+<p>À la Belote, on joue en deux équipes de deux, avec 32 cartes. Les partenaires sont assis face à face. Une équipe choisit l’atout et s’engage à faire plus de points que l’autre. Voici le déroulement d’une donne, puis le compte à la fin.</p>
+<h2>Distribuer les cartes</h2>
+<p>Le donneur donne <b>5 cartes à chacun</b>, par paquets de 3 puis 2 (ou 2 puis 3). Il retourne ensuite la carte suivante, face visible, au milieu de la table. Elle propose une couleur d’atout.</p>
+<h2>Choisir l’atout</h2>
+<ol>
+<li><b>Premier tour :</b> chacun parle à son tour, en commençant par le voisin du donneur. On dit « je prends » pour jouer avec la couleur de la carte retournée, ou « je passe ».</li>
+<li><b>Second tour :</b> si tout le monde a passé, chacun peut proposer une des trois autres couleurs.</li>
+<li><b>Personne ne prend ?</b> On ramasse les cartes, et le joueur suivant distribue.</li>
+</ol>
+<p>Celui qui prend reçoit la carte retournée et 2 cartes de plus. Les autres en reçoivent 3. Tout le monde a alors <b>8 cartes</b>.</p>
+<h2>Jouer les 8 plis</h2>
+<p>Le voisin du donneur pose la première carte. Ensuite, celui qui remporte un pli commence le suivant. À son tour :</p>
+<ul>
+<li>On <b>fournit</b> la couleur demandée si on en a.</li>
+<li>Sinon, on doit <b>couper</b>, c’est-à-dire jouer un atout. Une exception : si son partenaire est en train de gagner le pli, on joue la carte que l’on veut.</li>
+<li>Quand on joue un atout, il doit être <b>plus fort</b> que ceux déjà posés, si on le peut. Sinon, on joue un atout plus petit.</li>
+<li>Sans la couleur demandée ni atout, on se défausse d’une carte au choix.</li>
+</ul>
+<p>Le plus fort atout remporte le pli. S’il n’y a pas d’atout, c’est la plus forte carte de la couleur demandée.</p>
 <h2>La valeur des cartes</h2>
-<p>Les cartes ne valent pas la même chose selon qu’elles sont à l’atout ou non.</p>
+<p>Les cartes ne valent pas la même chose selon qu’elles sont à l’atout ou non, et leur force change aussi. À l’atout, l’ordre est : valet, 9, as, 10, roi, dame, 8, 7. Hors atout : as, 10, roi, dame, valet, 9, 8, 7.</p>
 <table><thead><tr><th>Carte</th><th>À l’atout</th><th>Hors atout</th></tr></thead><tbody>
 <tr><td>Valet</td><td>20</td><td>2</td></tr>
 <tr><td>9</td><td>14</td><td>0</td></tr>
@@ -256,16 +274,16 @@ ARTICLES=[
 <h2>La belote-rebelote</h2>
 <p>Le joueur qui a le roi et la dame d’atout dit « belote » en posant le premier, « rebelote » en posant le second. Son équipe gagne <b>20 points</b>, quoi qu’il arrive.</p>
 <h2>Le contrat : faire plus de la moitié</h2>
-<p>L’équipe qui a choisi l’atout doit faire <b>au moins 82 points</b> (plus de la moitié de 162). Si elle réussit, chaque équipe marque ses points. Sinon, elle est <b>dedans</b> : elle marque 0, et la défense marque les 162 points (plus la belote si elle l’avait).</p>
-<p>En cas d’égalité à 81 partout, c’est le <b>litige</b> : la défense marque ses 81 points, et ceux du preneur sont mis de côté pour l’équipe qui gagnera la donne suivante.</p>
+<p>L’équipe qui a choisi l’atout doit marquer <b>plus de points que l’autre</b>. Sans belote-rebelote, il lui faut donc <b>au moins 82 points</b> sur 162. Avec la belote, on ajoute les 20 points à l’équipe qui l’a, puis on compare. Si elle réussit, chaque équipe marque ses points. Sinon, elle est <b>dedans</b> : la défense marque les 162 points, et l’équipe qui a pris ne garde que sa belote-rebelote, si elle l’avait.</p>
+<p>En cas d’égalité, 81 partout ou 91 partout avec la belote, c’est le <b>litige</b> : la défense marque ses points, et ceux du preneur sont mis de côté pour l’équipe qui gagnera la donne suivante.</p>
 <h2>Le capot</h2>
 <p>Une équipe qui fait tous les plis réalise un <b>capot</b> : elle marque 252 points au lieu de 162.</p>
 <h2>Un exemple</h2>
-<p>Nord-Sud prennent à cœur. En comptant leurs plis, ils ont 90 points, plus le dix de der : 100. Est-Ouest ont donc 62 points, plus 20 de belote-rebelote : 82. Nord-Sud ont fait plus de 82 : chacun marque ses points, 100 contre 82.</p>
+<p>Nord-Sud prennent à cœur. En comptant leurs plis, ils ont 90 points, plus le dix de der : 100. Est-Ouest ont donc 62 points, plus 20 de belote-rebelote : 82. Nord-Sud ont plus de points : chacun marque ses points, 100 contre 82.</p>
 <p>Si Nord-Sud n’avaient fait que 70, ils seraient dedans : 0 pour eux, 162 + 20 = 182 pour Est-Ouest.</p>
 <h2>Jusqu’à combien ?</h2>
 <p>La partie se joue le plus souvent en <b>1000 points</b>, parfois en 501 pour une partie courte. Beaucoup de tables arrondissent les scores à la dizaine : mettez-vous d’accord avant.</p>
-<p class="petit">Ces règles suivent l’usage le plus courant de la Belote classique. La Coinche (ou Belote contrée) a ses propres contrats et son compte.</p>
+<p class="petit">Ces règles sont celles de la Belote classique sans annonces, d’après le <a href="https://www.ffbelote.org/reglements-de-la-belote-avec-ou-sans-annonce/">règlement de la Fédération française de belote</a>. Certaines tables ont leurs habitudes : mettez-vous d’accord avant de jouer. La Coinche (ou Belote contrée) a ses propres contrats et son compte.</p>
 
 """,
  "cta":"L’appli Score de jeux compte la Belote et la Coinche donne après donne, avec la belote-rebelote, le dedans et la partie en 1000."},
@@ -305,7 +323,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Score de jeux compte le Mölkky de 2 à 8 joueurs, gère le retour à 25 et les trois lancers manqués."},
 {"slug":"regles-cricket-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
- "titre":"Les règles du Cricket aux fléchettes","date":"2027-01-25","lecture":"4 min",
+ "titre":"Les règles du Cricket aux fléchettes","date":"2027-03-01","lecture":"4 min",
  "resume":"Fermer les numéros 15 à 20 et le bull, marquer des points sur les secteurs ouverts, et la variante cut-throat pour jouer à trois ou plus.",
  "corps":"""
 <p>Après le 501, le Cricket est le jeu de fléchettes le plus joué dans les bars. Il ajoute de la stratégie : il faut à la fois fermer des numéros et marquer des points là où l’adversaire n’a pas encore fermé.</p>
@@ -564,7 +582,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Score de jeux calcule chaque donne de Coinche : contrat, coinché, surcoinché, belote et capot, avec la partie en 2000."},
 {"slug":"regles-uno","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
- "titre":"Les règles du Uno et le comptage des points","date":"2027-03-01","lecture":"4 min",
+ "titre":"Les règles du Uno et le comptage des points","date":"2027-01-25","lecture":"4 min",
  "resume":"Ce qu’on a le droit de poser, l’effet de chaque carte spéciale, la règle du +4 et la valeur des cartes en fin de manche.",
  "corps":"""
 <p>Tout le monde connaît le Uno, mais chaque famille a ses habitudes. Voici les règles de la notice, avec le comptage des points que l’on oublie souvent.</p>
@@ -600,7 +618,7 @@ ARTICLES=[
 """,
  "cta":"L’appli Score de jeux additionne les manches du Uno jusqu’à 500 points, ou jusqu’à l’objectif que vous choisissez."},
 {"slug":"regles-rami","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
- "titre":"Les règles du Rami : poser à 51 et compter","date":"2027-03-15","lecture":"5 min",
+ "titre":"Les règles du Rami : poser à 51 et compter","date":"2027-02-01","lecture":"5 min",
  "resume":"Les combinaisons, la première pose à 51 points, l’échange du joker et les pénalités des cartes restées en main.",
  "corps":"""
 <p>Le Rami se joue de 2 à 5 joueurs avec deux jeux de 52 cartes et des jokers. Le but est de poser toutes ses cartes en formant des combinaisons.</p>
