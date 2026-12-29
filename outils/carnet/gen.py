@@ -23,13 +23,14 @@ APPS={"seances":("Séances poids du corps","#3d5a45"),"scores":("Score de jeux",
 def mois(d):
     y,m,j=d.split('-');M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
     return f"{'1er' if j=='01' else int(j)} {M[int(m)-1]} {y}"
-HEAD=lambda titre,desc,url,css=None,og="article",suffixe=" · Le Carnet du Tiroir des Habitudes",image=SITE+"og.png":f"""<!doctype html>
+HEAD=lambda titre,desc,url,css=None,og="article",suffixe=" · Le Carnet",image=SITE+"og.png":f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titre)}{suffixe}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{og}"><meta property="og:title" content="{html.escape(titre)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="{image}"><meta property="og:site_name" content="Tiroir des Habitudes">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{SITE}favicon.svg" type="image/svg+xml"><link rel="icon" href="{SITE}favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{SITE}apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;600&display=swap">
 <link rel="stylesheet" href="{css or (('../' if 'carnet/' in url and url.rstrip('/').split('/')[-1]!='carnet' else '')+'carnet.css')}">
@@ -100,7 +101,7 @@ def index():
     url=SITE+"carnet/"
     chips='<button class="chip" data-f="" aria-pressed="true">Tous</button>'+''.join(f'<button class="chip" data-f="{k}" aria-pressed="false" style="--c:{c}">{html.escape(n)}</button>' for k,(n,c) in APPS.items() if any(a["appli"]==k for a in ARTICLES))
     cartes=''.join(f'<a class="carte" data-appli="{a["appli"]}" href="{a["slug"]}/"><span class="etiquette" style="--c:{a["couleur"]}">{html.escape(a["app_nom"])}</span><b>{html.escape(a["titre"])}</b><span>{html.escape(a["resume"])}</span><small>{a["lecture"]} de lecture</small></a>' for a in ARTICLES)
-    h=HEAD("Le Carnet","Conseils, règles de jeux et astuces autour des applis du Tiroir des Habitudes : Pilates, Tarot, fléchettes et plus.",url,og="website").replace('href="../carnet.css"','href="carnet.css"')+entete("")+f"""
+    h=HEAD("Le Carnet : règles de jeux, sport et conseils du quotidien","Conseils, règles de jeux et astuces autour des applis du Tiroir des Habitudes : Pilates, Tarot, fléchettes et plus.",url,og="website",suffixe="").replace('href="../carnet.css"','href="carnet.css"')+entete("")+f"""
 <main class="liste">
 <h1>Le Carnet</h1>
 <p class="chapo">Des articles courts pour aller plus loin avec les applis : bien respirer, connaître les règles, progresser.</p>
