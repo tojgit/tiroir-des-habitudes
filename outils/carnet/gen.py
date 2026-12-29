@@ -62,6 +62,8 @@ def article_illustre(a):
     # « Un exemple », conseils et erreurs : dans un encadré, jusqu'au titre suivant
     corps=re.sub(r'(<h2 id="s\d+">(?:Un exemple|Petits conseils|Un peu de stratégie|Les erreurs courantes|Les signes que)[^<]*</h2>.*?)(?=<h2|<p class="petit"|<!--dessin|\Z)',r'<section class="encadre">\1</section>\n',corps,flags=re.S)
     corps=re.sub(r"<!--dessin:(\w+)-->",lambda m:insecables(BLOCS[m[1]]),corps)
+    # Partie animée « <!--partie:belote--> » : moteur et scénario dans carnet/partie/ (écrits à la main, pas générés)
+    corps=re.sub(r"<!--partie:(\w+)-->",lambda m:f'<link rel="stylesheet" href="../partie/partie.css"><div class="partie" data-partie="{m[1]}"></div><script src="../partie/partie.js" defer></script><script src="../partie/{m[1]}.js" defer></script>',corps)
     corps=corps.replace("<table>",'<div class="tableau"><table>').replace("</table>","</table></div>")
     svg,legende,bref=HEROS[a["slug"]]
     sommaire='<nav class="sommaire" aria-label="Dans cet article">'+"".join(f'<a href="#s{i}">{x}</a>' for i,x in enumerate(titres,1))+"</nav>" if len(titres)>4 else ""
