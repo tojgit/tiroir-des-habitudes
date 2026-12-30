@@ -11,6 +11,8 @@ const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,grain=id=>pars
 let papiers=[],filtre='tous';
 const appli=new URLSearchParams(location.search).get('appli'),puce=appli&&document.querySelector(`[name=a][value="${CSS.escape(appli)}"]`);
 if(puce)puce.checked=true;
+// Papier commencé sur l'accueil
+try{const b=sessionStorage.getItem('idees-brouillon');sessionStorage.removeItem('idees-brouillon');if(b){$('texte').value=b;$('texte').focus({preventScroll:true});}}catch(e){}
 const gom=(p,neuve)=>{const n=Math.min(p.g,24),k=grain(p.id);return Array.from({length:n},(_,i)=>`<i class="${(i*7+k)%4===0?'q':''}${neuve&&i===n-1?' neuve':''}" style="--g:${COUL[(i*5+k)%6]}"></i>`).join('');};
 function tri(){
   $('tri').hidden=!(papiers.some(p=>p.a==='nouvelle')&&papiers.some(p=>p.a!=='nouvelle'));
