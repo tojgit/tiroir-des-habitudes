@@ -39,12 +39,22 @@ $('tas').onclick=async e=>{const b=e.target.closest('.aussi');if(!b||b.disabled)
 function fente(){const z=$('zone').getBoundingClientRect();$('fente').style.left=z.left-8+'px';$('fente').style.width=z.width+16+'px';}
 addEventListener('resize',fente);
 const erreur=t=>{$('err').textContent=t;$('err').hidden=!t;};
-function merci(titre,texte,plier){
+function merci(titre,texte,plier,papier=null){
   const z=$('zone');z.classList.add('vide');$('deja')?.remove();
-  const fin=()=>{$('pli')?.remove();z.insertAdjacentHTML('beforeend',`<div class="merci" id="merci"><h2 tabindex="-1">${titre}</h2><p>${texte}</p><button class="plein" id="encore">Écrire un autre papier</button></div>`);
+  const fin=()=>{$('pli')?.remove();z.insertAdjacentHTML('beforeend',`<div class="merci" id="merci"><h2 tabindex="-1">${titre}</h2><p>${texte}</p><form class="suivre" id="suivre" novalidate><label for="mail">Votre e-mail, pour savoir ce que devient cette idée</label><div><input id="mail" type="email" autocomplete="email" maxlength="254" placeholder="Facultatif"><button class="plein">Suivre l’idée</button></div><p class="err" id="mail-err" role="alert" hidden></p><small>On vous écrit seulement quand elle avance. Désinscription en un clic.</small></form><button class="mince" id="encore">Écrire un autre papier</button></div>`);
+    $('suivre').onsubmit=e=>{e.preventDefault();suivre(papier);};
     $('merci').querySelector('h2').focus({preventScroll:true});$('encore').onclick=()=>{$('merci').remove();z.classList.remove('vide');$('texte').value='';$('texte').focus();};};
   if(!plier)return fin();
   z.insertAdjacentHTML('beforeend','<div class="pliage" id="pli"><i class="b"></i><i class="a"></i></div>');setTimeout(fin,calme?50:1450);
+}
+async function suivre(papier){
+  const b=$('suivre').querySelector('button'),dire=t=>{$('mail-err').textContent=t;$('mail-err').hidden=!t;},m=$('mail').value.trim();if(b.disabled)return;
+  if(!/^\S+@\S+\.\S+$/.test(m)){dire('Cette adresse n’est pas complète.');$('mail').focus();return;}
+  b.disabled=true;dire('');let r;
+  try{r=await rpc('suivre',{p_email:m,p_papier:papier,p_appareil:moi});}catch(e){r='panne';}
+  if(!$('suivre'))return;b.disabled=false;
+  if(r==='ok'){$('suivre').innerHTML='<p tabindex="-1" id="parti"><b>Regardez vos e-mails.</b> Un clic sur le bouton du message, et vous suivez cette idée.</p>';$('parti').focus({preventScroll:true});}
+  else dire(r==='adresse'?'Cette adresse n’a pas l’air juste.':r==='limite'?'Trop de demandes aujourd’hui. Réessayez demain.':'L’adresse n’est pas partie. Réessayez dans un instant.');
 }
 const bouton=$('form').querySelector('.plein');
 async function envoyer(t,a,n){
@@ -67,7 +77,7 @@ $('form').onsubmit=async e=>{e.preventDefault();if(bouton.disabled)return;
   $('deja').querySelector('h2').focus({preventScroll:true});$('deja').scrollIntoView({block:'nearest'});
   $('meme').onclick=()=>{$('meme').disabled=true;envoyer(t,a,n);};
   $('colle').onclick=async()=>{$('colle').disabled=true;const ok=await coller(d,true);tas();
-    if(ok)merci('Votre gommette est collée.',d.g>1?`Vous êtes ${d.g} à le dire. Plus un papier en a, plus il passe devant.`:'C’est la première. Plus un papier en a, plus il passe devant.');
+    if(ok)merci('Votre gommette est collée.',d.g>1?`Vous êtes ${d.g} à le dire. Plus un papier en a, plus il passe devant.`:'C’est la première. Plus un papier en a, plus il passe devant.',false,d.id);
     else{$('deja').remove();erreur('La gommette n’a pas collé. Vérifiez votre connexion, puis réessayez.');}};
 };
 $('texte').oninput=()=>erreur('');
