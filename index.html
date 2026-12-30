@@ -431,18 +431,25 @@ const borne=(v,a=0,b=1)=>Math.min(Math.max(v,a),b);
 const lisse=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function mesurer(){
   const vw=innerWidth, vh=innerHeight, sy=scrollY;
-  const fs0=parseFloat(getComputedStyle(h1).fontSize), fs1=Math.min(48,vh*0.05);
+  const fs0=parseFloat(getComputedStyle(h1).fontSize), petit=Math.min(48,vh*0.05);
+  // Grand écran : le titre grandit avec la hauteur de la fenêtre, se place contre le contenu
+  // et se centre en hauteur, au lieu de rester petit au bord. k va de 0 (tablette) à 1 (dès 1400 px).
+  const k=borne((vw-1100)/300), fs1=petit+(Math.max(petit,Math.min(fs0,vh*0.068))-petit)*k;
   const lignes=[...h1.children].map(s=>s.getBoundingClientRect()), coupe=TEXTE.lastIndexOf(' ');
   let cum=0;
   lettres.forEach((l,i)=>{const r=lignes[i>coupe?1:0];if(i===coupe+1)cum=0;l.e.style.fontSize=fs0+'px';l.w0=l.e.offsetWidth;l.cx0=r.left+cum+l.w0/2;l.cy0=r.top+sy+r.height/2;cum+=l.w0-1;});
-  const colX=Math.min(16+fs1/2, lettres[0].cx0), bas=vh-24;
+  const bordContenu=decaleEl.getBoundingClientRect().left+96, bord=16+fs1/2;
+  const colX=Math.min(bord+Math.max(0,bordContenu-44-fs1/2-bord)*k, lettres[0].cx0);
+  const Q=logoPlace.firstElementChild.offsetWidth, zl=0.7*Math.max(1,fs1/48), L1=Q*zl, pas=(Q-10)*zl;
+  const long=lettres.reduce((n,l)=>n+l.w0*fs1/fs0-fs1/96,0)+12+L1+3*pas;
+  const bas=vh-24-Math.max(0,(vh-long)/2-24)*k;
   let cum1=0;
   lettres.forEach(l=>{const w1=l.w0*fs1/fs0;l.cxF=colX;l.cyF=bas-cum1-w1/2;cum1+=w1-fs1/96;});
-  const hautTitre=bas-cum1, Q=logoPlace.firstElementChild.offsetWidth, L1=Q*0.7, pas=(Q-10)*0.7;
+  const hautTitre=bas-cum1;
   const spans=logoPlace.querySelectorAll('span');
   quarts.forEach((q,j)=>{const b=spans[j].getBoundingClientRect();q.cx0=b.left+b.width/2;q.cy0=b.top+sy+b.height/2;q.cxF=colX;q.cyF=hautTitre-12-L1/2-j*pas;});
-  geo={fs0,fs1,colX,Q};
-  pieces.forEach(p=>{p.s0=Math.min(0,-(p.cx0-p.cxF));p.s1=Math.max(0,p.cyF-p.cy0);});
+  geo={fs0,fs1,colX,Q,zl};
+  pieces.forEach(p=>{p.s0=Math.min(0,-(p.cx0-p.cxF));p.dy=p.cyF-p.cy0;p.s1=Math.max(R,Math.abs(p.dy));});
 }
 function placer(){
   if(!geo) return;
@@ -451,7 +458,7 @@ function placer(){
   pieces.forEach((pc,i)=>{
     const t=lisse(borne(p-DECALAGE*i));
     const s=pc.s0+(pc.s1-pc.s0)*t;
-    const x=s<0?pc.cxF-s:pc.cxF, y=s<0?pc.cy0:pc.cy0+s;
+    const x=s<0?pc.cxF-s:pc.cxF, y=s<0?pc.cy0:pc.cy0+pc.dy*s/pc.s1; // la place finale peut être plus haut que le départ
     const rot=-90*borne(s/R);
     if(pc.c!==undefined){
       const fs=geo.fs0+(geo.fs1-geo.fs0)*t;
@@ -459,7 +466,7 @@ function placer(){
       const w=pc.w0*fs/geo.fs0;
       pc.e.style.transform=`translate(${x-w/2}px,${y-fs/2}px) rotate(${rot}deg)`;
     }else{
-      const z=geo.Q*(1-0.3*t);
+      const z=geo.Q*(1+(geo.zl-1)*t);
       pc.e.style.width=pc.e.style.height=z+'px';
       pc.e.style.transform=`translate(${x-z/2}px,${y-z/2}px) rotate(${rot}deg)`;
     }
