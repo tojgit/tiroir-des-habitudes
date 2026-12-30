@@ -19,7 +19,7 @@ A_VENIR=[a for a in TOUS_LES_ARTICLES if not en_ligne(a)]
 BASE=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))
 SITE="https://tiroirdeshabitudes.com/"
 LOGO='<span class="logo" aria-hidden="true"><i style="background:#1f2a44"></i><i style="background:#3d5a45"></i><i style="background:#c9962f"></i><i style="background:#b8863a"></i></span>'
-APPS={"seances":("Séances poids du corps","#3d5a45"),"scores":("Score de jeux","#e63946"),"flechettes":("Fléchettes","#5b7083"),**NOUVELLES}
+APPS={"seances":("Pompes et compagnie","#3d5a45"),"scores":("Score de jeux","#e63946"),"flechettes":("Fléchettes","#5b7083"),**NOUVELLES}
 def mois(d):
     y,m,j=d.split('-');M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
     return f"{'1er' if j=='01' else int(j)} {M[int(m)-1]} {y}"
@@ -209,7 +209,7 @@ th,td{padding:9px 14px;border-bottom:1px solid #e2d9c6;text-align:left}th{font-w
 .app-bandeau :focus-visible{outline-color:#fffdf8}
 .gratuit{margin:16px 0 0;font-size:.9rem}
 .app-page .captures{position:relative;z-index:1;margin-top:-150px}
-.nom-appli{display:flex;align-items:center;gap:16px}.nom-appli h1{margin:0}
+.nom-appli{display:flex;align-items:center;gap:16px}.nom-appli h1{margin:0}.nom-appli h1 small{display:block;margin-top:6px;font:600 1.05rem/1.3 Inter,sans-serif}
 .logo-appli{flex:none;width:72px;height:72px;border-radius:18px}
 .nom-appli.petit-logo{gap:12px}.petit-logo .logo-appli{width:44px;height:44px;border-radius:12px}
 @media (max-width:640px){.app-tete .logo-appli{width:56px;height:56px;border-radius:15px}}
@@ -279,7 +279,7 @@ def page_appli(a):
     url=SITE+"applis/"+a["page"]+"/";c=a["accent"]
     arts=[b for b in ARTICLES if b["appli"]==a["id"]]
     caps=a.get("captures",[])
-    j=[{"@context":"https://schema.org","@type":"WebApplication","name":a["name"],"url":a["url"],"description":a["meta"],
+    j=[{"@context":"https://schema.org","@type":"WebApplication","name":a["name"],**({"alternateName":a["autres_noms"]} if a.get("autres_noms") else {}),"url":a["url"],"description":a["meta"],
         "applicationCategory":a["categorie_schema"],"operatingSystem":"Android, iOS, Windows, macOS (navigateur web)","inLanguage":"fr","isAccessibleForFree":True,
         "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
         "screenshot":[SITE+"applis/captures/"+f for f,_ in caps],
@@ -298,7 +298,7 @@ def page_appli(a):
     h=HEAD(a["titre_page"],a["meta"],url,css="../../carnet/carnet.css",og="website",suffixe="",image=SITE+"applis/og/"+a["page"]+".png")+f"""<header class="ent"><a href="../../" class="marque">{LOGO}<span>Tiroir des Habitudes</span></a><a href="../../carnet/" class="lien-carnet">Le Carnet</a></header>
 <div class="app-bandeau" style="--c:{fond_bandeau(c)}"><div class="app-tete">
 <p class="fil"><a href="../../">Les applis</a><span aria-hidden="true">›</span>{html.escape(a['cat'])}</p>
-<div class="nom-appli">{logo_appli(a,"../../")}<h1>{html.escape(a['name'])}</h1></div>
+<div class="nom-appli">{logo_appli(a,"../../")}<h1>{html.escape(a['name'])}{f'<small>{html.escape(a["sous_titre"])}</small>' if a.get("sous_titre") else ''}</h1></div>
 <p class="chapo">{html.escape(a['intro'])}</p>
 <div class="cta-btns"><a class="b plein" href="{a['url']}">Ouvrir l’appli</a><a class="b" href="{a['url']}?installer">Installer</a></div>
 <p class="gratuit">Gratuit · Sans publicité</p>
