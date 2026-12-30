@@ -130,11 +130,13 @@ if(p&&document.querySelector('.chip[data-f="'+p+'"]'))filtrer(p);
     open(f"{BASE}/carnet/index.html","w",encoding="utf-8").write(h)
 CSS="""*{box-sizing:border-box}body{margin:0;background:#f6f1e7;color:#1f2a44;font:400 17px/1.7 Inter,system-ui,sans-serif}
 a{color:inherit}
-.ent{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:18px 20px}
-.marque{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 1.1rem/1 Nunito,sans-serif}
+.ent{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:24px 20px}
+.ent:has(+main.article){max-width:1120px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 1.1rem/1.1 Nunito,sans-serif}
 .logo{display:flex}.logo i{width:22px;height:22px;border-radius:0 100% 0 0;display:block}.logo i+i{margin-left:-5px}
-.lien-carnet{white-space:nowrap;font-weight:600;text-decoration:none;border:1px solid #e2d9c6;padding:6px 14px;border-radius:999px;background:#fffdf8}
+.lien-carnet{white-space:nowrap;font-weight:600;text-decoration:none;border:1px solid #e2d9c6;padding:10px 18px;border-radius:999px;background:#fffdf8;font-size:.95rem;line-height:1.2}
 main:not([class$="-scene"],.pub,.table-jeux),.suite{max-width:760px;margin:0 auto;padding:10px 20px 40px}
+main.app-page{padding-top:0}
 h1{font:900 clamp(2rem,6vw,2.8rem)/1.1 Nunito,sans-serif;margin:8px 0 10px}
 h2{font:900 1.45rem/1.2 Nunito,sans-serif;margin:34px 0 8px}
 .meta{color:#5e6372;font-size:.9rem;margin:0}
@@ -161,21 +163,31 @@ th,td{padding:9px 14px;border-bottom:1px solid #e2d9c6;text-align:left}th{font-w
 .chip[aria-pressed="true"]{background:#fffdf8;border-color:var(--c,#1f2a44);border-width:2px}
 .pied{text-align:center;color:#5e6372;font-size:.9rem;padding:30px 20px 40px;border-top:1px solid #e2d9c6;max-width:760px;margin:0 auto}
 :focus-visible{outline:3px solid #c9962f;outline-offset:3px}
-.app-tete{display:flex;flex-direction:column;gap:12px}
+/* Haut des pages d'applis : bandeau à la couleur de l'appli, captures à cheval sur son bord */
+.app-bandeau{position:relative;isolation:isolate;overflow:hidden;background:var(--c);color:#fffdf8;padding:44px 0 190px}
+.app-bandeau::before,.app-bandeau::after{content:"";position:absolute;z-index:-1;bottom:0;aspect-ratio:1;border-radius:0 100% 0 0;background:#fffdf8;opacity:.07}
+.app-bandeau::before{left:0;width:min(34vw,380px)}.app-bandeau::after{right:0;width:min(46vw,520px);transform:scaleX(-1)}
+.app-tete{max-width:760px;margin:0 auto;padding:0 20px}
+.app-tete .chapo{color:#fffdf8;margin:24px 0 0;line-height:1.65;text-wrap:pretty}
+.app-tete .logo-appli{box-shadow:0 0 0 2px #fffdf859}
+.app-tete .b{border-color:#fffdf8;background:transparent;color:#fffdf8}.app-tete .b.plein{background:#fffdf8;color:var(--c)}
+.app-bandeau :focus-visible{outline-color:#fffdf8}
+.gratuit{margin:16px 0 0;font-size:.9rem}
+.app-page .captures{position:relative;z-index:1;margin-top:-150px}
 .nom-appli{display:flex;align-items:center;gap:16px}.nom-appli h1{margin:0}
 .logo-appli{flex:none;width:72px;height:72px;border-radius:18px}
 .nom-appli.petit-logo{gap:12px}.petit-logo .logo-appli{width:44px;height:44px;border-radius:12px}
 @media (max-width:640px){.app-tete .logo-appli{width:56px;height:56px;border-radius:15px}}
-.app-tete .cta-btns{margin-top:6px}
-.captures{display:flex;gap:14px;overflow-x:auto;margin:26px -20px 0;padding:4px 20px 12px;scroll-snap-type:x mandatory}
-.captures figure{margin:0;flex:none;width:min(62vw,240px);scroll-snap-align:start}
+.app-tete .cta-btns{margin-top:28px}
+.captures{display:flex;gap:14px;overflow-x:auto;margin:26px -20px 0;padding:4px 20px 12px;scroll-snap-type:x mandatory;scroll-padding:0 20px}
+.captures figure{margin:0;flex:none;width:min(62vw,230px);scroll-snap-align:start}
 .captures img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid #e2d9c6;background:#fffdf8}
 .captures figcaption{font-size:.85rem;line-height:1.4;color:#5e6372;margin-top:8px}
 .faq details{background:#fffdf8;border:1px solid #e2d9c6;border-radius:18px;padding:12px 18px;margin:10px 0}
 .faq summary{cursor:pointer;font-weight:600}
 .faq details p{margin:8px 0 2px}
 .autres a span:not(.etiquette){color:#5e6372;font-size:.95rem;line-height:1.5}
-.fil{font-size:.9rem;color:#5e6372;margin:0}.fil a{text-decoration:none;border-bottom:1px solid #e2d9c6}
+.fil{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.95rem;margin:0 0 24px}.fil a{text-underline-offset:4px;text-decoration-thickness:1px}
 /* Articles illustrés */
 main.article{max-width:none;padding:0 0 40px;overflow-x:clip}
 .article *{box-sizing:border-box;min-width:0}
@@ -214,7 +226,8 @@ main.article{max-width:none;padding:0 0 40px;overflow-x:clip}
 .semaines{display:grid;gap:14px;margin:20px 0}.semaines div{background:#fffdf8;border:1px solid #e2d9c6;border-radius:18px;padding:14px 16px}
 .semaines svg{display:block;width:100%;max-width:440px;height:auto}.semaines p{margin:10px 0 0}
 @media (max-width:820px){.bandeau{grid-template-columns:minmax(0,1fr);padding-bottom:72px}.bref{margin:-40px 16px 0}.bandeau figure{max-width:520px;width:100%;margin:0 auto}}
-@media (min-width:821px) and (max-width:1120px){.bandeau{padding-left:28px;padding-right:28px}}
+@media (max-width:640px){.ent{padding:20px}.app-bandeau{padding-top:32px}.app-tete .chapo{font-size:1.06rem;margin-top:20px}}
+@media (min-width:821px) and (max-width:1120px){.ent:has(+main.article){padding-left:28px;padding-right:28px}.bandeau{padding-left:28px;padding-right:28px}}
 @media (max-width:420px){.bref div{padding:14px 7px}.bref dd{font-size:.8rem}.trois figure{padding:12px 6px}}
 @media (max-width:620px){.fiches:not(.trois){--n:2!important}}
 """
@@ -223,6 +236,10 @@ main.article{max-width:none;padding:0 0 40px;overflow-x:clip}
 # Icône de l'appli ; le nom est toujours écrit à côté, donc alt vide
 def logo_appli(a,racine,classe="logo-appli"):
     return f'<img class="{classe}" src="{racine}applis/logos/{a["logo"]}.png" alt="" width="192" height="192">' if a.get("logo") else ''
+# Teinte claire (rouge, gris-bleu) : on prend la version foncée des articles, pour que le texte blanc reste lisible
+def fond_bandeau(c):
+    r,v,b=(int(c[i:i+2],16) for i in (1,3,5))
+    return fonce(c) if .299*r+.587*v+.114*b>95 else c
 def page_appli(a):
     url=SITE+"applis/"+a["page"]+"/";c=a["accent"]
     arts=[b for b in ARTICLES if b["appli"]==a["id"]]
@@ -244,14 +261,14 @@ def page_appli(a):
     autres=[x for x in APPLIS if x.get("page") and x["id"]!=a["id"]]
     liste_autres='<nav class="autres"><h2>Les autres applis du Tiroir</h2>'+''.join(f'<a href="../{x["page"]}/"><span class="etiquette" style="--c:{x["accent"]}">{html.escape(x["cat"])}</span><b class="nom-appli petit-logo">{logo_appli(x,"../../")}{html.escape(x["name"])}</b><span>{html.escape(x["short"])}</span></a>' for x in autres)+'</nav>'
     h=HEAD(a["titre_page"],a["meta"],url,css="../../carnet/carnet.css",og="website",suffixe="",image=SITE+"applis/og/"+a["page"]+".png")+f"""<header class="ent"><a href="../../" class="marque">{LOGO}<span>Tiroir des Habitudes</span></a><a href="../../carnet/" class="lien-carnet">Le Carnet</a></header>
-<main class="art">
-<p class="fil"><a href="../../">Les applis</a> › {html.escape(a['name'])}</p>
-<div class="app-tete">
-<p class="etiquette" style="--c:{c}">{html.escape(a['cat'])} · Gratuit · Sans publicité</p>
+<div class="app-bandeau" style="--c:{fond_bandeau(c)}"><div class="app-tete">
+<p class="fil"><a href="../../">Les applis</a><span aria-hidden="true">›</span>{html.escape(a['cat'])}</p>
 <div class="nom-appli">{logo_appli(a,"../../")}<h1>{html.escape(a['name'])}</h1></div>
 <p class="chapo">{html.escape(a['intro'])}</p>
-<div class="cta-btns" style="--c:{c}"><a class="b plein" href="{a['url']}">Ouvrir l’appli</a><a class="b" href="{a['url']}?installer">Installer</a></div>
-</div>
+<div class="cta-btns"><a class="b plein" href="{a['url']}">Ouvrir l’appli</a><a class="b" href="{a['url']}?installer">Installer</a></div>
+<p class="gratuit">Gratuit · Sans publicité</p>
+</div></div>
+<main class="art app-page">
 <div class="captures">{figs}</div>
 {secs}
 <h2>Questions fréquentes</h2>
