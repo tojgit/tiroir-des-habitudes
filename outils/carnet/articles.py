@@ -3,7 +3,7 @@
 # « <!--dessin:nom--> » = illustration placée dans le texte ; dessin d'en-tête et repères : voir dessins.py
 # « date » = jour de publication : un article daté dans le futur reste caché jusqu'à ce jour-là.
 ARTICLES=[
-{"slug":"respiration-pilates","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+{"slug":"respiration-pilates","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"Respirer en Pilates : les bases","date":"2026-12-14","lecture":"4 min",
  "resume":"La respiration latérale, quand inspirer, quand expirer, et les erreurs à éviter pour bien démarrer le Pilates.",
  "corps":"""
@@ -127,7 +127,7 @@ ARTICLES=[
 <p>Le centre de la cible se place à 1,73 m du sol, et la ligne de lancer à 2,37 m de la face de la cible. Pour l’installer pas à pas : <a href="../distance-hauteur-cible-flechettes/">la distance et la hauteur de la cible</a>.</p>
 """,
  "cta":"L’appli Fléchettes compte le 501 pour vous, signale les busts et propose le finish à viser."},
-{"slug":"bien-faire-une-pompe","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+{"slug":"bien-faire-une-pompe","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"Bien faire une pompe (et ses variantes plus faciles)","date":"2027-03-15","lecture":"5 min",
  "resume":"La bonne position, les erreurs qui font mal aux poignets ou au dos, et cinq variantes pour progresser du mur jusqu’aux pompes pieds surélevés.",
  "corps":"""
@@ -168,7 +168,7 @@ ARTICLES=[
 <p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur.</p>
 """,
  "cta":"L’appli choisit la variante de pompe selon votre niveau et votre matériel (chaise, banc), et la montre en figurine pendant l’exercice."},
-{"slug":"echauffement-5-minutes","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+{"slug":"echauffement-5-minutes","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"S’échauffer en 5 minutes avant une séance","date":"2027-02-22","lecture":"4 min",
  "resume":"Pourquoi s’échauffer, même pour une séance courte, et un enchaînement de cinq minutes sans matériel à faire avant chaque séance.",
  "corps":"""
@@ -192,7 +192,7 @@ ARTICLES=[
 <p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur.</p>
 """,
  "cta":"Dans l’appli, chaque séance commence par un échauffement guidé à la voix, adapté au thème choisi."},
-{"slug":"gainage-sans-mal-de-dos","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+{"slug":"gainage-sans-mal-de-dos","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"Le gainage sans mal de dos","date":"2027-03-22","lecture":"5 min",
  "resume":"Planche, gainage latéral, dead bug : la bonne position du bassin, les signes d’un gainage mal fait, et une progression douce.",
  "corps":"""
@@ -232,7 +232,7 @@ ARTICLES=[
 <p class="petit">En cas de douleur au dos qui persiste, ou qui descend dans la jambe, consultez avant de continuer.</p>
 """,
  "cta":"Le thème « Abdos & gainage » de l’appli varie planches, gainage latéral et exercices au sol, avec une version plus douce au niveau Doux."},
-{"slug":"combien-de-seances-par-semaine","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+{"slug":"combien-de-seances-par-semaine","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"Combien de séances par semaine quand on débute ?","date":"2027-01-04","lecture":"4 min",
  "resume":"Ce que recommandent les autorités de santé, comment répartir deux ou trois séances dans la semaine, et comment tenir sur la durée.",
  "corps":"""
@@ -765,7 +765,7 @@ ARTICLES=[
 </ul>
 """,
  "cta":"L’appli Score de jeux additionne les têtes de bœuf de 2 à 10 joueurs et arrête la partie à 66."},
-{"slug":"sport-pendant-les-fetes","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+{"slug":"sport-pendant-les-fetes","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"Sport à Noël : 3 séances courtes pour bouger pendant les fêtes","date":"2026-12-24","lecture":"4 min",
  "resume":"Dix minutes entre deux repas, une promenade en famille, cinq minutes d’étirements : de quoi garder le rythme à Noël, sans matériel et sans culpabiliser.",
  "format":"sport-pendant-les-fetes.html","polices":"Gloock&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Courier+Prime:wght@400;700",

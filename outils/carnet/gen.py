@@ -19,7 +19,7 @@ A_VENIR=[a for a in TOUS_LES_ARTICLES if not en_ligne(a)]
 BASE=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))
 SITE="https://tiroirdeshabitudes.com/"
 LOGO='<span class="logo" aria-hidden="true"><i style="background:#1f2a44"></i><i style="background:#3d5a45"></i><i style="background:#c9962f"></i><i style="background:#b8863a"></i></span>'
-APPS={"seances":("Pompes et compagnie","#3d5a45"),"scores":("Score de jeux","#e63946"),"flechettes":("Fléchettes","#5b7083"),**NOUVELLES}
+APPS={"seances":("Pompes et compagnie","#5a3a70"),"scores":("Score de jeux","#e63946"),"flechettes":("Fléchettes","#5b7083"),**NOUVELLES}
 def mois(d):
     y,m,j=d.split('-');M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
     return f"{'1er' if j=='01' else int(j)} {M[int(m)-1]} {y}"
@@ -109,7 +109,7 @@ def article(a):
     os.makedirs(f"{BASE}/carnet/{a['slug']}",exist_ok=True)
     open(f"{BASE}/carnet/{a['slug']}/index.html","w",encoding="utf-8").write(h)
 # Page « Le Carnet » : styles dans carnet/liste.css (écrits à la main)
-FONDS={"seances":"#c6dcb9","flechettes":"#b4d0e3","scores":"#f6bfae","rangement":"#a6d2d4","cetait-quand":"#c0cbf4","respiration":"#b5d9e0","habitudes":"#f0bfd3","gratitude":"#f7c4b4"}
+FONDS={"seances":"#dccdea","flechettes":"#b4d0e3","scores":"#f6bfae","rangement":"#a6d2d4","cetait-quand":"#c0cbf4","respiration":"#b5d9e0","habitudes":"#f0bfd3","gratitude":"#f7c4b4"}
 def index():
     url=SITE+"carnet/"
     nb=lambda k:sum(a["appli"]==k for a in ARTICLES)
