@@ -308,6 +308,7 @@ def page_appli(a):
 {secs}
 <h2>Questions fréquentes</h2>
 <div class="faq">{faq}</div>
+<p><a href="../../idees/?appli={a["id"]}">Une idée pour améliorer cette appli ?</a> Écrivez-la sur un papier, sans compte.</p>
 <aside class="cta" style="--c:{c}"><b class="nom-appli petit-logo">{logo_appli(a,"../../")}Essayez {html.escape(a['name'])}</b><p>Elle s’ouvre dans le navigateur, sans téléchargement ni inscription, et s’installe sur l’écran d’accueil en un geste.</p>
 <div class="cta-btns"><a class="b plein" href="{a['url']}">Ouvrir l’appli</a><a class="b" href="{a['url']}?installer">Installer</a></div></aside>
 {liste_arts}
@@ -328,7 +329,7 @@ for a in APPLIS:
 index()
 # Plan du site et robots pour les moteurs de recherche
 derniere=max(a["date"] for a in ARTICLES)
-urls=[(SITE,None),(SITE+"carnet/",derniere)]+[(SITE+"applis/"+a["page"]+"/",None) for a in APPLIS if a.get("page")]+[(SITE+"carnet/"+a["slug"]+"/",a["date"]) for a in ARTICLES]
+urls=[(SITE,None),(SITE+"idees/",None),(SITE+"carnet/",derniere)]+[(SITE+"applis/"+a["page"]+"/",None) for a in APPLIS if a.get("page")]+[(SITE+"carnet/"+a["slug"]+"/",a["date"]) for a in ARTICLES]
 open(f"{BASE}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f"  <url><loc>{u}</loc>"+(f"<lastmod>{d}</lastmod>" if d else "")+"</url>\n" for u,d in urls)+'</urlset>\n')
 open(f"{BASE}/robots.txt","w").write("User-agent: *\nAllow: /\nSitemap: "+SITE+"sitemap.xml\n")
 # Liste des articles pour le hub (lue par index.html)
@@ -373,7 +374,7 @@ t=remplir(t,"carnet-liste",''.join(carte_carnet(i,a) for i,a in enumerate(ARTICL
 champs=("id","name","status","cat","color","short","desc","detail","url","page","video","logo")
 apps_js=",\n".join("  "+json.dumps({**{k:a.get(k) for k in champs},"fond":FONDS.get(a["id"])},ensure_ascii=False) for a in APPLIS)
 t,n=re.subn(r"const APPS = \[.*?\];\n",lambda m:"const APPS = [\n"+apps_js+"\n];\n",t,count=1,flags=re.S);assert n==1
-t=entre(t,"liens-applis",''.join(f'<a href="applis/{a["page"]}/" style="border-bottom:1px solid #e2d9c6">{e(a["name"])}</a>' for a in APPLIS if a.get("page"))+'<a href="carnet/" style="border-bottom:1px solid #e2d9c6">Le Carnet</a>')
+t=entre(t,"liens-applis",''.join(f'<a href="applis/{a["page"]}/" style="border-bottom:1px solid #e2d9c6">{e(a["name"])}</a>' for a in APPLIS if a.get("page"))+'<a href="carnet/" style="border-bottom:1px solid #e2d9c6">Le Carnet</a><a href="idees/" style="border-bottom:1px solid #e2d9c6">Vos idées</a>')
 titre_site="Tiroir des Habitudes : applis gratuites de sport, fléchettes et scores de jeux"
 desc_site="Un hub d’applis du quotidien : séances de sport, fléchettes, scores de jeux. Simples, utiles, et des conseils dans Le Carnet."
 ld=[{"@context":"https://schema.org","@type":"WebSite","name":"Tiroir des Habitudes","url":SITE,"inLanguage":"fr","description":desc_site},
