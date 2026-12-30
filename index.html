@@ -548,7 +548,15 @@ function placer(){
 }
 let attente=false;
 function majDefilement(){ if(attente) return; attente=true; requestAnimationFrame(()=>{attente=false;placer();}); }
-function recalculer(){ mesurer(); placer(); }
+function recalculer(){
+  // Les pièces ont une transition au redimensionnement : on mesure sans transition, sinon les largeurs
+  // lues sont celles d'un état intermédiaire et les lettres se chevauchent.
+  const sauve=pieces.map(p=>p.e.style.transition);
+  pieces.forEach(p=>p.e.style.transition='none');
+  mesurer();
+  pieces.forEach((p,i)=>p.e.style.transition=sauve[i]);
+  placer();
+}
 window.addEventListener('scroll',majDefilement,{passive:true});
 // Sur téléphone, la barre d'adresse qui se masque change la hauteur de la fenêtre :
 // on fait alors glisser le titre et le logo vers leur nouvelle place au lieu de les déplacer d'un coup.
