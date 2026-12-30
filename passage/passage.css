@@ -1,0 +1,27 @@
+/* Passage d'une page à l'autre (toutes les pages du site). Écrit à la main ; les noms « p-… » sont posés par passage.js.
+   Navigateur trop ancien ou animations réduites : la page change comme avant. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+html{--doux:cubic-bezier(.3,.7,.2,1)}
+::view-transition{background:#f6f1e7}
+::view-transition-group(*){animation-duration:.46s;animation-timing-function:var(--doux)}
+/* La page : l'ancienne s'efface, la nouvelle monte comme une feuille qu'on sort du tiroir */
+::view-transition-old(root){animation:p-part .2s ease-in both}
+::view-transition-new(root){animation:p-monte .46s var(--doux) both}
+html[data-passage=referme]::view-transition-old(root){animation:p-descend .26s ease-in both}
+html[data-passage=referme]::view-transition-new(root){animation:p-revient .4s ease-out both}
+@keyframes p-part{to{opacity:0}}
+@keyframes p-monte{from{opacity:0;transform:translateY(56px)}}
+@keyframes p-descend{to{opacity:0;transform:translateY(56px)}}
+@keyframes p-revient{from{opacity:0}}
+/* La façade du tiroir (ou la carte) s'agrandit jusqu'au bandeau de la page, et inversement */
+::view-transition-group(p-fond){overflow:clip;border-radius:14px}
+::view-transition-image-pair(p-fond){isolation:auto}
+::view-transition-old(p-fond),::view-transition-new(p-fond){width:100%;height:100%;object-fit:cover;object-position:50% 0;mix-blend-mode:normal}
+/* L'ancienne façade reste pleine dessous : on ne voit jamais la page au travers */
+::view-transition-old(p-fond){animation:none}
+::view-transition-new(p-fond){animation:p-revient .2s ease-out both}
+::view-transition-old(p-fond):only-child{animation:p-part .24s ease-in both}
+::view-transition-old(p-image),::view-transition-new(p-image){width:100%;height:100%;object-fit:contain}
+/* Ce qui déborde du bandeau (captures, repères) reste devant lui */
+::view-transition-old(p-devant){animation:p-descend .2s ease-in both}
+::view-transition-new(p-devant){animation:p-monte .36s var(--doux) .14s both}

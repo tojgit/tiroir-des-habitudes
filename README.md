@@ -15,3 +15,7 @@ Un article sans `date` dans `outils/carnet/articles.py`, ou dont l'appli n'a pas
 Dans l'appli, un seul feuillet « Le Carnet » par écran, au moment utile, et que l'on peut masquer. L'appli lit `https://tiroirdeshabitudes.com/carnet/articles.json` et n'affiche le feuillet que si l'article (`slug`) y figure : pas de date à recopier, pas de lien mort.
 
 Les neuf articles des nouvelles applis ont chacun leur mise en scène : champs `format` et `polices` dans `articles.py`, page dans `outils/carnet/formats/`, image de partage 1200 × 630 dans `carnet/og/<slug>.jpg`.
+
+## Passage d'une page à l'autre (`passage/`)
+
+`passage.css` et `passage.js` animent les changements de page du site : le tiroir ou la carte touché s'agrandit jusqu'au bandeau de la page, et s'y range au retour. Aucune bibliothèque : ce sont les transitions de page du navigateur (`@view-transition`). Un navigateur qui ne les connaît pas, ou un appareil en animations réduites, change de page comme avant. `gen.py` ajoute les deux fichiers aux pages qu'il produit ; une page écrite à la main doit les charger dans son `<head>`. Si un nouveau type de carte ou de bandeau apparaît, l'ajouter dans `carte()` ou `page()` de `passage.js`.

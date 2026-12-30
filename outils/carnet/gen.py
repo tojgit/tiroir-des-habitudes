@@ -23,6 +23,10 @@ APPS={"seances":("Pompes et compagnie","#5a3a70"),"scores":("Score de jeux","#e6
 def mois(d):
     y,m,j=d.split('-');M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
     return f"{'1er' if j=='01' else int(j)} {M[int(m)-1]} {y}"
+# Passage animé d'une page à l'autre : passage/ (écrit à la main), chargé par toutes les pages
+def passage(racine,attendre=""):
+    v=lambda f:f"{racine}passage/{f}?v="+hashlib.md5(open(os.path.join(BASE,"passage",f),"rb").read()).hexdigest()[:8]
+    return f'<link rel="stylesheet" href="{v("passage.css")}"><script src="{v("passage.js")}"></script>'+(f'<link rel="expect" href="#{attendre}" blocking="render">' if attendre else '')
 HEAD=lambda titre,desc,url,css=None,og="article",suffixe=" · Le Carnet",image=SITE+"og.png":f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titre)}{suffixe}</title>
@@ -34,6 +38,7 @@ HEAD=lambda titre,desc,url,css=None,og="article",suffixe=" · Le Carnet",image=S
 <link rel="icon" href="{SITE}favicon.svg" type="image/svg+xml"><link rel="icon" href="{SITE}favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{SITE}apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;600&display=swap">
 <link rel="stylesheet" href="{css or (('../' if 'carnet/' in url and url.rstrip('/').split('/')[-1]!='carnet' else '')+'carnet.css')}">
+{passage('../'*(url[len(SITE):].count('/')))}
 </head><body>"""
 def entete(prefix):
     return f"""<header class="ent"><a href="{prefix}../" class="marque">{LOGO}<span>Tiroir des Habitudes</span></a><a href="{prefix}" class="lien-carnet">Le Carnet</a></header>"""
@@ -387,6 +392,7 @@ seo=f"""
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#bdd6b0">
 {''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>' for x in ld)}
+{passage("","commode")}
 """
 t=entre(t,"seo",seo)
 t,n=re.subn(r"<title>.*?</title>",lambda m:"<title>"+e(titre_site)+"</title>",t,count=1);assert n==1
