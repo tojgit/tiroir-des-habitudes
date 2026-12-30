@@ -74,5 +74,14 @@ function annuler(id,quoi){
   document.body.insertAdjacentHTML('beforeend',`<div class="annule" id="annule" role="status">Papier ${quoi==='jeter'?'jeté':'retiré'}<button>Annuler</button></div>`);
   $('annule').querySelector('button').onclick=()=>decider(id,'repecher');minuterie=setTimeout(()=>$('annule')?.remove(),8000);
 }
+// Bouton « Me connecter » de l'e-mail : la session arrive derrière le # de l'adresse
+const h=new URLSearchParams(location.hash.slice(1));
+if(h.get('access_token')){
+  history.replaceState(null,'',location.pathname);
+  try{
+    const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.get('access_token').split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))));
+    poser({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600,user:{email:c.email}});garder(CLE_M,null);
+  }catch(e){}
+}else if(h.get('error')){history.replaceState(null,'',location.pathname);garder(CLE_M,null);if(!session)setTimeout(()=>{$('note').textContent='Ce lien a expiré. Redemande un code.';});}
 ouvrir();
 }
