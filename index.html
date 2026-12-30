@@ -36,6 +36,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #rail .piece{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
 #rail .lettre{font-family:Nunito,sans-serif;font-weight:900;line-height:1;color:#1f2a44;white-space:pre}
 #rail .quart{border-radius:0 100% 0 0}
+/* Bandeau flouté sous le titre en mode ligne : le titre reste lisible au-dessus des cartes qui défilent */
+#bandeau{position:fixed;left:0;right:0;top:0;height:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(rgba(246,241,231,.6),rgba(246,241,231,.35) 70%,rgba(246,241,231,0));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
 #rail.glisse .piece{transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s,height .45s,font-size .45s}
 /* L'accueil : une commode, un tiroir par appli. Les cotes sont en cqw (100cqw = largeur de la commode) */
 .accueil{position:relative;z-index:1;background:#bdd6b0}
@@ -213,6 +215,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <a class="tiroir tiers ouvert" data-t="bientot" href="#applis"><span class="dedans" aria-hidden="true"><svg viewBox="0 0 173 190"><g class="yeux"><g transform="translate(70 0)"><ellipse cx="0" cy="112" rx="13" ry="12" fill="#fffdf8"/><circle class="pup" cx="0" cy="113" r="6" fill="#1f2a44"/></g><g transform="translate(104 0)"><ellipse cx="0" cy="112" rx="13" ry="12" fill="#fffdf8"/><circle class="pup" cx="0" cy="113" r="6" fill="#1f2a44"/></g></g></svg></span><span class="facade"><span class="nom">Bientôt</span><i class="bouton" aria-hidden="true"></i></span></a>
 </div></nav>
 </div></header>
+<div aria-hidden="true" id="bandeau"></div>
 <div aria-hidden="true" id="rail"></div>
 <div style="position:relative;overflow:hidden;width:100%">
   <div aria-hidden="true" class="fond">
@@ -442,6 +445,7 @@ window.addEventListener('mousemove',e=>{
 
 // Animation du titre et du logo au défilement : chaque lettre, puis chaque quart de cercle,
 // part vers la gauche puis descend le long du bord de la fenêtre, l'un après l'autre.
+const bandeauEl=document.getElementById('bandeau');
 const rail=document.getElementById('rail'), h1=document.getElementById('titre-h1'), logoPlace=document.getElementById('logo-place');
 const decaleEl=document.querySelector('.decale'), fadeEl=document.querySelector('.fade');
 const TEXTE='Tiroir des Habitudes', COULEURS_LOGO=['#1f2a44','#3d5a45','#c9962f','#b8863a'];
@@ -462,6 +466,20 @@ function mesurer(){
   const lignes=[...h1.children].map(s=>s.getBoundingClientRect()), coupe=TEXTE.lastIndexOf(' ');
   let cum=0;
   lettres.forEach((l,i)=>{const r=lignes[i>coupe?1:0];if(i===coupe+1)cum=0;l.e.style.fontSize=fs0+'px';l.w0=l.e.offsetWidth;l.cx0=r.left+cum+l.w0/2;l.cy0=r.top+sy+r.height/2;cum+=l.w0-1;});
+  if(vw<=900){
+    // Téléphone et tablette : le titre se range en une seule ligne horizontale en haut de l'écran,
+    // précédée du logo (quarts de cercle alignés). Pas de colonne, donc pas de chevauchement.
+    const Qb=logoPlace.firstElementChild.offsetWidth, zb=0.55, Lb=Qb*zb, pasb=(Qb-10)*zb;
+    const LW=Lb+3*pasb+12, W0=lettres.reduce((n,l)=>n+l.w0,0);
+    const fsb=Math.min(fs0,44,(vw-32-LW)*fs0/W0), topY=14+fsb/2;
+    let xT=16+LW, cumb=0;
+    lettres.forEach(l=>{const w1=l.w0*fsb/fs0;l.cxF=xT+cumb+w1/2;l.cyF=topY;cumb+=w1-fsb/96;});
+    const spansB=logoPlace.querySelectorAll('span');
+    quarts.forEach((q,j)=>{const b=spansB[j].getBoundingClientRect();q.cx0=b.left+b.width/2;q.cy0=b.top+sy+b.height/2;q.cxF=16+Lb/2+j*pasb;q.cyF=topY;});
+    geo={fs0,fs1:fsb,colX:0,Q:Qb,zl:zb,barre:true};
+    geo.bandeauH=topY+fsb/2+14;
+    return;
+  }
   const bordContenu=decaleEl.getBoundingClientRect().left+96, bord=16+fs1/2;
   const colX=Math.min(bord+Math.max(0,bordContenu-44-fs1/2-bord)*k, lettres[0].cx0);
   const Q=logoPlace.firstElementChild.offsetWidth, zl=0.7*Math.max(1,fs1/48), L1=Q*zl, pas=(Q-10)*zl;
@@ -479,6 +497,31 @@ function placer(){
   if(!geo) return;
   const sy=scrollY, total=1+DECALAGE*(pieces.length-1);
   const p=borne(sy/PLAGE)*total;
+  if(geo.barre){
+    // Mode ligne : chaque pièce glisse en ligne droite vers sa place, en tournant d'un tour complet.
+    pieces.forEach((pc,i)=>{
+      const t=lisse(borne(p-DECALAGE*i));
+      const x=pc.cx0+(pc.cxF-pc.cx0)*t, y=pc.cy0+(pc.cyF-pc.cy0)*t, rot=-360*t;
+      if(pc.c!==undefined){
+        const fs=geo.fs0+(geo.fs1-geo.fs0)*t, w=pc.w0*fs/geo.fs0;
+        pc.e.style.fontSize=fs+'px';
+        pc.e.style.transform=`translate(${x-w/2}px,${y-fs/2}px) rotate(${rot}deg)`;
+      }else{
+        const z=geo.Q*(1+(geo.zl-1)*t);
+        pc.e.style.width=pc.e.style.height=z+'px';
+        pc.e.style.transform=`translate(${x-z/2}px,${y-z/2}px) rotate(${rot}deg)`;
+      }
+    });
+    decaleEl.style.paddingLeft='0px';
+    commode.style.transform='';
+    bandeauEl.style.opacity=String(borne(sy/PLAGE));
+    bandeauEl.style.height=geo.bandeauH+'px';
+    const f=borne(sy/120);
+    fadeEl.style.opacity=String(1-f);
+    fadeEl.style.transform=`translateY(${-12*f}px)`;
+    return;
+  }
+  bandeauEl.style.opacity='0';
   pieces.forEach((pc,i)=>{
     const t=lisse(borne(p-DECALAGE*i));
     const s=pc.s0+(pc.s1-pc.s0)*t;
