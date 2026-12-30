@@ -65,6 +65,7 @@ APPS=[
  ],
  "captures":[("flechettes-1.jpg","Choix du jeu : X01, Cricket, jeux de soirée et entraînements, à distance ou en tournoi"),("flechettes-2.jpg","Partie de 501 en cours : saisie des fléchettes et scores des joueurs"),("flechettes-3.jpg","Fin d’un tournoi : le vainqueur, son parcours et ses chiffres")]},
 {"id":"scores","name":"Score de jeux","status":"Disponible","cat":"Divertissement","color":"#5b7083",
+ "video":"scores",
  "logo":"scores",
  "short":"Les points du Tarot, de la Belote, du Skyjo, du Yams ou du Mölkky, sans papier.",
  "desc":"Choisissez le jeu, ajoutez les joueurs et notez les points : l’appli fait les totaux et annonce le gagnant.",
