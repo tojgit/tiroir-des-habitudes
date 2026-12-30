@@ -3,7 +3,7 @@
 # « <!--dessin:nom--> » = illustration placée dans le texte ; dessin d'en-tête et repères : voir dessins.py
 # « date » = jour de publication : un article daté dans le futur reste caché jusqu'à ce jour-là.
 ARTICLES=[
-{"slug":"respiration-pilates","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+{"slug":"respiration-pilates","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"Respirer en Pilates : les bases","date":"2026-12-14","lecture":"4 min",
  "resume":"La respiration latérale, quand inspirer, quand expirer, et les erreurs à éviter pour bien démarrer le Pilates.",
  "corps":"""
@@ -43,7 +43,7 @@ ARTICLES=[
 <p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur.</p>
 <p class="petit">Sources : Office fédéral du sport suisse (mobilesport.ch), « Pilates, principes » ; Contrology, « Classical Pilates and Breathing ».</p>
 """,
- "cta":"L’appli Séances propose une séance de Pilates guidée à la voix, avec le rythme du souffle annoncé pour chaque exercice."},
+ "cta":"L’appli propose une séance de Pilates guidée à la voix, avec le rythme du souffle annoncé pour chaque exercice."},
 {"slug":"regles-tarot","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
  "titre":"Les règles du Tarot expliquées simplement","date":"2026-12-14","lecture":"6 min",
  "resume":"Distribution, contrats, déroulé des plis et calcul des points : tout pour jouer et compter une partie de Tarot à 3, 4 ou 5.",
@@ -127,7 +127,7 @@ ARTICLES=[
 <p>Le centre de la cible se place à 1,73 m du sol, et la ligne de lancer à 2,37 m de la face de la cible. Pour l’installer pas à pas : <a href="../distance-hauteur-cible-flechettes/">la distance et la hauteur de la cible</a>.</p>
 """,
  "cta":"L’appli Fléchettes compte le 501 pour vous, signale les busts et propose le finish à viser."},
-{"slug":"bien-faire-une-pompe","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+{"slug":"bien-faire-une-pompe","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"Bien faire une pompe (et ses variantes plus faciles)","date":"2027-03-15","lecture":"5 min",
  "resume":"La bonne position, les erreurs qui font mal aux poignets ou au dos, et cinq variantes pour progresser du mur jusqu’aux pompes pieds surélevés.",
  "corps":"""
@@ -167,8 +167,8 @@ ARTICLES=[
 <p>Posez les mains sur des haltères ou des poignées, ou faites les pompes poings fermés sur un tapis : le poignet reste droit. Un échauffement des poignets (cercles, appui progressif) aide aussi.</p>
 <p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur.</p>
 """,
- "cta":"L’appli Séances choisit la variante de pompe selon votre niveau et votre matériel (chaise, banc), et la montre en figurine pendant l’exercice."},
-{"slug":"echauffement-5-minutes","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+ "cta":"L’appli choisit la variante de pompe selon votre niveau et votre matériel (chaise, banc), et la montre en figurine pendant l’exercice."},
+{"slug":"echauffement-5-minutes","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"S’échauffer en 5 minutes avant une séance","date":"2027-02-22","lecture":"4 min",
  "resume":"Pourquoi s’échauffer, même pour une séance courte, et un enchaînement de cinq minutes sans matériel à faire avant chaque séance.",
  "corps":"""
@@ -191,8 +191,8 @@ ARTICLES=[
 <p>Séance haut du corps : insistez sur les épaules et les poignets. Bas du corps : hanches, genoux et chevilles. Le matin au réveil, prenez une minute de plus : le corps est plus raide.</p>
 <p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur.</p>
 """,
- "cta":"Chaque séance de l’appli Séances commence par un échauffement guidé à la voix, adapté au thème choisi."},
-{"slug":"gainage-sans-mal-de-dos","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+ "cta":"Dans l’appli, chaque séance commence par un échauffement guidé à la voix, adapté au thème choisi."},
+{"slug":"gainage-sans-mal-de-dos","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"Le gainage sans mal de dos","date":"2027-03-22","lecture":"5 min",
  "resume":"Planche, gainage latéral, dead bug : la bonne position du bassin, les signes d’un gainage mal fait, et une progression douce.",
  "corps":"""
@@ -231,8 +231,8 @@ ARTICLES=[
 <p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur.</p>
 <p class="petit">En cas de douleur au dos qui persiste, ou qui descend dans la jambe, consultez avant de continuer.</p>
 """,
- "cta":"Le thème « Abdos & gainage » de l’appli Séances varie planches, gainage latéral et exercices au sol, avec une version plus douce au niveau Doux."},
-{"slug":"combien-de-seances-par-semaine","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+ "cta":"Le thème « Abdos & gainage » de l’appli varie planches, gainage latéral et exercices au sol, avec une version plus douce au niveau Doux."},
+{"slug":"combien-de-seances-par-semaine","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"Combien de séances par semaine quand on débute ?","date":"2027-01-04","lecture":"4 min",
  "resume":"Ce que recommandent les autorités de santé, comment répartir deux ou trois séances dans la semaine, et comment tenir sur la durée.",
  "corps":"""
@@ -263,7 +263,7 @@ ARTICLES=[
 <p class="petit">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé, notamment en cas de douleur.</p>
 <p class="petit">Source : Organisation mondiale de la santé, « Lignes directrices sur l’activité physique et la sédentarité » (2020).</p>
 """,
- "cta":"L’appli Séances garde l’historique de vos séances et affiche vos semaines avec un objectif réglable, pour voir si le rythme tient."},
+ "cta":"L’appli garde l’historique de vos séances et affiche vos semaines avec un objectif réglable, pour voir si le rythme tient."},
 {"slug":"regles-belote","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
  "titre":"Les règles de la Belote et le comptage des points","date":"2027-01-11","lecture":"7 min",
  "resume":"La distribution, le choix de l’atout, les cartes qu’on a le droit de jouer, puis le comptage des points : toute la Belote classique, avec un exemple de donne.",
@@ -765,11 +765,11 @@ ARTICLES=[
 </ul>
 """,
  "cta":"L’appli Score de jeux additionne les têtes de bœuf de 2 à 10 joueurs et arrête la partie à 66."},
-{"slug":"sport-pendant-les-fetes","appli":"seances","app_nom":"Séances poids du corps","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#3d5a45",
+{"slug":"sport-pendant-les-fetes","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"Sport à Noël : 3 séances courtes pour bouger pendant les fêtes","date":"2026-12-24","lecture":"4 min",
  "resume":"Dix minutes entre deux repas, une promenade en famille, cinq minutes d’étirements : de quoi garder le rythme à Noël, sans matériel et sans culpabiliser.",
  "format":"sport-pendant-les-fetes.html","polices":"Gloock&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Courier+Prime:wght@400;700",
- "cta":"L’appli Séances compose une séance sans matériel et vous guide à la voix. Pour les fêtes, choisissez le niveau Doux : la durée s’affiche avant de commencer."},
+ "cta":"L’appli compose une séance sans matériel et vous guide à la voix. Pour les fêtes, choisissez le niveau Doux : la durée s’affiche avant de commencer."},
 {"slug":"tournoi-flechettes-noel","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
  "titre":"Organiser un tournoi de fléchettes à Noël, en famille","date":"2026-12-24","lecture":"4 min",
  "resume":"Le bon jeu selon les invités, le nombre de matchs à prévoir, des équipes équilibrées et deux petits jeux de Noël à essayer avec une cible.",

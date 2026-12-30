@@ -3,20 +3,21 @@
 # - Les champs id, name, status, cat, color, short, desc, detail, url alimentent les cartes de l'accueil.
 # - Une appli « Disponible » avec un champ "page" a sa propre page : applis/<page>/ (texte, captures, questions).
 # - Les captures sont dans applis/captures/ (téléphone, 390 × 780, en 2x).
+# - "sous_titre" : ligne sous le nom, en haut de la page de l'appli. "autres_noms" : noms courts ou anciens, pour Google.
 # - "logo" : icône de l'appli dans applis/logos/ (<nom>.png, 192 × 192, copie de l'icône du dépôt de l'appli).
 #   Sans logo, la carte garde son quart de cercle de couleur.
 # - "video" : nom de la vidéo de présentation dans applis/videos/ (<nom>.mp4 + affiche <nom>.jpg, verticale 720 × 1280),
 #   affichée dans l'encart de la fiche ouverte sur l'accueil.
 APPS=[
-{"id":"seances","name":"Séances poids du corps","status":"Disponible","cat":"Santé & sport","color":"#3d5a45",
+{"id":"seances","name":"Pompes et compagnie","status":"Disponible","cat":"Santé & sport","color":"#5a3a70",
  "logo":"seances",
  "video":"seances",
  "short":"Séances de musculation et de poids du corps, Pilates inclus, avec une carte à partager.",
  "desc":"Des séances guidées au poids du corps, avec des thèmes variés et une carte récapitulative à partager.",
  "detail":"Le Pilates et les étirements sont inclus. L'appli fonctionne hors connexion.",
  "url":"https://seances.tiroirdeshabitudes.com/",
- "page":"seances-poids-du-corps","accent":"#3d5a45","categorie_schema":"HealthApplication",
- "titre_page":"Séances poids du corps : appli gratuite de musculation, Pilates et étirements",
+ "page":"seances-poids-du-corps","sous_titre":"Séances de sport à la maison","autres_noms":["Pompes & Cie","Séances poids du corps"],"accent":"#5a3a70","categorie_schema":"HealthApplication",
+ "titre_page":"Pompes et compagnie : séances de sport à la maison, au poids du corps",
  "meta":"Appli gratuite de séances au poids du corps : full body, abdos, cardio, Pilates, étirements. Minuteur guidé à la voix, 3 niveaux, sans publicité, hors connexion.",
  "intro":"Choisissez un thème et votre niveau du jour : l’appli compose une séance complète, avec échauffement, circuit et retour au calme, puis vous guide à la voix exercice après exercice. Pas besoin de matériel, mais si vous avez une kettlebell ou des haltères, elle s’en sert.",
  "sections":[
