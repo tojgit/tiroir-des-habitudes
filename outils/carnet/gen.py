@@ -51,7 +51,7 @@ def mise_en_scene(a):
     t=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"formats",a["format"]),encoding="utf-8").read().replace("<!--CARTES-->",CARTES)
     return "".join(m if m.startswith(("<style","<script")) else insecables(m) for m in re.split(r"(<style>.*?</style>|<script>.*?</script>)",t,flags=re.S))
 # Article illustré : bandeau à la couleur de l'appli, dessin, trois repères, sommaire, encadrés (dessins.py)
-from dessins import HEROS,BLOCS,FIG
+from dessins import HEROS,BLOCS,FIG,VUES
 def fonce(c,part=.74):
     return "#"+"".join(f"{round(int(c[i:i+2],16)*part+int('#1f2a44'[i:i+2],16)*(1-part)):02x}" for i in (1,3,5))
 # Les figurines des mises en scène viennent de dessins.py
@@ -108,23 +108,64 @@ def article(a):
 </body></html>"""
     os.makedirs(f"{BASE}/carnet/{a['slug']}",exist_ok=True)
     open(f"{BASE}/carnet/{a['slug']}/index.html","w",encoding="utf-8").write(h)
+# Page « Le Carnet » : styles dans carnet/liste.css (écrits à la main)
+FONDS={"seances":"#c6dcb9","flechettes":"#b4d0e3","scores":"#f6bfae","rangement":"#a6d2d4","cetait-quand":"#c0cbf4","respiration":"#b5d9e0","habitudes":"#f0bfd3","gratitude":"#f7c4b4"}
 def index():
     url=SITE+"carnet/"
-    chips='<button class="chip" data-f="" aria-pressed="true">Tous</button>'+''.join(f'<button class="chip" data-f="{k}" aria-pressed="false" style="--c:{c}">{html.escape(n)}</button>' for k,(n,c) in APPS.items() if any(a["appli"]==k for a in ARTICLES))
-    cartes=''.join(f'<a class="carte" data-appli="{a["appli"]}" href="{a["slug"]}/"><span class="etiquette" style="--c:{a["couleur"]}">{html.escape(a["app_nom"])}</span><b>{html.escape(a["titre"])}</b><span>{html.escape(a["resume"])}</span><small>{a["lecture"]} de lecture</small></a>' for a in ARTICLES)
-    h=HEAD("Le Carnet : règles de jeux, sport et conseils du quotidien","Conseils, règles de jeux et astuces autour des applis du Tiroir des Habitudes : Pilates, Tarot, fléchettes et plus.",url,og="website",suffixe="").replace('href="../carnet.css"','href="carnet.css"')+entete("")+f"""
-<main class="liste">
-<h1>Le Carnet</h1>
-<p class="chapo">Des articles courts pour aller plus loin avec les applis : bien respirer, connaître les règles, progresser.</p>
-<div class="chips" role="group" aria-label="Filtrer par appli">{chips}</div>
-<div class="cartes">{cartes}</div>
+    nb=lambda k:sum(a["appli"]==k for a in ARTICLES)
+    icone=lambda k:logo_appli(next(x for x in APPLIS if x["id"]==k),"../","")
+    style=lambda a:f"--c:{a['couleur']};--b:{fonce(a['couleur'])};--fond:{VUES.get(a['slug'],(FONDS[a['appli']],))[0]}"
+    vues=[]
+    def vue(a):
+        # Identifiants propres à chaque copie du dessin ; le quart de rond du fond change de coin d'une carte à l'autre
+        n=len(vues);vues.append(a);svg=HEROS[a["slug"]][0].replace('id="pt"',f'id="pt{n}"').replace("url(#pt)",f"url(#pt{n})")
+        return f'<span class="vue coin{n%3} {VUES.get(a["slug"],("",""))[1]}"><svg viewBox="0 0 480 320" aria-hidden="true">{svg}</svg></span>'
+    # Dans le tiroir : le dernier article de chaque appli, puis les plus récents, quatre en tout. Les autres fiches attendent qu'on choisisse leur appli.
+    vus=set();premiers=[a for a in ARTICLES if not(a["appli"] in vus or vus.add(a["appli"]))]
+    ordre=premiers+[a for a in ARTICLES if a not in premiers]
+    tiroir=ordre[:4]+[a for a in ordre[4:] if a in [b for b in ARTICLES if b["appli"]==a["appli"]][:4]]
+    fiches="".join(f'<a class="fiche f{i+1}" data-appli="{a["appli"]}" href="{a["slug"]}/" tabindex="-1" style="{style(a)}"{" hidden" if i>3 else ""}><b>{html.escape(insecables(a["titre"]))}</b>{vue(a)}<span class="cle"><strong>{insecables(HEROS[a["slug"]][2][0][0])}</strong> {insecables(HEROS[a["slug"]][2][0][1])}</span></a>' for i,a in enumerate(tiroir))
+    boutons=f'<button data-f="" aria-pressed="true">{LOGO}Tous <small>{len(ARTICLES)}</small></button>'+"".join(f'<button data-f="{k}" aria-pressed="false">{icone(k)}{html.escape(n)} <small>{nb(k)}</small></button>' for k,(n,c) in APPS.items() if nb(k))
+    def carte(a,une):
+        bref=f'<dl class="chiffres">{"".join(f"<div><dt>{insecables(v)}</dt><dd>{insecables(l)}</dd></div>" for v,l in HEROS[a["slug"]][2])}</dl>'
+        return f'<a class="page{" une" if une else ""}" data-appli="{a["appli"]}" href="{a["slug"]}/" style="{style(a)}">{vue(a)}<div class="dit"><span class="de">{icone(a["appli"])}{html.escape(a["app_nom"])}</span><h2>{html.escape(insecables(a["titre"]))}</h2><p>{html.escape(insecables(a["resume"]))}</p>{bref}<p class="quand">{mois(a["date"])} · {a["lecture"]} de lecture</p></div></a>'
+    v=hashlib.md5(open(f"{BASE}/carnet/liste.css","rb").read()).hexdigest()[:8]
+    h=HEAD("Le Carnet : règles de jeux, sport et conseils du quotidien","Conseils, règles de jeux et astuces autour des applis du Tiroir des Habitudes : Pilates, Tarot, fléchettes et plus.",url,og="website",suffixe="").replace('href="../carnet.css"','href="carnet.css"').replace("</head>",f'<link rel="stylesheet" href="liste.css?v={v}">\n</head>',1)+entete("")+f"""
+<main class="carnet">
+<div class="tiroir">
+<div class="haut"><div class="mots"><h1>Le Carnet</h1>
+<p class="chapo">Des articles courts pour aller plus loin avec les applis : bien respirer, connaître les règles, progresser.</p></div>
+<div class="rangee" aria-hidden="true">{fiches}</div></div>
+<div class="facade"><div class="etiquettes" role="group" aria-label="Filtrer par appli">{boutons}</div><div class="poignee" aria-hidden="true"><i></i><i></i></div></div>
+</div>
+<div class="pages">{"".join(carte(a,i==0) for i,a in enumerate(ARTICLES))}</div>
 </main>
 <footer class="pied"><a href="../">Tiroir des Habitudes</a> · Des petites applis simples, sans publicité</footer>
 <script>
-const p=new URLSearchParams(location.search).get('appli')||'';
-function filtrer(f){{document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.f===f)));document.querySelectorAll('.carte').forEach(c=>{{c.hidden=!!f&&c.dataset.appli!==f;}});}}
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>filtrer(c.dataset.f));
-if(p&&document.querySelector('.chip[data-f="'+p+'"]'))filtrer(p);
+const p=new URLSearchParams(location.search).get('appli')||'',tout=s=>document.querySelectorAll(s);
+function filtrer(f,anime=true){{
+  tout('.etiquettes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
+  // Quatre fiches au plus dépassent du tiroir ; celles de l'appli choisie remontent
+  let k=0;
+  tout('.fiche').forEach(a=>{{
+    a.hidden=true;void a.offsetWidth;
+    if(k<4&&(!f||a.dataset.appli===f)){{a.hidden=false;a.className='fiche f'+(++k);}}
+  }});
+  let n=0;const vues=[...tout('.page')].filter(a=>!f||a.dataset.appli===f);
+  // Le premier article s'affiche en grand, et la dernière rangée est toujours pleine (trois colonnes, ou deux sur tablette)
+  tout('.page').forEach(a=>a.classList.remove('une','seule3','seule2','double'));
+  vues[0].classList.add('une');const reste=vues.slice(1),r=reste.length;
+  if(r%3===1)reste[r-1].classList.add('seule3');
+  if(r%3===2)reste[r-2].classList.add('double');
+  if(r%2)reste[r-1].classList.add('seule2');
+  tout('.page').forEach(a=>{{
+    a.hidden=!vues.includes(a);a.classList.remove('arrive');
+    if(!a.hidden&&anime){{void a.offsetWidth;a.style.animationDelay=Math.min(n++,8)*50+'ms';a.classList.add('arrive');}}
+  }});
+}}
+tout('.etiquettes button').forEach(b=>b.onclick=()=>filtrer(b.dataset.f));
+if([...tout('.etiquettes button')].some(b=>p&&b.dataset.f===p))filtrer(p,false);else filtrer('',false);
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)tout("svg").forEach(s=>s.pauseAnimations&&s.pauseAnimations());
 </script>
 </body></html>"""
     open(f"{BASE}/carnet/index.html","w",encoding="utf-8").write(h)
@@ -150,15 +191,9 @@ th,td{padding:9px 14px;border-bottom:1px solid #e2d9c6;text-align:left}th{font-w
 .b{display:inline-block;padding:12px 22px;border-radius:999px;border:2px solid var(--c);color:var(--c);font-weight:800;text-decoration:none;background:#fffdf8}
 .b.plein{background:var(--c);color:#fffdf8}
 .autres{margin-top:30px;display:grid;gap:12px}
-.autres a,.carte{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:22px;background:#fffdf8;border:1px solid #e2d9c6;text-decoration:none}
-.autres a b,.carte b{font:900 1.2rem/1.2 Nunito,sans-serif}
-.autres .etiquette,.carte .etiquette{align-self:flex-start}
-.carte span:not(.etiquette){color:#5e6372;font-size:.95rem;line-height:1.5}.carte small{color:#5e6372}
-.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
-.carte[hidden]{display:none}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.chip{font:600 .9rem/1 Inter,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid #e2d9c6;background:transparent;color:#1f2a44;cursor:pointer}
-.chip[aria-pressed="true"]{background:#fffdf8;border-color:var(--c,#1f2a44);border-width:2px}
+.autres a{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:22px;background:#fffdf8;border:1px solid #e2d9c6;text-decoration:none}
+.autres a b{font:900 1.2rem/1.2 Nunito,sans-serif}
+.autres .etiquette{align-self:flex-start}
 .pied{text-align:center;color:#5e6372;font-size:.9rem;padding:30px 20px 40px;border-top:1px solid #e2d9c6;max-width:760px;margin:0 auto}
 :focus-visible{outline:3px solid #c9962f;outline-offset:3px}
 .app-tete{display:flex;flex-direction:column;gap:12px}

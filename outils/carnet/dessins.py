@@ -216,3 +216,15 @@ BLOCS.update({
 "brosses":'<div class="fiches" style="--n:2">'+"".join(f'<figure><svg class="figurine" viewBox="0 0 110 70" aria-hidden="true">{brosse(6,46,1,u)}</svg><figcaption><b>{n}</b>{t}</figcaption></figure>' for u,n,t in((False,"On garde","poils droits, moins de 3 mois"),(True,"On change","poils pliés ou écartés")))+"</div>",
 "jours":jours(),
 })
+
+# ---------- Articles mis en scène (Noël) : dessin de leur carte dans la liste du Carnet ----------
+# VUES[slug] : couleur du fond de la carte et, au besoin, un motif de carnet/liste.css
+VUES={"sport-pendant-les-fetes":("#f7e3dc","vichy"),"tournoi-flechettes-noel":("#2f5b45","sombre"),"jeux-noel-en-famille":("#a52a3f","sombre")}
+def houx(x,y,k=1): return f'<g transform="translate({x} {y}) scale({k})"><path d="M0 0C-10-16-22-8-28-18-36-8-48-14-54-2-46 2-46 10-34 8-26 18-12 8 0 0ZM0 0C10-16 22-8 28-18 36-8 48-14 54-2 46 2 46 10 34 8 26 18 12 8 0 0Z" fill="{VERT}" stroke="{ENCRE}" stroke-width="2.5" stroke-linejoin="round"/>'+"".join(f'<circle cx="{a}" cy="{b}" r="7.5" fill="{ROUGE}" stroke="{ENCRE}" stroke-width="2.5"/>' for a,b in((-7,3),(8,3),(0,-8)))+"</g>"
+def bonnet(x,y,k=1,rot=0): return f'<g transform="translate({x} {y}) rotate({rot}) scale({k})"><path d="M-56 0C-50-50-16-84 30-78 58-74 74-50 80-24 62-44 52-44 46-38 54-24 56-12 56 0Z" fill="{ROUGE}" stroke="{ENCRE}" stroke-width="3" stroke-linejoin="round"/><rect x="-66" y="-12" width="132" height="28" rx="14" fill="#fff" stroke="{ENCRE}" stroke-width="3"/><circle cx="80" cy="-18" r="14" fill="#fff" stroke="{ENCRE}" stroke-width="3"/></g>'
+def jeton(x,y,c,t): return f'<g transform="translate({x} {y})"><circle cx="3" cy="5" r="34" fill="#1f2a4440"/><circle r="34" fill="{c}" stroke="{ENCRE}" stroke-width="2.5"/><circle r="28" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="11 11"/><circle r="21" fill="#fff"/>'+txt(0,9,t,25)+"</g>"
+HEROS.update({
+"sport-pendant-les-fetes":('<rect x="72" y="14" width="342" height="300" rx="8" fill="#1f2a4426"/>'+boite(66,8,342,300,8,"#fffdf8")+f'<rect x="78" y="20" width="318" height="276" rx="4" fill="none" stroke="{VERT}" stroke-width="2.5"/>'+houx(237,58,1.1)+figurine("jacks",122,84,230,200),"Trois séances courtes, servies comme un menu.",[("10 min","entre deux repas"),("3","séances à la carte"),("0","matériel")]),
+"tournoi-flechettes-noel":(cible(240,190,122)+bonnet(228,88,.95,-9)+flechette(246,194,4),"La cible a mis son bonnet.",[("2","petits jeux de Noël"),("4 min","de lecture"),("1","cible suffit")]),
+"jeux-noel-en-famille":(carte(136,150,112,"V",c=ROUGE,rot=-14,motif=COEUR)+carte(236,132,112,"9",c=ENCRE,rot=-2,motif=PIQUE)+carte(336,150,112,"R",c=ROUGE,rot=11,motif=CARREAU)+jeton(118,268,BLEU,"3")+jeton(196,280,OR,"5")+de(290,262,5,60,-10,False)+de(372,270,3,60,12,False),"À trois, à cinq ou à dix, il y a un jeu pour chaque tablée.",[("13","jeux au choix"),("2 à 9 et +","joueurs"),("4 min","de lecture")]),
+})
