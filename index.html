@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#bdd6b0">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Tiroir des Habitudes", "url": "https://tiroirdeshabitudes.com/", "inLanguage": "fr", "description": "Un hub d’applis du quotidien : séances de sport, fléchettes, scores de jeux. Simples, utiles, et des conseils dans Le Carnet."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Tiroir des Habitudes", "url": "https://tiroirdeshabitudes.com/", "logo": "https://tiroirdeshabitudes.com/apple-touch-icon.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Les applis du Tiroir des Habitudes", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://tiroirdeshabitudes.com/applis/seances-poids-du-corps/", "name": "Pompes et compagnie"}, {"@type": "ListItem", "position": 2, "url": "https://tiroirdeshabitudes.com/applis/flechettes/", "name": "Fléchettes"}, {"@type": "ListItem", "position": 3, "url": "https://tiroirdeshabitudes.com/applis/score-de-jeux/", "name": "Score de jeux"}, {"@type": "ListItem", "position": 4, "url": "https://tiroirdeshabitudes.com/applis/ou-je-l-ai-mis/", "name": "Où je l'ai mis ?"}, {"@type": "ListItem", "position": 5, "url": "https://tiroirdeshabitudes.com/applis/cetait-quand/", "name": "C’était quand ?"}]}</script>
 <!-- /seo -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;600&family=Patrick+Hand&display=swap">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f6f1e7;color:#1f2a44;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
@@ -145,6 +145,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lire .dit{display:flex;flex-direction:column;gap:8px;padding:16px 20px 20px}
 .lire .de{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.lire .de img{width:24px;height:24px;border-radius:7px}
 .lire b{font:900 20px/1.2 Nunito,sans-serif}.lire .res{color:#5e6372;font-size:14px;line-height:1.5}
+/* Le papier vers « Vos idées » */
+.agace{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;padding:0 48px 58px;border-radius:26px;background:radial-gradient(circle at 0 100%,#f7c9b9 0 300px,transparent 301px),#f2b39f;color:#1f2a44}
+.agace::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58px;background:linear-gradient(#a9342d 0 8px,#c8433a 8px)}
+.agace h2{margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(30px,3.6vw,44px);line-height:1.04;text-wrap:balance}
+.agace p{margin:14px 0 0;max-width:27em}
+.agace .mots{padding:44px 0}
+.agace .boite{position:relative;align-self:end;margin-top:38px}
+.agace form{position:relative;padding:24px 26px 30px;background:#fffdf8;border-radius:6px 6px 0 0;box-shadow:-8px 8px 0 #1f2a4422;transform:rotate(-1.6deg);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.agace form:focus-within,.agace form:hover{transform:rotate(-.4deg) translateY(-5px)}
+.agace form::before{content:"";position:absolute;left:50%;top:-13px;width:92px;height:26px;margin-left:-46px;background:#e9b44cd9}
+.agace label{display:block;font-weight:600;font-size:15px}
+.agace textarea{display:block;width:100%;height:114px;margin:4px 0 16px;padding:0 2px;border:0;border-radius:0;resize:none;background:repeating-linear-gradient(transparent 0 36px,#b4d0e3 36px 38px);font:400 24px/38px "Patrick Hand",cursive;color:#1f2a44}
+.agace textarea::placeholder{color:#6a7080;opacity:1}
+.agace textarea:focus-visible{outline:3px solid #1f2a44;outline-offset:4px}
+.agace button{min-height:48px;padding:10px 22px;border:0;border-radius:12px;background:#1f2a44;color:#fffdf8;font:600 16px/1.2 Inter,sans-serif;cursor:pointer}
+.agace .plaque{position:absolute;z-index:2;left:48px;bottom:9px;padding:4px 12px;border-radius:8px;background:#fffdf8;font:900 17px/1.3 Nunito,sans-serif}
+.agace button:hover{background:#33415f}
+.agace .boite::after{content:"";position:absolute;z-index:1;left:-12px;right:-12px;bottom:-6px;height:12px;border-radius:6px;background:#121a2e}
+@media (max-width:760px){.agace{grid-template-columns:minmax(0,1fr);gap:0;padding:0 20px 46px;border-radius:22px}.agace::after{height:46px}.agace .mots{padding:30px 0 0}.agace .boite{margin-top:32px}.agace form{padding:22px 18px 28px}.agace button{width:100%;text-align:center}.agace .plaque{left:20px;bottom:7px}}
+@media (prefers-reduced-motion:reduce){.agace form{transition:none}}
 @media (min-width:901px){#grille,#carnet-liste{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (max-width:640px){#carnet-liste{grid-template-columns:minmax(0,1fr)!important;gap:16px}.carte .etat,.carte .cat{font-size:12px}}
 .wrap{max-width:1184px}
@@ -260,6 +280,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <h3 class="titre-carte">Journal de gratitude</h3>
       <p class="court">Trois petites phrases par jour, relues le mois suivant, sur votre téléphone.</p>
     </button></div>
+      </section>
+      <section class="agace" id="agace" data-nosnippet>
+        <div class="mots"><h2>Qu’est-ce qui vous agace au quotidien&nbsp;?</h2><p>Écrivez-le sur un papier et glissez-le dans le tiroir. La prochaine appli viendra peut-être de vous.</p></div>
+        <div class="boite"><form action="idees/" id="agace-papier"><label for="agace-texte">Votre papier</label><textarea id="agace-texte" maxlength="160" placeholder="Je ne sais jamais quelle poubelle sortir ce soir…"></textarea><button>Écrire un papier</button></form></div>
+        <span class="plaque" aria-hidden="true">Vos idées</span>
       </section>
       <section id="carnet" data-nosnippet style="display:flex;flex-direction:column;gap:16px">
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 style="margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:34px">Le Carnet</h2><a href="carnet/" style="font-weight:700;border-bottom:2px solid #c9962f">Tous les articles ›</a></div>
@@ -526,6 +551,8 @@ function installer(url,nom){
 }
 dessinerCategories();
 dessinerApplis();
+// Le papier commencé ici se retrouve sur la page « Vos idées », sans passer par l'adresse
+document.getElementById('agace-papier').addEventListener('submit',()=>{try{sessionStorage.setItem('idees-brouillon',document.getElementById('agace-texte').value.trim());}catch(e){}});
 </script>
 </body>
 </html>
