@@ -125,7 +125,7 @@ def index():
     ordre=premiers+[a for a in ARTICLES if a not in premiers]
     tiroir=ordre[:4]+[a for a in ordre[4:] if a in [b for b in ARTICLES if b["appli"]==a["appli"]][:4]]
     fiches="".join(f'<a class="fiche f{i+1}" data-appli="{a["appli"]}" href="{a["slug"]}/" tabindex="-1" style="{style(a)}"{" hidden" if i>3 else ""}><b>{html.escape(insecables(a["titre"]))}</b>{vue(a)}<span class="cle"><strong>{insecables(HEROS[a["slug"]][2][0][0])}</strong> {insecables(HEROS[a["slug"]][2][0][1])}</span></a>' for i,a in enumerate(tiroir))
-    boutons=f'<button data-f="" aria-pressed="true">{LOGO}Tous <small>{len(ARTICLES)}</small></button>'+"".join(f'<button data-f="{k}" aria-pressed="false">{icone(k)}{html.escape(n)} <small>{nb(k)}</small></button>' for k,(n,c) in APPS.items() if nb(k))
+    boutons=f'<button data-f="" aria-pressed="true">{LOGO}Tous <small>{len(ARTICLES)}</small></button>'+"".join(f'<button data-f="{k}" aria-pressed="false">{icone(k)}{html.escape(insecables(n))} <small>{nb(k)}</small></button>' for k,(n,c) in APPS.items() if nb(k))
     def carte(a,une):
         bref=f'<dl class="chiffres">{"".join(f"<div><dt>{insecables(v)}</dt><dd>{insecables(l)}</dd></div>" for v,l in HEROS[a["slug"]][2])}</dl>'
         return f'<a class="page{" une" if une else ""}" data-appli="{a["appli"]}" href="{a["slug"]}/" style="{style(a)}">{vue(a)}<div class="dit"><span class="de">{icone(a["appli"])}{html.escape(a["app_nom"])}</span><h2>{html.escape(insecables(a["titre"]))}</h2><p>{html.escape(insecables(a["resume"]))}</p>{bref}<p class="quand">{mois(a["date"])} · {a["lecture"]} de lecture</p></div></a>'
