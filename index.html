@@ -38,7 +38,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #rail .quart{border-radius:0 100% 0 0}
 /* Bandeau flouté sous le titre en mode ligne : le titre reste lisible au-dessus des cartes qui défilent */
 #bandeau{position:fixed;left:0;right:0;top:0;height:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(rgba(246,241,231,.6),rgba(246,241,231,.35) 70%,rgba(246,241,231,0));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 0%,rgba(0,0,0,.7) 35%,rgba(0,0,0,.3) 70%,rgba(0,0,0,.08) 90%,transparent 100%);mask-image:linear-gradient(#000 0%,rgba(0,0,0,.7) 35%,rgba(0,0,0,.3) 70%,rgba(0,0,0,.08) 90%,transparent 100%)}
-#rail.glisse .piece{transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s,height .45s,font-size .45s}
 /* L'accueil : une commode, un tiroir par appli. Les cotes sont en cqw (100cqw = largeur de la commode) */
 .accueil{position:relative;z-index:1;background:#bdd6b0}
 .mur{position:absolute;inset:0;overflow:hidden}
@@ -548,28 +547,12 @@ function placer(){
 }
 let attente=false;
 function majDefilement(){ if(attente) return; attente=true; requestAnimationFrame(()=>{attente=false;placer();}); }
-function recalculer(){
-  // Les pièces ont une transition au redimensionnement : on mesure sans transition, sinon les largeurs
-  // lues sont celles d'un état intermédiaire et les lettres se chevauchent.
-  const sauve=pieces.map(p=>p.e.style.transition);
-  pieces.forEach(p=>p.e.style.transition='none');
-  mesurer();
-  pieces.forEach((p,i)=>p.e.style.transition=sauve[i]);
-  placer();
-}
+function recalculer(){ mesurer(); placer(); }
 window.addEventListener('scroll',majDefilement,{passive:true});
-// Sur téléphone, la barre d'adresse qui se masque change la hauteur de la fenêtre :
-// on fait alors glisser le titre et le logo vers leur nouvelle place au lieu de les déplacer d'un coup.
-let largeur=innerWidth, finGlisse=null;
-window.addEventListener('resize',()=>{
-  if(innerWidth===largeur){
-    rail.classList.add('glisse');
-    clearTimeout(finGlisse);
-    finGlisse=setTimeout(()=>rail.classList.remove('glisse'),500);
-  }
-  largeur=innerWidth;
-  recalculer();
-});
+// Sur téléphone, la barre d'adresse qui se cache ou revient change seulement la hauteur de la fenêtre.
+// Le titre en ligne ne dépend que de la largeur : on n'y touche pas, sinon il sursaute.
+let largeur=innerWidth;
+window.addEventListener('resize',()=>{ if(innerWidth===largeur) return; largeur=innerWidth; recalculer(); });
 recalculer();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(recalculer);
 // iPhone et iPad : Safari n'a pas d'installation automatique, on montre les étapes avec une flèche vers le bouton Partager
