@@ -32,12 +32,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pill:hover{transform:translateY(-2px)}
 .reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
 @keyframes reveal{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-#rail{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#rail{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
 #rail .piece{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
 #rail .lettre{font-family:Nunito,sans-serif;font-weight:900;line-height:1;color:#1f2a44;white-space:pre}
 #rail .quart{border-radius:0 100% 0 0}
 /* Bandeau flouté sous le titre en mode ligne : le titre reste lisible au-dessus des cartes qui défilent */
-#bandeau{position:fixed;left:0;right:0;top:0;height:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(rgba(246,241,231,.6),rgba(246,241,231,.35) 70%,rgba(246,241,231,0));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+#bandeau{position:fixed;left:0;right:0;top:0;height:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(rgba(246,241,231,.6),rgba(246,241,231,.35) 70%,rgba(246,241,231,0));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
 #rail.glisse .piece{transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s,height .45s,font-size .45s}
 /* L'accueil : une commode, un tiroir par appli. Les cotes sont en cqw (100cqw = largeur de la commode) */
 .accueil{position:relative;z-index:1;background:#bdd6b0}
