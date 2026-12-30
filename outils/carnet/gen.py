@@ -346,30 +346,32 @@ COULEURS_CAT={'Tous':'#1f2a44','Quotidien':'#c9962f','Bien-être':'#3d5a45','Div
 def bouton_cat(c):
     col=COULEURS_CAT[c];actif=c=='Tous'
     return f'<button class="pill" data-cat="{e(c)}" aria-pressed="{"true" if actif else "false"}" style="display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid {col if actif else "#e2d9c6"};background:{"#fffdf8" if actif else "transparent"};color:#1f2a44;font-weight:700;font-size:15px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:999px;background:{col}"></span>{e(c)}</button>'
-TONS={'Disponible':'#3d5a45','En préparation':'#b8863a'}
+# Couleurs : une appli disponible a le fond de sa famille (FONDS), les autres attendent en pointillés. Aucun </div> dans ces cartes : remplir() s'arrête au premier.
 def carte_appli(a):
-    ton=TONS.get(a['status'],'#5e6372')
-    return f"""<button class="lift reveal carte" data-open="{a['id']}" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e2d9c6">
-      {logo_appli(a,"") or f'<span aria-hidden="true" class="coin" style="background:{a["color"]}"></span>'}
-      <span style="align-self:flex-start;font-size:13px;font-weight:800;color:{ton};border:2px solid {ton};border-radius:999px;padding:2px 10px">{e(a['status'])}</span>
-      <span style="font-size:13px;font-weight:700;color:{a['color']}">{e(a['cat'])}</span>
+    dispo=a['status']=='Disponible'
+    return f"""<button class="lift reveal carte {'dispo' if dispo else 'attente'}" data-open="{a['id']}" aria-expanded="false" style="position:relative;overflow:hidden;display:flex;flex-direction:column{';--fond:'+FONDS[a['id']] if dispo and a['id'] in FONDS else ''}">
+      {logo_appli(a,"")}
+      <span class="etat">{e(a['status'])}</span>
+      <span class="cat">{e(a['cat'])}</span>
       <h3 class="titre-carte">{e(a['name'])}</h3>
       <p class="court">{e(a['short'])}</p>
     </button>"""
-def carte_carnet(c):
-    return f"""<a class="lift" href="carnet/{c['slug']}/" style="display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:24px;background:#fffdf8;border:1px solid #e2d9c6">
-    <span style="align-self:flex-start;font-size:12px;font-weight:800;color:{c['couleur']};border:2px solid {c['couleur']};border-radius:999px;padding:3px 10px">{e(c['app_nom'])}</span>
-    <b style="font-family:Nunito,sans-serif;font-weight:900;font-size:20px;line-height:1.2">{e(c['titre'])}</b>
-    <span style="color:#5e6372;font-size:14px;line-height:1.5">{e(c['resume'])}</span></a>"""
+def carte_carnet(n,c):
+    fond,classe=VUES.get(c['slug'],(FONDS[c['appli']],''))
+    svg=HEROS[c['slug']][0].replace('id="pt"',f'id="pt{n}"').replace("url(#pt)",f"url(#pt{n})")
+    return f"""<a class="lift lire" href="carnet/{c['slug']}/" style="--c:{c['couleur']};--b:{fonce(c['couleur'])};--fond:{fond}"><span class="vue {classe}"><svg viewBox="0 0 480 320" aria-hidden="true">{svg}</svg></span><span class="dit">
+    <span class="de">{logo_appli(next(x for x in APPLIS if x['id']==c['appli']),"","")}{e(c['app_nom'])}</span>
+    <b>{e(insecables(c['titre']))}</b>
+    <span class="res">{e(insecables(c['resume']))}</span></span></a>"""
 def remplir(t,ident,contenu):
     t,n=re.subn(r'(id="'+ident+r'"[^>]*>).*?(</(?:div|nav)>)',lambda m:m.group(1)+contenu+m.group(2),t,count=1,flags=re.S);assert n==1,ident;return t
 def entre(t,nom,contenu):
     t,n=re.subn(r'(<!-- '+nom+r' [^>]*-->).*?(<!-- /'+nom+r' -->)',lambda m:m.group(1)+contenu+m.group(2),t,count=1,flags=re.S);assert n==1,nom;return t
 t=remplir(t,"cats",''.join(bouton_cat(c) for c in COULEURS_CAT))
 t=remplir(t,"grille",''.join(carte_appli(a) for a in APPLIS))
-t=remplir(t,"carnet-liste",''.join(carte_carnet(a) for a in ARTICLES[:6]))
+t=remplir(t,"carnet-liste",''.join(carte_carnet(i,a) for i,a in enumerate(ARTICLES[:6])))
 champs=("id","name","status","cat","color","short","desc","detail","url","page","video","logo")
-apps_js=",\n".join("  "+json.dumps({k:a.get(k) for k in champs},ensure_ascii=False) for a in APPLIS)
+apps_js=",\n".join("  "+json.dumps({**{k:a.get(k) for k in champs},"fond":FONDS.get(a["id"])},ensure_ascii=False) for a in APPLIS)
 t,n=re.subn(r"const APPS = \[.*?\];\n",lambda m:"const APPS = [\n"+apps_js+"\n];\n",t,count=1,flags=re.S);assert n==1
 t=entre(t,"liens-applis",''.join(f'<a href="applis/{a["page"]}/" style="border-bottom:1px solid #e2d9c6">{e(a["name"])}</a>' for a in APPLIS if a.get("page"))+'<a href="carnet/" style="border-bottom:1px solid #e2d9c6">Le Carnet</a>')
 titre_site="Tiroir des Habitudes : applis gratuites de sport, fléchettes et scores de jeux"
@@ -382,7 +384,7 @@ seo=f"""
 <meta property="og:type" content="website"><meta property="og:site_name" content="Tiroir des Habitudes"><meta property="og:title" content="{e(titre_site)}"><meta property="og:description" content="{e(desc_site)}"><meta property="og:url" content="{SITE}"><meta property="og:image" content="{SITE}og.png"><meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#bdd6b0">
 {''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>' for x in ld)}
 """
 t=entre(t,"seo",seo)
