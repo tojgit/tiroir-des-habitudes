@@ -19,7 +19,7 @@ html[data-passage=referme]::view-transition-new(root){animation:p-revient .4s ea
 ::view-transition-old(p-fond),::view-transition-new(p-fond){width:100%;height:100%;object-fit:cover;object-position:50% 0;mix-blend-mode:normal}
 /* L'ancienne façade reste pleine dessous : on ne voit jamais la page au travers */
 ::view-transition-old(p-fond){animation:none}
-::view-transition-new(p-fond){animation:p-revient .2s ease-out both}
+::view-transition-new(p-fond){animation:p-revient .13s ease-out both}
 ::view-transition-old(p-fond):only-child{animation:p-part .24s ease-in both}
 ::view-transition-old(p-image),::view-transition-new(p-image){width:100%;height:100%;object-fit:contain}
 /* Ce qui déborde du bandeau (captures, repères) reste devant lui */
