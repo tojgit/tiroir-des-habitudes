@@ -52,7 +52,7 @@ async function ouvrir(){
   dessiner();
 }
 const btn=(p,q,t,c='vide-b',v='')=>`<button class="${c}" data-q="${q}" data-id="${p.id}"${v?` data-vers="${v}"`:''}>${t}</button>`;
-const corps=p=>`<p class="pour">${pour(p.a)}${p.sim&&p.sim.length?`<span class="combien">${p.sim.length+1} papiers</span>`:''}</p><blockquote>${ech(p.t)}</blockquote>${p.n?`<p class="signe">${ech(p.n)}</p>`:''}`;
+const corps=p=>`<p class="pour">${pour(p.a)}${p.sim&&p.sim.length?`<span class="combien">${p.sim.length+1} papiers</span>`:''}</p><blockquote>${ech(p.t)}</blockquote>${p.n?`<p class="signe">${ech(p.n)}</p>`:''}${p.suivi?`<p class="abonnes">${p.suivi>1?p.suivi+' personnes suivent':'1 personne suit'} cette idée par e-mail</p>`:''}`;
 const VUES={
  lire:()=>d.lire.map(p=>`<div class="lot${p.sim.length?' pile':''}"><div>${corps(p)}${p.sim.length?`<details><summary>Voir les autres papiers du tas</summary><ul>${p.sim.map(x=>`<li>${ech(x)}</li>`).join('')}</ul></details>`:''}${p.pres?`<p class="proche">Ressemble à un papier déjà posé : « ${ech(p.pres.t)} »</p>`:''}</div>
   <div>${p.pres?btn(p,'ajouter','Ajouter en gommette','plein',p.pres.id)+btn(p,'poser','Poser à part'):btn(p,'poser','Poser dans le tiroir','plein')}${btn(p,'jeter','Jeter')}</div></div>`).join('')||'<p>Plus rien à lire.</p>',
