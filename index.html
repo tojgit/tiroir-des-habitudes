@@ -466,8 +466,8 @@ function mesurer(){
   const lignes=[...h1.children].map(s=>s.getBoundingClientRect()), coupe=TEXTE.lastIndexOf(' ');
   let cum=0;
   lettres.forEach((l,i)=>{const r=lignes[i>coupe?1:0];if(i===coupe+1)cum=0;l.e.style.fontSize=fs0+'px';l.w0=l.e.offsetWidth;l.cx0=r.left+cum+l.w0/2;l.cy0=r.top+sy+r.height/2;cum+=l.w0-1;});
-  if(vw<=900){
-    // Téléphone et tablette : le titre se range en une seule ligne horizontale en haut de l'écran,
+  {
+    // Tous les écrans : le titre se range en une seule ligne horizontale en haut de l'écran,
     // précédée du logo (quarts de cercle alignés). Pas de colonne, donc pas de chevauchement.
     const Qb=logoPlace.firstElementChild.offsetWidth, zb=0.55, Lb=Qb*zb, pasb=(Qb-10)*zb;
     const LW=Lb+3*pasb+12, W0=lettres.reduce((n,l)=>n+l.w0,0);
