@@ -1,4 +1,4 @@
-// Parties jouées, affichées sur la page de l'appli. totaux_parties() ne répond rien avant 500 parties : le bloc reste alors caché.
+// Parties jouées, affichées sur la page de l'appli. totaux_parties() ne répond rien avant 100 parties : le bloc reste alors caché.
 (async()=>{
   const bloc=document.getElementById('compteur');if(!bloc)return;
   const JEUX={x01:'X01',cricket:'Cricket',killer:'Killer',shanghai:'Shanghai',baseball:'Baseball',moitie:'Halve-It',gotcha:'Gotcha',golf:'Golf',atc:'Cadran',countup:'Count-up',finish:'Finish',secteur:'Secteur',bobs:'Bob’s 27',cent21:'121'};

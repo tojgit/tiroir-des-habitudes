@@ -26,4 +26,4 @@ Les neuf articles des nouvelles applis ont chacun leur mise en scène : champs `
 
 ## Parties jouées (`applis/compteur.js`)
 
-La page de Fléchettes et compagnie lit les totaux anonymes dans Supabase (`totaux_parties()`, SQL dans `fleches-pwa/supabase/compteur.sql`) à chaque visite. Rien ne s'affiche avant 500 parties ; le seuil est dans cette fonction. Le bloc vient du champ `compteur` dans `outils/carnet/applis.py`.
+La page de Fléchettes et compagnie lit les totaux anonymes dans Supabase (`totaux_parties()`, SQL dans `fleches-pwa/supabase/compteur.sql`) à chaque visite. Rien ne s'affiche avant 100 parties ; le seuil est dans cette fonction. Le bloc vient du champ `compteur` dans `outils/carnet/applis.py`.
