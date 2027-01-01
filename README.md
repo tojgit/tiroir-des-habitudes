@@ -23,3 +23,7 @@ Les neuf articles des nouvelles applis ont chacun leur mise en scène : champs `
 ## Passage d'une page à l'autre (`passage/`)
 
 `passage.css` et `passage.js` animent les changements de page du site : le tiroir ou la carte touché s'agrandit jusqu'au bandeau de la page, et s'y range au retour. Aucune bibliothèque : ce sont les transitions de page du navigateur (`@view-transition`). Un navigateur qui ne les connaît pas, ou un appareil en animations réduites, change de page comme avant. `gen.py` ajoute les deux fichiers aux pages qu'il produit ; une page écrite à la main doit les charger dans son `<head>`. Si un nouveau type de carte ou de bandeau apparaît, l'ajouter dans `carte()` ou `page()` de `passage.js`.
+
+## Parties jouées (`applis/compteur.js`)
+
+La page de Fléchettes et compagnie lit les totaux anonymes dans Supabase (`totaux_parties()`, SQL dans `fleches-pwa/supabase/compteur.sql`) à chaque visite. Rien ne s'affiche avant 500 parties ; le seuil est dans cette fonction. Le bloc vient du champ `compteur` dans `outils/carnet/applis.py`.
