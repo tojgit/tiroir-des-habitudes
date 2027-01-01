@@ -8,6 +8,10 @@ L'appli a son propre dépôt, `tojgit/ou-je-l-ai-mis`, et son adresse, https://o
 
 L'appli a son dépôt, `cetait-quand`, et son sous-domaine. Ce dossier ne garde qu'une page qui y envoie les visiteurs avec la liste de leur appareil, et un `sw.js` qui retire l'ancienne version installée. À conserver.
 
+## Recrutement de testeurs (`testeurs/`)
+
+Page écrite à la main, hors du plan du site (`noindex`), pour le test fermé de Fléchettes et compagnie sur le Play Store. À l'ouverture du test : retirer `hidden` du bouton « Accepter le test » et supprimer le paragraphe `attente`. À supprimer une fois l'appli publiée.
+
 ## Le Carnet : articles des applis à venir
 
 Un article sans `date` dans `outils/carnet/articles.py`, ou dont l'appli n'a pas encore d'`url` dans `outils/carnet/applis.py`, reste caché. À la sortie d'une appli : renseigner son `url`, relire le `cta` de ses articles, puis leur donner une date.
