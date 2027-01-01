@@ -10,7 +10,7 @@ L'appli a son dépôt, `cetait-quand`, et son sous-domaine. Ce dossier ne garde 
 
 ## Recrutement de testeurs (`testeurs/`)
 
-Page écrite à la main, hors du plan du site (`noindex`), pour le test fermé de Fléchettes et compagnie sur le Play Store. À l'ouverture du test : retirer `hidden` du bouton « Accepter le test » et supprimer le paragraphe `attente`. À supprimer une fois l'appli publiée.
+Page écrite à la main, hors du plan du site (`noindex`), pour le test fermé de Fléchettes et compagnie sur le Play Store. À supprimer une fois l'appli publiée.
 
 ## Le Carnet : articles des applis à venir
 
