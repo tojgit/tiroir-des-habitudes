@@ -90,7 +90,7 @@ ARTICLES=[
 <p class="petit">Les règles ci-dessus suivent l’usage le plus courant. Beaucoup de tables ont leurs variantes : mettez-vous d’accord avant de commencer.</p>
 """,
  "cta":"L’appli Score de jeux tient les comptes du Tarot donne après donne, vérifie que la somme fait 0 et annonce le gagnant."},
-{"slug":"regles-501-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
+{"slug":"regles-501-flechettes","appli":"flechettes","app_nom":"Fléchettes et compagnie","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
  "titre":"Règles du 501 aux fléchettes : points, bust et finishs","date":"2026-12-14","lecture":"4 min",
  "resume":"Comment se joue le 501, pourquoi il faut finir sur un double, ce qu’est un bust, et les finishs à connaître.",
  "corps":"""
@@ -126,7 +126,7 @@ ARTICLES=[
 <h2>Installer sa cible</h2>
 <p>Le centre de la cible se place à 1,73 m du sol, et la ligne de lancer à 2,37 m de la face de la cible. Pour l’installer pas à pas : <a href="../distance-hauteur-cible-flechettes/">la distance et la hauteur de la cible</a>.</p>
 """,
- "cta":"L’appli Fléchettes compte le 501 pour vous, signale les busts et propose le finish à viser."},
+ "cta":"L’appli compte le 501 pour vous, signale les busts et propose le finish à viser."},
 {"slug":"bien-faire-une-pompe","appli":"seances","app_nom":"Pompes et compagnie","app_url":"https://seances.tiroirdeshabitudes.com/","couleur":"#5a3a70",
  "titre":"Bien faire une pompe (et ses variantes plus faciles)","date":"2027-03-15","lecture":"5 min",
  "resume":"La bonne position, les erreurs qui font mal aux poignets ou au dos, et cinq variantes pour progresser du mur jusqu’aux pompes pieds surélevés.",
@@ -358,7 +358,7 @@ ARTICLES=[
 
 """,
  "cta":"L’appli Score de jeux compte le Mölkky de 2 à 8 joueurs, gère le retour à 25 et les trois lancers manqués."},
-{"slug":"regles-cricket-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
+{"slug":"regles-cricket-flechettes","appli":"flechettes","app_nom":"Fléchettes et compagnie","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
  "titre":"Les règles du Cricket aux fléchettes","date":"2027-03-01","lecture":"4 min",
  "resume":"Fermer les numéros 15 à 20 et le bull, marquer des points sur les secteurs ouverts, et la variante cut-throat pour jouer à trois ou plus.",
  "corps":"""
@@ -388,8 +388,8 @@ ARTICLES=[
 </ul>
 
 """,
- "cta":"L’appli Fléchettes tient le tableau du Cricket pour vous, marques et points, avec la variante cut-throat."},
-{"slug":"s-entrainer-seul-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
+ "cta":"L’appli tient le tableau du Cricket pour vous, marques et points, avec la variante cut-throat."},
+{"slug":"s-entrainer-seul-flechettes","appli":"flechettes","app_nom":"Fléchettes et compagnie","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
  "titre":"S’entraîner seul aux fléchettes : 5 exercices","date":"2027-03-08","lecture":"5 min",
  "resume":"Tour du cadran, count-up, finishs, Bob’s 27 : cinq exercices pour progresser seul, avec un score à battre à chaque fois.",
  "corps":"""
@@ -417,8 +417,8 @@ ARTICLES=[
 </ul>
 
 """,
- "cta":"L’appli Fléchettes propose le tour du cadran, le count-up et un entraînement aux finishs, avec vos records et vos statistiques."},
-{"slug":"regles-jeux-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
+ "cta":"L’appli propose le tour du cadran, le count-up et un entraînement aux finishs, avec vos records et vos statistiques."},
+{"slug":"regles-jeux-flechettes","appli":"flechettes","app_nom":"Fléchettes et compagnie","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
  "titre":"Les règles des jeux de fléchettes : 7 façons de jouer","date":"2026-12-28","lecture":"6 min",
  "resume":"Le 501, le Cricket, le Killer, le Shanghai, le Baseball et deux jeux d’entraînement : les règles de chacun, et lequel choisir selon le nombre de joueurs.",
  "corps":"""
@@ -461,8 +461,8 @@ ARTICLES=[
 <p>Le centre de la cible se place à 1,73 m du sol, et on lance à 2,37 m de la face de la cible. Avec des enfants, rien n’empêche de se rapprocher. Le détail est dans <a href="../distance-hauteur-cible-flechettes/">bien installer sa cible</a>.</p>
 <p class="petit">Le Killer, le Shanghai et le Baseball ont beaucoup de variantes : nombre de vies, de tours, zones qui comptent. Mettez-vous d’accord avant de commencer.</p>
 """,
- "cta":"L’appli Fléchettes compte tous ces jeux : vous touchez la case atteinte, elle applique les règles et tient le score."},
-{"slug":"distance-hauteur-cible-flechettes","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
+ "cta":"L’appli compte tous ces jeux : vous touchez la case atteinte, elle applique les règles et tient le score."},
+{"slug":"distance-hauteur-cible-flechettes","appli":"flechettes","app_nom":"Fléchettes et compagnie","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
  "titre":"Fléchettes : à quelle distance et à quelle hauteur ?","date":"2026-12-29","lecture":"4 min",
  "resume":"Le centre de la cible à 1,73 m du sol, la ligne de lancer à 2,37 m, ou 2,44 m pour une cible électronique : les mesures, et comment les prendre sans se tromper.",
  "corps":"""
@@ -509,7 +509,7 @@ ARTICLES=[
 <p>Tout est en place ? Choisissez votre partie dans <a href="../regles-jeux-flechettes/">les règles des jeux de fléchettes</a>, ou commencez par <a href="../regles-501-flechettes/">le 501</a>.</p>
 <p class="petit">Sources : <a href="https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf">règlement de la World Darts Federation</a> pour la hauteur, la distance, la diagonale et la ligne ; Darts501 pour <a href="https://darts501.com/Setup.html">les cibles électroniques et la place sur les côtés</a> et pour <a href="https://darts501.com/Disability_Darts.html">le jeu en fauteuil</a>.</p>
 """,
- "cta":"La cible est installée ? L’appli Fléchettes compte les points du 501, du Cricket, du Killer et des autres jeux, et propose les finishs."},
+ "cta":"La cible est installée ? L’appli compte les points du 501, du Cricket, du Killer et des autres jeux, et propose les finishs."},
 {"slug":"regles-skyjo","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
  "titre":"Les règles du Skyjo et le comptage des points","date":"2027-01-18","lecture":"4 min",
  "resume":"La mise en place, le tour de jeu, les colonnes de trois cartes identiques, et le doublement des points de celui qui termine la manche.",
@@ -770,11 +770,11 @@ ARTICLES=[
  "resume":"Dix minutes entre deux repas, une promenade en famille, cinq minutes d’étirements : de quoi garder le rythme à Noël, sans matériel et sans culpabiliser.",
  "format":"sport-pendant-les-fetes.html","polices":"Gloock&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Courier+Prime:wght@400;700",
  "cta":"L’appli compose une séance sans matériel et vous guide à la voix. Pour les fêtes, choisissez le niveau Doux : la durée s’affiche avant de commencer."},
-{"slug":"tournoi-flechettes-noel","appli":"flechettes","app_nom":"Fléchettes","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
+{"slug":"tournoi-flechettes-noel","appli":"flechettes","app_nom":"Fléchettes et compagnie","app_url":"https://flechettes.tiroirdeshabitudes.com/","couleur":"#5b7083",
  "titre":"Organiser un tournoi de fléchettes à Noël, en famille","date":"2026-12-24","lecture":"4 min",
  "resume":"Le bon jeu selon les invités, le nombre de matchs à prévoir, des équipes équilibrées et deux petits jeux de Noël à essayer avec une cible.",
  "format":"tournoi-flechettes-noel.html","polices":"Cabin+Sketch:wght@700",
- "cta":"L’appli Fléchettes compte le Count-up, le Killer, le 301 et le 501. Au 301 et au 501, jouez en équipes, ou donnez à chacun son score de départ avec le handicap."},
+ "cta":"L’appli compte le Count-up, le Killer, le 301 et le 501. Au 301 et au 501, jouez en équipes, ou donnez à chacun son score de départ avec le handicap."},
 {"slug":"jeux-noel-en-famille","appli":"scores","app_nom":"Score de jeux","app_url":"https://scores.tiroirdeshabitudes.com/","couleur":"#e63946",
  "titre":"À quoi jouer à Noël en famille ? 13 jeux selon le nombre de joueurs","date":"2026-12-24","lecture":"4 min",
  "resume":"Skyjo, Uno, Tarot, Time’s Up, Yams : quel jeu sortir le soir de Noël selon le nombre de joueurs, l’âge des enfants et le temps qu’il reste avant la bûche.",
