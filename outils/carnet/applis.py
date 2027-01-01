@@ -37,6 +37,7 @@ APPS=[
  "captures":[("seances-1.jpg","Choix du thème en séance libre, ou d’un programme étape par étape"),("seances-2.jpg","Minuteur guidé, avec le personnage 3D qui montre l’exercice"),("seances-3.jpg","Fiche de l’exercice : le personnage 3D se tourne avec le doigt")]},
 {"id":"flechettes","name":"Fléchettes et compagnie","status":"Disponible","cat":"Divertissement","color":"#5b7083",
  "logo":"flechettes",
+ "compteur":True,
  "video":"flechettes",
  "short":"Compter les points d'une partie de fléchettes, sans rien noter sur papier.",
  "desc":"Un compteur de fléchettes pour suivre chaque volée et le score de chaque joueur.",

@@ -213,6 +213,10 @@ th,td{padding:9px 14px;border-bottom:1px solid #e2d9c6;text-align:left}th{font-w
 .app-tete .b{border-color:#fffdf8;background:transparent;color:#fffdf8}.app-tete .b.plein{background:#fffdf8;color:var(--c)}
 .app-bandeau :focus-visible{outline-color:#fffdf8}
 .gratuit{margin:16px 0 0;font-size:.9rem}
+/* Totaux d'une appli (applis/compteur.js) : rien n'apparaît tant que le serveur ne donne pas de chiffres */
+.compteur{display:flex;gap:10px 18px;margin:22px 0 0;padding-top:18px;border-top:1px solid #fffdf859}.compteur[hidden]{display:none}
+.compteur div{flex:1;display:flex;flex-direction:column-reverse;justify-content:flex-end}.compteur dt{font-size:.85rem;line-height:1.35}
+.compteur dd{margin:0;font:900 clamp(1.25rem,6vw,1.8rem)/1.2 Nunito,sans-serif;white-space:nowrap}
 .app-page .captures{position:relative;z-index:1;margin-top:-150px}
 .nom-appli{display:flex;align-items:center;gap:16px}.nom-appli h1{margin:0}.nom-appli h1 small{display:block;margin-top:6px;font:600 1.05rem/1.3 Inter,sans-serif}
 .logo-appli{flex:none;width:72px;height:72px;border-radius:18px}
@@ -280,6 +284,10 @@ def logo_appli(a,racine,classe="logo-appli"):
 def fond_bandeau(c):
     r,v,b=(int(c[i:i+2],16) for i in (1,3,5))
     return fonce(c) if .299*r+.587*v+.114*b>95 else c
+# Parties jouées (champ "compteur" de l'appli) : rempli et montré par applis/compteur.js
+COMPTEUR='''
+<dl class="compteur" id="compteur" hidden><div><dt>parties jouées</dt><dd data-c="parties"></dd></div><div><dt>fléchettes lancées</dt><dd data-c="flechettes"></dd></div><div><dt>jeu le plus joué</dt><dd data-c="jeu"></dd></div></dl>
+<script src="../compteur.js" defer></script>'''
 def page_appli(a):
     url=SITE+"applis/"+a["page"]+"/";c=a["accent"]
     arts=[b for b in ARTICLES if b["appli"]==a["id"]]
@@ -306,7 +314,7 @@ def page_appli(a):
 <div class="nom-appli">{logo_appli(a,"../../")}<h1>{html.escape(a['name'])}{f'<small>{html.escape(a["sous_titre"])}</small>' if a.get("sous_titre") else ''}</h1></div>
 <p class="chapo">{html.escape(a['intro'])}</p>
 <div class="cta-btns"><a class="b plein" href="{a['url']}">Ouvrir l’appli</a><a class="b" href="{a['url']}?installer">Installer</a></div>
-<p class="gratuit">Gratuit · Sans publicité</p>
+<p class="gratuit">Gratuit · Sans publicité</p>{COMPTEUR if a.get("compteur") else ""}
 </div></div>
 <main class="art app-page">
 <div class="captures">{figs}</div>
